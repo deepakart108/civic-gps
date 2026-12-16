@@ -19,9 +19,9 @@ Actions > "Refresh official data" > Run workflow. It runs tests, fetches every l
 The schedule then runs daily at 15:23 UTC (9:23 AM Central in winter).
 
 ## 4. Preview on GitHub Pages (public repo only)
-1. Settings > Pages > Source: GitHub Actions.
-2. Settings > Secrets and variables > Actions > Variables: add `PAGES_ENABLED` = `true`.
-3. Run the refresh workflow again. The site appears at https://deepakart108.github.io/civic-gps/ .
+1. Settings > Pages > Build and deployment > Source: GitHub Actions. (This is the one setting Claude's GitHub connection can't change.)
+2. Run the refresh workflow again (or wait for the daily run). The site appears at https://deepakart108.github.io/civic-gps/ .
+Change on 2026-12-16 (Claude Duet): the `PAGES_ENABLED` variable is no longer needed. The repo is public by Deepak's choice, so every successful refresh now deploys. Until step 1 is done, the deploy job fails while the refresh itself still succeeds.
 No custom domain or DNS change is used.
 
 ## 5. Failure drill (Gate C)

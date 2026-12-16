@@ -57,12 +57,12 @@ jobs:
           git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
       - name: Upload site for GitHub Pages
-        if: ${{ inputs.simulate_failure == '' && vars.PAGES_ENABLED == 'true' }}
+        if: ${{ inputs.simulate_failure == '' }}
         uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
     needs: refresh
-    if: ${{ inputs.simulate_failure == '' && vars.PAGES_ENABLED == 'true' }}
+    if: ${{ inputs.simulate_failure == '' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

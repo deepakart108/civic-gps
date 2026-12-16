@@ -1,6 +1,6 @@
 # Civic GPS engineering status (Claude Duet)
 
-Updated 2026-12-16.
+Updated 2026-12-16, 1:40 PM CT.
 
 ## Done
 - Data contract as JSON Schema, validated before anything is published.
@@ -10,25 +10,27 @@ Updated 2026-12-16.
 - Tests: 40 Python tests (adapters on labeled format fixtures, failure handling, revisions, schema rejection, comparisons, config) and 7 Node tests (formatting). All pass.
 - GitHub Actions: CI on every push; daily refresh with a manual failure drill; optional Pages deploy.
 
-## Integrations checked against the live sources (2026-12-16, from a cloud browser)
-- Treasury Fiscal Data, Debt to the Penny: API answers; latest record 2026-12-14.
-- FRED: UNRATE table answers; latest observation 2026-11 (updated 2026-12-04). ILRQGSP CSV download answers.
-- Census Data API: answers "Missing Key". Scout's registry found the keyless ACS Summary File route, now used.
-- BLS: not checked yet from the browser; the adapter uses the public v1 API, which needs no key.
-No value has been published yet. The first real values will come from the first workflow run.
+## Repository and first live refresh (2026-12-16)
+- Code is on GitHub: https://github.com/deepakart108/civic-gps (public, by Deepak's choice). CI passed on the first push.
+- First live refresh ran on GitHub Actions at 19:27 UTC: tests passed, all 13 wired metrics fetched from their official sources, data validated, site built, data committed (`data: refresh 2026-12-16T19:28Z`).
 
-## Indicator coverage
-| State | Metrics |
-|---|---|
-| Wired to tested official routes (Scout's registry) | L01, L02, C01, C02, S01, C03, S02, S03, F01, F02, F03, F04, F05 |
-| Dated official snapshot, pending Deepak's decision on snapshot cards | L03, L04, C04, C05, S04 |
-| Link only by design | L05 |
-| On hold (publisher warning) | S05 |
-
-## Blockers
-1. No GitHub repository yet. This session can't create one (GitHub refused with "Resource not accessible by integration"). The refresh can't run, so there is no live data and no preview URL yet. Needs Deepak.
-2. GitHub Pages needs a public repo on the free plan. Needs Deepak's yes to make it public.
-3. Product decision (Deepak / ChatGPT): show the five dated snapshot cards (L03, L04, C04, C05, S04), or only the 13 machine-readable metrics plus the SnowStat link. Engineering default: off.
+### First values, checked against the official sources
+| ID | Metric | Value | Period | Check |
+|---|---|---|---|---|
+| F01 | US PCE inflation, year over year | 3.8% | Oct 2026 | Matches FRED PCEPI (132.703 vs 127.790) |
+| F02 | US unemployment rate | 4.0% | Nov 2026 | Matches FRED UNRATE |
+| F03 | US real GDP growth, annualized | 4.3% | Q3 2026 | Matches FRED A191RL1Q225SBEA |
+| F04 | Fed funds target range, upper bound | 4.25% | Dec 16, 2026 | Matches FRED DFEDTARU |
+| F05 | Federal debt outstanding | $40,813,138,718,473.76 | Dec 14, 2026 | Matches Treasury Debt to the Penny, to the cent |
+| S02 | Illinois unemployment rate (SA) | 4.5% | Oct 2026 | Matches FRED ILUR (same BLS LAUS series) |
+| C03 | Cook County unemployment rate (NSA) | 4.4% | Oct 2026 | Matches FRED ILCOOK1URN (same BLS LAUS series) |
+| S03 | Illinois real GDP (SAAR, chained 2017 $M) | 967,139.3 | Q2 2026 | Matches FRED ILRQGSP |
+| L01 | Schaumburg population | 76,868 (MOE 548) | ACS 2020-2024 | From the Census Summary File; not yet cross-checked |
+| L02 | Schaumburg median household income | $97,514 (MOE 3,306) | ACS 2020-2024 | From the Census Summary File; not yet cross-checked |
+| C01 | Cook County population | 5,182,090 (MOE not published) | ACS 2020-2024 | From the Census Summary File; not yet cross-checked |
+| C02 | Cook County median household income | $83,498 (MOE 630) | ACS 2020-2024 | From the Census Summary File; not yet cross-checked |
+| S01 | Illinois population | 12,694,798 (MOE not published) | ACS 2020-2024 | From the Census Summary File; not yet cross-checked |
+BLS's own API blocks automated readers outside the workflow, so S02 and C03 were checked against FRED's copy of the same BLS series. The five ACS values could not be cross-checked from this session (the Census Data API needs a key and QuickFacts did not load); suggested for Gemini's QA pass.
 
 Scout's registry and Gemini's QA baseline were reviewed on Dec 16. Their checks now covered in code: Schaumburg place 17-68003 (Cook and DuPage parts), Cook NSA vs Illinois SA labels, ILRQGSP quarterly, PCE YoY by calendar-month join, both fed funds bounds, exact cents for debt, controlled MOE null with flag, HTML-with-HTTP-200 rejected by layout checks, no C05/C04 ratio.
 
