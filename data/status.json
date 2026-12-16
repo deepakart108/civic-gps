@@ -148,19 +148,168 @@
     "live": 13,
     "pending_source": 7
    }
+  },
+  {
+   "started_at": "2026-12-16T19:34:34Z",
+   "results": {
+    "L01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "L02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "L03": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Scout's registry: official value is a dated budget KPI (average dispatch-to-arrival, top-priority calls), not a live feed. Shown as a dated snapshot only if Deepak approves snapshot cards."
+    },
+    "L04": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Scout's registry: dated budget KPI 'Fire Response Time'; current percentile and clock boundaries not restated. Snapshot card only if approved; no trend across methods."
+    },
+    "L05": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Link only by design: SnowStat covers village-maintained roads during activated operations and has no timestamped road-level feed. No value is shown."
+    },
+    "C01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "C02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "C03": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-10-31",
+     "new_data_since_last_run": false
+    },
+    "C04": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Scout's registry: adopted FY2027 total (Dec 1, 2026 to Nov 30, 2027) is a rounded figure in an official announcement, not a feed. Snapshot card only if approved."
+    },
+    "C05": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Scout's registry: audited FY2025 governmental-funds expenditures from the ACFR (PDF). Never divided by C04. Snapshot card only if approved."
+    },
+    "S01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "S02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-10-31",
+     "new_data_since_last_run": false
+    },
+    "S03": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-06-30",
+     "new_data_since_last_run": false
+    },
+    "S04": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Scout's registry: FY2025 appropriated-funds warrants excluding transfers, from an annual PDF. Snapshot card only if approved."
+    },
+    "S05": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "On hold: the Comptroller's site warns some online data may be inaccurate during system outage recovery. No value until the warning clears and the definition is confirmed."
+    },
+    "F01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-10-31",
+     "new_data_since_last_run": false
+    },
+    "F02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-11-30",
+     "new_data_since_last_run": false
+    },
+    "F03": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-09-30",
+     "new_data_since_last_run": false
+    },
+    "F04": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-12-16",
+     "new_data_since_last_run": false
+    },
+    "F05": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-12-14",
+     "new_data_since_last_run": false
+    }
+   },
+   "finished_at": "2026-12-16T19:35:34Z",
+   "state_counts": {
+    "live": 13,
+    "pending_source": 7
+   }
   }
  ],
  "metrics": {
   "L01": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "L02": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
@@ -169,22 +318,22 @@
   "L04": {},
   "L05": {},
   "C01": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "C02": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "C03": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
@@ -192,22 +341,22 @@
   "C04": {},
   "C05": {},
   "S01": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "S02": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "S03": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
@@ -215,36 +364,36 @@
   "S04": {},
   "S05": {},
   "F01": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "F02": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "F03": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "F04": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "F05": {
-   "last_attempt_at": "2026-12-16T19:27:09Z",
-   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:34:34Z",
+   "last_success_at": "2026-12-16T19:34:34Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
