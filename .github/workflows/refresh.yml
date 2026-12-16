@@ -1,0 +1,75 @@
+name: Refresh official data
+on:
+  schedule:
+    # Daily at 15:23 UTC (after the 8:30 a.m. ET BLS/BEA release time).
+    - cron: "23 15 * * *"
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: "Metric IDs to fail on purpose, e.g. F02,F05 (test run; nothing is committed)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements.txt
+      - name: Tests must pass before data is refreshed
+        run: |
+          python -m unittest discover -s tests -t .
+          node --test tests/js/*.test.mjs
+      - name: Refresh from official sources
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          CIVIC_GPS_SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
+        run: python -m pipeline.refresh
+      - name: Validate published data
+        run: python -m unittest tests.test_pipeline.ConfigTests.test_published_data_validates
+      - name: Build site
+        run: python scripts/build_site.py dist
+      - name: Keep evidence of this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-${{ github.run_id }}
+          path: |
+            data/latest.json
+            data/status.json
+          retention-days: 30
+      - name: Commit refreshed data
+        if: ${{ inputs.simulate_failure == '' }}
+        run: |
+          git config user.name "civic-gps-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+      - name: Upload site for GitHub Pages
+        if: ${{ inputs.simulate_failure == '' && vars.PAGES_ENABLED == 'true' }}
+        uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: refresh
+    if: ${{ inputs.simulate_failure == '' && vars.PAGES_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
