@@ -62,7 +62,9 @@ class PipelineTests(unittest.TestCase):
     def test_blocked_without_history_shows_no_value(self):
         def no_key(m):
             raise base.AdapterError("CENSUS_API_KEY is not set")
-        doc = refresh.run(mini_config("L01"), self.data, registry={"census_acs5": no_key})
+        blocked = dict(M["L01"], status="blocked", adapter="census_acs5", blocker="needs key")
+        cfg = {"geographies": CONFIG["geographies"], "metrics": [blocked]}
+        doc = refresh.run(cfg, self.data, registry={"census_acs5": no_key})
         m = doc["metrics"][0]
         self.assertEqual(m["state"], "blocked")
         self.assertIsNone(m["latest"])

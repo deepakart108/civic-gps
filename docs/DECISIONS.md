@@ -9,6 +9,7 @@
 - **Cook County unemployment (C03) is not seasonally adjusted** (BLS publishes no SA county series), so month-over-month change is not shown; only year-ago.
 - **ACS comparisons use non-overlapping 5-year periods only**, per Census guidance.
 - **No value is ever filled in by hand or by a model.** Missing means "Not available". Fixtures live only in `tests/` and are labeled as format fixtures.
-- **Census key is required now.** ACS metrics are marked blocked, not hidden.
-- **Seven indicators wait on Scout's registry** instead of Claude Duet picking sources, to avoid duplicating Scout's role.
+- **ACS comes from the keyless table-based Summary File**, the route Scout tested; the keyed Census API adapter stays as an alternative.
+- **Sources follow Scout's registry**, not my own picks, to avoid duplicating Scout's role. Snapshot metrics stay off until Deepak decides; S05 stays on hold; L05 stays link only.
+- **Debt keeps the source's decimal string** (`value_text`) so the card can show every cent.
 - **Preview waits for a real repository.** I did not publish a preview with sample data, because it could be mistaken for real figures.

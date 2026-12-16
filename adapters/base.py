@@ -16,6 +16,7 @@ ALLOWED_HOSTS = {
     "api.bls.gov",
     "api.fiscaldata.treasury.gov",
     "api.census.gov",
+    "www2.census.gov",
 }
 
 USER_AGENT = "CivicGPS/1.0 (open-source public-data dashboard; +https://github.com/deepakart108/civic-gps)"
@@ -69,6 +70,36 @@ def http_get(url: str, *, data: bytes | None = None, headers: dict | None = None
     raise AdapterError(f"Fetch failed for {host}: {last_err}")
 
 
+def http_lines(url: str, *, max_bytes: int = 80 * 1024 * 1024):
+    """Stream a large text file line by line (allowlist, timeout, size cap, retries before the first byte)."""
+    host = urllib.parse.urlparse(url).hostname or ""
+    if host not in ALLOWED_HOSTS:
+        raise AdapterError(f"Host not on the source allowlist: {host}")
+    last_err: Exception | None = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            resp = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}),
+                                          timeout=TIMEOUT_SECONDS)
+            break
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if exc.code < 500 and exc.code != 429:
+                raise AdapterError(f"Fetch failed for {host}: {exc}") from exc
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            last_err = exc
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(2 ** attempt)
+    else:
+        raise AdapterError(f"Fetch failed for {host}: {last_err}")
+    read = 0
+    with resp:
+        for raw in resp:
+            read += len(raw)
+            if read > max_bytes:
+                raise AdapterError("Response larger than the size cap")
+            yield raw.decode("utf-8", errors="replace").rstrip("\r\n")
+
+
 def http_json(url: str, **kw) -> dict:
     try:
         return json.loads(http_get(url, **kw).decode("utf-8"))
@@ -83,7 +114,7 @@ def revision_id(metric_id: str, geography_id: str, period_start: str, value, ext
 
 def make_observation(metric: dict, *, value, period_start: str, period_end: str, retrieved_at: str,
                      source_url: str, raw_vintage: str, source_release_at=None, moe=None,
-                     quality_flags=None, value_lower=None, components=None) -> dict:
+                     quality_flags=None, value_lower=None, components=None, value_text=None) -> dict:
     obs = {
         "metric_id": metric["metric_id"],
         "geography_id": metric["geography_id"],
@@ -109,4 +140,6 @@ def make_observation(metric: dict, *, value, period_start: str, period_end: str,
         obs["value_lower"] = value_lower
     if components:
         obs["components"] = components
+    if value_text is not None:
+        obs["value_text"] = value_text
     return obs

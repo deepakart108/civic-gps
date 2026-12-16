@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from decimal import Decimal, InvalidOperation
 
 from .base import AdapterError, check_simulated_failure, http_get, make_observation, utc_now
 
@@ -11,10 +12,26 @@ FIELDS = "record_date,tot_pub_debt_out_amt,debt_held_public_amt,intragov_hold_am
 
 
 def _num(v):
-    try:
-        return round(float(v), 2)
-    except (TypeError, ValueError):
+    """Exact decimal string -> number, or None. A legacy 0.00 breakout means 'not reported', never zero debt."""
+    text = _text(v)
+    if text is None:
         return None
+    f = float(text)
+    if f"{f:.2f}" != f"{Decimal(text):.2f}":
+        raise AdapterError(f"Value {text} cannot be held exactly; refusing to round")
+    return f
+
+
+def _text(v):
+    if v in (None, "", "null"):
+        return None
+    try:
+        d = Decimal(str(v))
+    except InvalidOperation:
+        return None
+    if d == 0:
+        return None
+    return f"{d:.2f}"
 
 
 def parse_response(payload: dict) -> list[dict]:
@@ -28,6 +45,7 @@ def parse_response(payload: dict) -> list[dict]:
         rows.append({
             "date": r["record_date"],
             "total": _num(r.get("tot_pub_debt_out_amt")),
+            "total_text": _text(r.get("tot_pub_debt_out_amt")),
             "public": _num(r.get("debt_held_public_amt")),
             "intragov": _num(r.get("intragov_hold_amt")),
         })
@@ -62,7 +80,7 @@ def fetch_debt(metric: dict, *, fetch=http_get) -> list[dict]:
     out = []
     for r in rows:
         out.append(make_observation(
-            metric, value=r["total"], period_start=r["date"], period_end=r["date"], retrieved_at=retrieved,
+            metric, value=r["total"], value_text=r["total_text"], period_start=r["date"], period_end=r["date"], retrieved_at=retrieved,
             source_url=f"{API}?filter=record_date:eq:{r['date']}",
             raw_vintage=f"Treasury debt_to_penny retrieved {retrieved}",
             components={"debt_held_by_public": r["public"], "intragovernmental_holdings": r["intragov"]},

@@ -13,7 +13,7 @@ Illinois and the United States. Mobile-first, no account, no location access.
 | Path | What it is |
 |---|---|
 | `config/metrics.json` | The 20 MVP indicators from spec v1.0, with source, cadence, adjustment, methodology and state (`live`, `blocked`, `pending_source`). |
-| `adapters/` | Source adapters (Python, standard library only): FRED, BLS LAUS, Treasury Fiscal Data, Census ACS 5-year. HTTP goes through an allowlist with timeouts, a size cap and bounded retries. |
+| `adapters/` | Source adapters (Python, standard library only): FRED, BLS LAUS, Treasury Fiscal Data, Census ACS 5-year (Summary File, plus keyed API as an alternative). HTTP goes through an allowlist with timeouts, a size cap and bounded retries. |
 | `schema/observation.schema.json` | The data contract (spec section 4) as JSON Schema. Every observation is validated before it is published. |
 | `pipeline/refresh.py` | The refresh job: runs adapters, validates, keeps last-known-good on failure (marked stale with time and reason), writes `data/`. |
 | `data/observations/<id>.json` | Latest full official series per metric (validated). |
@@ -37,15 +37,17 @@ python -m http.server -d dist 8000             # open http://localhost:8000
 ```
 
 Optional keys (free, never committed, read from the environment):
-`CENSUS_API_KEY` turns on the five ACS indicators; `BLS_API_KEY` lets BLS
+`CENSUS_API_KEY` is optional (the keyless ACS Summary File is used by default); `BLS_API_KEY` lets BLS
 return 15 years of history instead of 3.
 
 ## Indicator coverage (spec v1.0)
 
-Live: C03, S02, S03, F01, F02, F03, F04, F05 (8 of 20).
-Blocked on a free Census API key: L01, L02, C01, C02, S01 (adapter built and tested).
-Waiting on a verified source from Scout's registry: L03, L04, L05, C04, C05, S04, S05
-(the dashboard shows the official link and says why no value is shown).
+Wired to tested machine-readable official routes from Scout's source registry
+(13 of 20): L01, L02, C01, C02, S01 (ACS Summary File, no key), C03, S02 (BLS),
+S03, F01, F02, F03, F04 (FRED), F05 (Treasury).
+Dated official snapshots, shown only if Deepak approves snapshot cards: L03, L04, C04, C05, S04.
+Link only by design: L05 (SnowStat). On hold for a publisher warning: S05.
+Until then the dashboard shows the official link and says why no value is shown.
 
 See `docs/STATUS.md` for the current evidence and `docs/DATA_DICTIONARY.md` for definitions.
 

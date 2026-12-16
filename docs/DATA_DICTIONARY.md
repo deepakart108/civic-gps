@@ -1,40 +1,38 @@
 # Civic GPS data dictionary
 
-Generated from `config/metrics.json` (spec v1.0, 20 MVP indicators). Status meanings: **live** = adapter built and tested, fetched by the refresh job; **blocked** = adapter built, needs a free key; **pending_source** = no verified official source yet (waiting on Scout's source registry), the dashboard shows the official link only.
+Generated from `config/metrics.json` (spec v1.0, 20 MVP indicators; sources per Scout's source-registry.csv, Dec 16, 2026). Status: **live** = adapter built and tested, fetched by the refresh job; **pending_source** = no value shown (dated snapshot awaiting a product decision, link only, or on hold); the reason is in `blocker`.
 
 ## Observation fields (data contract)
 
-See `schema/observation.schema.json`. Every published value carries: metric_id, geography_id, period_start, period_end, value (null when missing, never zero), unit, source_owner, dataset_id, source_url, retrieved_at, release_date when published, quality_flags (preliminary, missing_in_source, derived_by_civic_gps, five_year_estimate), margin_of_error for ACS, revision_id (hash of the source record) and ingestion_status (ok or stale).
+See `schema/observation.schema.json`. Every published value carries: metric_id, geography_id, period_start, period_end, value (null when missing, never zero), unit, source_url, dataset_id, retrieved_at, source_release_at when known, raw_vintage, revision_id, adjustment, methodology, price_basis, margin_of_error (ACS), ingestion_status (ok or stale), quality_flags (preliminary, missing_in_source, derived_by_civic_gps, five_year_estimate, moe_controlled), and optional value_lower (range), components (debt split) and value_text (exact decimal from source).
 
 ## Indicators
 
 ### L01 Population
 - **geography_id:** 1768003
-- **status:** blocked
+- **status:** live
 - **unit:** people
 - **cadence:** annual (ACS 5-year)
 - **adjustment:** not applicable
 - **source_owner:** U.S. Census Bureau
-- **dataset_id:** ACS 5-year B01003_001E
+- **dataset_id:** ACS 5-year table-based Summary File B01003
 - **source_url:** https://www.census.gov/data/developers/data-sets/acs-5year.html
-- **adapter:** census_acs5
-- **methodology:** American Community Survey 5-year estimate of total population with 90% margin of error (B01003_001M). Compare non-overlapping 5-year periods only.
-- **blocker:** Census Data API now requires a free API key. Add it as the CENSUS_API_KEY repository secret.
-- **params:** `{"variable": "B01003_001", "geo": "place:68003", "in": "state:17"}`
+- **adapter:** census_acs5_sf
+- **methodology:** American Community Survey 5-year estimate of total population with 90% margin of error (B01003_001M). Compare non-overlapping 5-year periods only. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).
+- **params:** `{"table": "B01003", "sf_geo_id": "1600000US1768003", "api_variable": "B01003_001", "api_geo": "place:68003", "api_in": "state:17"}`
 
 ### L02 Median household income
 - **geography_id:** 1768003
-- **status:** blocked
+- **status:** live
 - **unit:** USD
 - **cadence:** annual (ACS 5-year)
 - **adjustment:** not applicable
 - **source_owner:** U.S. Census Bureau
-- **dataset_id:** ACS 5-year B19013_001E
+- **dataset_id:** ACS 5-year table-based Summary File B19013
 - **source_url:** https://www.census.gov/data/developers/data-sets/acs-5year.html
-- **adapter:** census_acs5
-- **methodology:** ACS 5-year median household income with 90% margin of error (B19013_001M). Dollar vintage is the last year of the period, so periods are not directly comparable without inflation adjustment.
-- **blocker:** Census Data API now requires a free API key. Add it as the CENSUS_API_KEY repository secret.
-- **params:** `{"variable": "B19013_001", "geo": "place:68003", "in": "state:17"}`
+- **adapter:** census_acs5_sf
+- **methodology:** ACS 5-year median household income with 90% margin of error (B19013_001M). Dollar vintage is the last year of the period, so periods are not directly comparable without inflation adjustment. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).
+- **params:** `{"table": "B19013", "sf_geo_id": "1600000US1768003", "api_variable": "B19013_001", "api_geo": "place:68003", "api_in": "state:17"}`
 
 ### L03 Police emergency response time
 - **geography_id:** 1768003
@@ -43,9 +41,9 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** to verify
 - **adjustment:** not applicable
 - **source_owner:** Village of Schaumburg Police Department
-- **source_url:** https://www.villageofschaumburg.com/government/general-government/monthly-reports
+- **source_url:** https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=176
 - **methodology:** Not integrated. The village publishes department KPI dashboards and monthly reports; the definition (dispatch-to-arrival, call-to-arrival, priority level) must be verified before any value is shown.
-- **blocker:** Waiting for Scout's source registry: exact KPI definition, cadence and a machine-readable source are not yet verified.
+- **blocker:** Scout's registry: official value is a dated budget KPI (average dispatch-to-arrival, top-priority calls), not a live feed. Shown as a dated snapshot only if Deepak approves snapshot cards.
 
 ### L04 Fire emergency response time
 - **geography_id:** 1768003
@@ -54,9 +52,9 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** to verify
 - **adjustment:** not applicable
 - **source_owner:** Village of Schaumburg Fire Department
-- **source_url:** https://www.villageofschaumburg.com/government/general-government/monthly-reports
+- **source_url:** https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=157
 - **methodology:** Not integrated. Exact metric (percentile or average, call types included) must be verified before any value is shown.
-- **blocker:** Waiting for Scout's source registry: exact KPI definition, cadence and a machine-readable source are not yet verified.
+- **blocker:** Scout's registry: dated budget KPI 'Fire Response Time'; current percentile and clock boundaries not restated. Snapshot card only if approved; no trend across methods.
 
 ### L05 Snow and ice service status
 - **geography_id:** 1768003
@@ -65,37 +63,35 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** event-driven
 - **adjustment:** not applicable
 - **source_owner:** Village of Schaumburg Public Works
-- **source_url:** https://www.villageofschaumburg.com/government
+- **source_url:** https://www.schaumburg.com/snowstat
 - **methodology:** Service information link only. Civic GPS does not show live clearance status.
-- **blocker:** Link only. No official timestamped road-level feed has been verified; plowed roads are never inferred from vehicle positions.
+- **blocker:** Link only by design: SnowStat covers village-maintained roads during activated operations and has no timestamped road-level feed. No value is shown.
 
 ### C01 Population
 - **geography_id:** 17031
-- **status:** blocked
+- **status:** live
 - **unit:** people
 - **cadence:** annual (ACS 5-year)
 - **adjustment:** not applicable
 - **source_owner:** U.S. Census Bureau
-- **dataset_id:** ACS 5-year B01003_001E
+- **dataset_id:** ACS 5-year table-based Summary File B01003
 - **source_url:** https://www.census.gov/data/developers/data-sets/acs-5year.html
-- **adapter:** census_acs5
-- **methodology:** ACS 5-year total population with 90% margin of error.
-- **blocker:** Census Data API now requires a free API key. Add it as the CENSUS_API_KEY repository secret.
-- **params:** `{"variable": "B01003_001", "geo": "county:031", "in": "state:17"}`
+- **adapter:** census_acs5_sf
+- **methodology:** ACS 5-year total population with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).
+- **params:** `{"table": "B01003", "sf_geo_id": "0500000US17031", "api_variable": "B01003_001", "api_geo": "county:031", "api_in": "state:17"}`
 
 ### C02 Median household income
 - **geography_id:** 17031
-- **status:** blocked
+- **status:** live
 - **unit:** USD
 - **cadence:** annual (ACS 5-year)
 - **adjustment:** not applicable
 - **source_owner:** U.S. Census Bureau
-- **dataset_id:** ACS 5-year B19013_001E
+- **dataset_id:** ACS 5-year table-based Summary File B19013
 - **source_url:** https://www.census.gov/data/developers/data-sets/acs-5year.html
-- **adapter:** census_acs5
-- **methodology:** ACS 5-year median household income with 90% margin of error.
-- **blocker:** Census Data API now requires a free API key. Add it as the CENSUS_API_KEY repository secret.
-- **params:** `{"variable": "B19013_001", "geo": "county:031", "in": "state:17"}`
+- **adapter:** census_acs5_sf
+- **methodology:** ACS 5-year median household income with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).
+- **params:** `{"table": "B19013", "sf_geo_id": "0500000US17031", "api_variable": "B19013_001", "api_geo": "county:031", "api_in": "state:17"}`
 
 ### C03 Unemployment rate
 - **geography_id:** 17031
@@ -117,9 +113,9 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** annual
 - **adjustment:** not applicable
 - **source_owner:** Cook County Department of Budget and Management Services
-- **source_url:** https://www.cookcountyil.gov/Budget
+- **source_url:** https://www.cookcountyil.gov/news/cook-countys-strong-fiscal-leadership-delivers-balanced-976-billion-budget
 - **methodology:** Not integrated. Appropriations (adopted budget) must be kept separate from actual expenditures (C05).
-- **blocker:** Waiting for Scout's source registry: fund scope and a machine-readable source are not yet verified.
+- **blocker:** Scout's registry: adopted FY2027 total (Dec 1, 2026 to Nov 30, 2027) is a rounded figure in an official announcement, not a feed. Snapshot card only if approved.
 
 ### C05 Actual county expenditures
 - **geography_id:** 17031
@@ -128,23 +124,22 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** to verify
 - **adjustment:** not applicable
 - **source_owner:** Cook County
-- **source_url:** https://datacatalog.cookcountyil.gov/
+- **source_url:** https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2026-07/Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=55
 - **methodology:** Not integrated. No budget-utilization figure is shown until C04 and C05 use the same fiscal year, fund scope and reporting basis.
-- **blocker:** Waiting for Scout's source registry and a fiscal-year and fund-scope reconciliation with C04.
+- **blocker:** Scout's registry: audited FY2025 governmental-funds expenditures from the ACFR (PDF). Never divided by C04. Snapshot card only if approved.
 
 ### S01 Population
 - **geography_id:** 17
-- **status:** blocked
+- **status:** live
 - **unit:** people
 - **cadence:** annual (ACS 5-year)
 - **adjustment:** not applicable
 - **source_owner:** U.S. Census Bureau
-- **dataset_id:** ACS 5-year B01003_001E
+- **dataset_id:** ACS 5-year table-based Summary File B01003
 - **source_url:** https://www.census.gov/data/developers/data-sets/acs-5year.html
-- **adapter:** census_acs5
-- **methodology:** ACS 5-year total population with 90% margin of error.
-- **blocker:** Census Data API now requires a free API key. Add it as the CENSUS_API_KEY repository secret.
-- **params:** `{"variable": "B01003_001", "geo": "state:17", "in": null}`
+- **adapter:** census_acs5_sf
+- **methodology:** ACS 5-year total population with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).
+- **params:** `{"table": "B01003", "sf_geo_id": "0400000US17", "api_variable": "B01003_001", "api_geo": "state:17"}`
 
 ### S02 Unemployment rate
 - **geography_id:** 17
@@ -179,9 +174,9 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** to verify
 - **adjustment:** not applicable
 - **source_owner:** Illinois Office of the Comptroller
-- **source_url:** https://par.illinoiscomptroller.gov/
+- **source_url:** https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/TradBudg/FY2025TraditionalBudgetary.pdf#page=17
 - **methodology:** Not integrated. State-funds and all-funds measures must be labeled separately.
-- **blocker:** Waiting for Scout's source registry: state funds versus all funds, and a machine-readable source.
+- **blocker:** Scout's registry: FY2025 appropriated-funds warrants excluding transfers, from an annual PDF. Snapshot card only if approved.
 
 ### S05 State payment backlog
 - **geography_id:** 17
@@ -190,9 +185,9 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **cadence:** to verify
 - **adjustment:** not applicable
 - **source_owner:** Illinois Office of the Comptroller
-- **source_url:** https://par.illinoiscomptroller.gov/
+- **source_url:** https://www.illinoiscomptroller.gov/Index.cfm
 - **methodology:** Not integrated. Not all obligations in a backlog are overdue; the official definition will be quoted when integrated.
-- **blocker:** Waiting for Scout's source registry: the Comptroller's backlog definition and cadence must be verified.
+- **blocker:** On hold: the Comptroller's site warns some online data may be inaccurate during system outage recovery. No value until the warning clears and the definition is confirmed.
 
 ### F01 PCE inflation, year over year
 - **geography_id:** US

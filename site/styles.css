@@ -57,6 +57,7 @@ body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, s
 .value { font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin: 4px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .value.na { font-size: 1.2rem; color: var(--text-secondary); font-weight: 600; }
 .period { color: var(--text-secondary); font-size: .88rem; margin: 2px 0 6px; }
+.exact { color: var(--text-secondary); font-size: .85rem; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .changes, .meta { list-style: none; padding: 0; margin: 4px 0; font-size: .88rem; }
 .changes li { margin: 2px 0; }
 .target { font-size: .85rem; margin: 4px 0; }

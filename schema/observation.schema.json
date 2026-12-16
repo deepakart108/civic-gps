@@ -28,6 +28,7 @@
     "margin_of_error": {"type": ["number", "null"]},
     "ingestion_status": {"type": "string", "enum": ["ok", "stale"]},
     "quality_flags": {"type": "array", "items": {"type": "string", "enum": [
-      "preliminary", "missing_in_source", "derived_by_civic_gps", "five_year_estimate"]}}
+      "preliminary", "missing_in_source", "derived_by_civic_gps", "five_year_estimate", "moe_controlled"]}},
+    "value_text": {"type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$"}
   }
 }

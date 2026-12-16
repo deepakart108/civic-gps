@@ -60,6 +60,15 @@ function money(abs, digits = 2) {
   return `$${Math.round(abs).toLocaleString("en-US")}`;
 }
 
+/** Exact dollars and cents from the source's decimal string, e.g. "40813138718473.76" -> "$40,813,138,718,473.76". */
+export function formatExactMoney(text) {
+  if (typeof text !== "string" || !/^-?[0-9]+(\.[0-9]+)?$/.test(text)) return null;
+  const neg = text.startsWith("-");
+  const [whole, frac = ""] = text.replace("-", "").split(".");
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `${neg ? MINUS : ""}$${grouped}${frac ? "." + frac.padEnd(2, "0") : ""}`;
+}
+
 /** Display a value. Null always reads "Not available", never 0. */
 export function formatValue(metric, value, lower = null) {
   if (value === null || value === undefined || Number.isNaN(value)) return "Not available";

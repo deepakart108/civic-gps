@@ -45,15 +45,15 @@ def fetch_acs5(metric: dict, *, fetch=http_get, years: list[int] | None = None) 
     if not key:
         raise AdapterError("CENSUS_API_KEY is not set; the Census Data API requires a key")
     p = metric["params"]
-    var = p["variable"]
+    var = p.get("api_variable") or p["variable"]
     retrieved = utc_now()
     this_year = date.today().year
     years = years or list(range(this_year - 1, 2009, -1))
     out = []
     for y in years:
-        q = {"get": f"NAME,{var}E,{var}M", "for": p["geo"], "key": key}
-        if p.get("in"):
-            q["in"] = p["in"]
+        q = {"get": f"NAME,{var}E,{var}M", "for": p.get("api_geo") or p["geo"], "key": key}
+        if p.get("api_in") or p.get("in"):
+            q["in"] = p.get("api_in") or p["in"]
         public_q = {k: v for k, v in q.items() if k != "key"}
         public_url = API.format(year=y) + "?" + urllib.parse.urlencode(public_q, safe=":,")
         url = API.format(year=y) + "?" + urllib.parse.urlencode(q, safe=":,")

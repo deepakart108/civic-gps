@@ -5,7 +5,7 @@ dicts that follow schema/observation.schema.json. Adapters never invent
 values: a missing or suppressed official value becomes None (null).
 """
 from .base import AdapterError, SimulatedFailure  # noqa: F401
-from . import fred, bls, treasury, census
+from . import fred, bls, treasury, census, census_sf
 
 REGISTRY = {
     "fred_csv": fred.fetch_series,
@@ -13,4 +13,5 @@ REGISTRY = {
     "bls_timeseries": bls.fetch_series,
     "treasury_debt_to_penny": treasury.fetch_debt,
     "census_acs5": census.fetch_acs5,
+    "census_acs5_sf": census_sf.fetch_acs5_sf,
 }

@@ -45,3 +45,9 @@ test("every state has a text label, not color alone", () => {
     assert.ok(l.text.length > 3 && l.icon);
   }
 });
+
+import { formatExactMoney } from "../../site/format.js";
+test("exact money keeps every cent", () => {
+  assert.equal(formatExactMoney("40813138718473.76"), "$40,813,138,718,473.76");
+  assert.equal(formatExactMoney("abc"), null);
+});

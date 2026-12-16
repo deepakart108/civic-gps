@@ -1,7 +1,7 @@
 // Civic GPS dashboard. Reads the static snapshot written by the refresh job.
 // All text from data files is inserted with textContent, never as HTML.
 import {
-  formatChange, formatDate, formatPeriod, formatShortPeriod, formatTimestamp, formatValue, stateLabel,
+  formatChange, formatDate, formatPeriod, formatShortPeriod, formatTimestamp, formatValue, formatExactMoney, stateLabel,
 } from "./format.js";
 
 const TABS = [
@@ -110,6 +110,8 @@ function renderCard(m) {
   const latest = m.latest;
   if (latest) {
     card.append(h("p", { class: "value", text: formatValue(m, latest.value, latest.value_lower ?? null) }));
+    const exact = formatExactMoney(latest.value_text);
+    if (exact) card.append(h("p", { class: "exact", text: `Exact: ${exact}` }));
     const flags = latest.quality_flags || [];
     let period = formatPeriod(m, latest);
     if (flags.includes("preliminary")) period += " · preliminary";
@@ -119,6 +121,8 @@ function renderCard(m) {
     }
     if (latest.margin_of_error !== null && latest.margin_of_error !== undefined) {
       card.append(h("p", { class: "target", text: `Margin of error (90%): ±${formatValue(m, latest.margin_of_error)}` }));
+    } else if ((latest.quality_flags || []).includes("moe_controlled")) {
+      card.append(h("p", { class: "target", text: "Margin of error: not published (Census controls this estimate)" }));
     }
     card.append(m.target
       ? h("p", { class: "target" }, `Official target: ${formatValue({ ...m, kind: "rate" }, m.target.value)} (`, safeLink(m.target.source_url, m.target.owner), ")")
