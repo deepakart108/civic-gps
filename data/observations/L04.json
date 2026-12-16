@@ -1,0 +1,24 @@
+[
+ {
+  "metric_id": "L04",
+  "geography_id": "1768003",
+  "value": 7.316667,
+  "unit": "minutes",
+  "period_start": "2025-05-01",
+  "period_end": "2026-03-01",
+  "source_release_at": "April 2026",
+  "retrieved_at": "2026-12-16T23:05:00Z",
+  "source_url": "https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=157",
+  "dataset_id": "Village of Schaumburg FY 26/27 budget document, department KPI table",
+  "raw_vintage": "reviewed snapshot: 7:19 (minutes:seconds); village target 7:00 or less",
+  "revision_id": "3ea38c55ad641ed6",
+  "adjustment": "not applicable",
+  "methodology": "Dated official snapshot, not live. Fire Department response time as published in the village's KPI table for village fiscal year 2025/26 to date as of Mar 1, 2026 (7:19; target 7:00 or less, the accreditation standard named by the village). The table does not say whether this is an average or a percentile, or which call types it covers; the separate turnout time that year was 1:35. Updated by hand when the village publishes its next budget.",
+  "price_basis": null,
+  "margin_of_error": null,
+  "ingestion_status": "ok",
+  "quality_flags": [
+   "reviewed_snapshot"
+  ]
+ }
+]
