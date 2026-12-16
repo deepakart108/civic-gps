@@ -1,0 +1,4398 @@
+{
+ "generated_at": "2026-12-16T19:27:09Z",
+ "spec_version": "1.0",
+ "state_counts": {
+  "live": 13,
+  "pending_source": 7
+ },
+ "notice": "Values come only from official sources. Missing data is shown as not available, never as zero.",
+ "metrics": [
+  {
+   "metric_id": "L01",
+   "name": "Population",
+   "geography_id": "1768003",
+   "geography_name": "Village of Schaumburg",
+   "level": "local",
+   "unit": "people",
+   "kind": "count",
+   "cadence": "annual (ACS 5-year)",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "American Community Survey 5-year estimate of total population with 90% margin of error (B01003_001M). Compare non-overlapping 5-year periods only. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+   "source_owner": "U.S. Census Bureau",
+   "source_url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+   "dataset_id": "ACS 5-year table-based Summary File B01003",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "L01",
+    "geography_id": "1768003",
+    "value": 76868.0,
+    "unit": "people",
+    "period_start": "2020-01-01",
+    "period_end": "2024-12-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:09Z",
+    "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "dataset_id": "ACS 5-year table-based Summary File B01003",
+    "raw_vintage": "ACS 5-year 2020-2024 summary file",
+    "revision_id": "416ee054cf097746",
+    "adjustment": "not applicable",
+    "methodology": "American Community Survey 5-year estimate of total population with 90% margin of error (B01003_001M). Compare non-overlapping 5-year periods only. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+    "price_basis": null,
+    "margin_of_error": 548.0,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "five_year_estimate"
+    ]
+   },
+   "comparisons": [],
+   "history": [
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2024-12-31",
+     "value": 76868.0
+    }
+   ]
+  },
+  {
+   "metric_id": "L02",
+   "name": "Median household income",
+   "geography_id": "1768003",
+   "geography_name": "Village of Schaumburg",
+   "level": "local",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "annual (ACS 5-year)",
+   "adjustment": "not applicable",
+   "price_basis": "inflation-adjusted dollars of the final year of each 5-year period",
+   "methodology": "ACS 5-year median household income with 90% margin of error (B19013_001M). Dollar vintage is the last year of the period, so periods are not directly comparable without inflation adjustment. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+   "source_owner": "U.S. Census Bureau",
+   "source_url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+   "dataset_id": "ACS 5-year table-based Summary File B19013",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "L02",
+    "geography_id": "1768003",
+    "value": 97514.0,
+    "unit": "USD",
+    "period_start": "2020-01-01",
+    "period_end": "2024-12-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:11Z",
+    "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "dataset_id": "ACS 5-year table-based Summary File B19013",
+    "raw_vintage": "ACS 5-year 2020-2024 summary file",
+    "revision_id": "0ba5d0347a39014a",
+    "adjustment": "not applicable",
+    "methodology": "ACS 5-year median household income with 90% margin of error (B19013_001M). Dollar vintage is the last year of the period, so periods are not directly comparable without inflation adjustment. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+    "price_basis": "inflation-adjusted dollars of the final year of each 5-year period",
+    "margin_of_error": 3306.0,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "five_year_estimate"
+    ]
+   },
+   "comparisons": [],
+   "history": [
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2024-12-31",
+     "value": 97514.0
+    }
+   ]
+  },
+  {
+   "metric_id": "L03",
+   "name": "Police emergency response time",
+   "geography_id": "1768003",
+   "geography_name": "Village of Schaumburg",
+   "level": "local",
+   "unit": "minutes",
+   "kind": "duration",
+   "cadence": "to verify",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "Not integrated. The village publishes department KPI dashboards and monthly reports; the definition (dispatch-to-arrival, call-to-arrival, priority level) must be verified before any value is shown.",
+   "source_owner": "Village of Schaumburg Police Department",
+   "source_url": "https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=176",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "Scout's registry: official value is a dated budget KPI (average dispatch-to-arrival, top-priority calls), not a live feed. Shown as a dated snapshot only if Deepak approves snapshot cards.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "L04",
+   "name": "Fire emergency response time",
+   "geography_id": "1768003",
+   "geography_name": "Village of Schaumburg",
+   "level": "local",
+   "unit": "minutes",
+   "kind": "duration",
+   "cadence": "to verify",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "Not integrated. Exact metric (percentile or average, call types included) must be verified before any value is shown.",
+   "source_owner": "Village of Schaumburg Fire Department",
+   "source_url": "https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=157",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "Scout's registry: dated budget KPI 'Fire Response Time'; current percentile and clock boundaries not restated. Snapshot card only if approved; no trend across methods.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "L05",
+   "name": "Snow and ice service status",
+   "geography_id": "1768003",
+   "geography_name": "Village of Schaumburg",
+   "level": "local",
+   "unit": "status",
+   "kind": "link",
+   "cadence": "event-driven",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "Service information link only. Civic GPS does not show live clearance status.",
+   "source_owner": "Village of Schaumburg Public Works",
+   "source_url": "https://www.schaumburg.com/snowstat",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "Link only by design: SnowStat covers village-maintained roads during activated operations and has no timestamped road-level feed. No value is shown.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "C01",
+   "name": "Population",
+   "geography_id": "17031",
+   "geography_name": "Cook County",
+   "level": "county",
+   "unit": "people",
+   "kind": "count",
+   "cadence": "annual (ACS 5-year)",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "ACS 5-year total population with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+   "source_owner": "U.S. Census Bureau",
+   "source_url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+   "dataset_id": "ACS 5-year table-based Summary File B01003",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "C01",
+    "geography_id": "17031",
+    "value": 5182090.0,
+    "unit": "people",
+    "period_start": "2020-01-01",
+    "period_end": "2024-12-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:12Z",
+    "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "dataset_id": "ACS 5-year table-based Summary File B01003",
+    "raw_vintage": "ACS 5-year 2020-2024 summary file",
+    "revision_id": "3e6ac3e74889ae40",
+    "adjustment": "not applicable",
+    "methodology": "ACS 5-year total population with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+    "price_basis": null,
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "five_year_estimate",
+     "moe_controlled"
+    ]
+   },
+   "comparisons": [],
+   "history": [
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2024-12-31",
+     "value": 5182090.0
+    }
+   ]
+  },
+  {
+   "metric_id": "C02",
+   "name": "Median household income",
+   "geography_id": "17031",
+   "geography_name": "Cook County",
+   "level": "county",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "annual (ACS 5-year)",
+   "adjustment": "not applicable",
+   "price_basis": "inflation-adjusted dollars of the final year of each 5-year period",
+   "methodology": "ACS 5-year median household income with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+   "source_owner": "U.S. Census Bureau",
+   "source_url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+   "dataset_id": "ACS 5-year table-based Summary File B19013",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "C02",
+    "geography_id": "17031",
+    "value": 83498.0,
+    "unit": "USD",
+    "period_start": "2020-01-01",
+    "period_end": "2024-12-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:12Z",
+    "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "dataset_id": "ACS 5-year table-based Summary File B19013",
+    "raw_vintage": "ACS 5-year 2020-2024 summary file",
+    "revision_id": "a19b7b44f47b0d28",
+    "adjustment": "not applicable",
+    "methodology": "ACS 5-year median household income with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+    "price_basis": "inflation-adjusted dollars of the final year of each 5-year period",
+    "margin_of_error": 630.0,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "five_year_estimate"
+    ]
+   },
+   "comparisons": [],
+   "history": [
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2024-12-31",
+     "value": 83498.0
+    }
+   ]
+  },
+  {
+   "metric_id": "C03",
+   "name": "Unemployment rate",
+   "geography_id": "17031",
+   "geography_name": "Cook County",
+   "level": "county",
+   "unit": "percent",
+   "kind": "rate",
+   "cadence": "monthly",
+   "adjustment": "not seasonally adjusted",
+   "price_basis": null,
+   "methodology": "Local Area Unemployment Statistics, Cook County. County data are not seasonally adjusted, so compare the same month across years. The latest month is often preliminary.",
+   "source_owner": "U.S. Bureau of Labor Statistics",
+   "source_url": "https://data.bls.gov/timeseries/LAUCN170310000000003",
+   "dataset_id": "BLS LAUS LAUCN170310000000003",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "C03",
+    "geography_id": "17031",
+    "value": 4.4,
+    "unit": "percent",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:12Z",
+    "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/LAUCN170310000000003",
+    "dataset_id": "BLS LAUS LAUCN170310000000003",
+    "raw_vintage": "BLS LAUCN170310000000003 retrieved 2026-12-16T19:27:12Z",
+    "revision_id": "0832fe37f2db2401",
+    "adjustment": "not seasonally adjusted",
+    "methodology": "Local Area Unemployment Statistics, Cook County. County data are not seasonally adjusted, so compare the same month across years. The latest month is often preliminary.",
+    "price_basis": null,
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "preliminary"
+    ]
+   },
+   "comparisons": [],
+   "history": [
+    {
+     "period_start": "2024-01-01",
+     "period_end": "2024-01-31",
+     "value": 4.8
+    },
+    {
+     "period_start": "2024-02-01",
+     "period_end": "2024-02-29",
+     "value": 5.2
+    },
+    {
+     "period_start": "2024-03-01",
+     "period_end": "2024-03-31",
+     "value": 4.9
+    },
+    {
+     "period_start": "2024-04-01",
+     "period_end": "2024-04-30",
+     "value": 4.8
+    },
+    {
+     "period_start": "2024-05-01",
+     "period_end": "2024-05-31",
+     "value": 5.2
+    },
+    {
+     "period_start": "2024-06-01",
+     "period_end": "2024-06-30",
+     "value": 6.4
+    },
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-07-31",
+     "value": 6.3
+    },
+    {
+     "period_start": "2024-08-01",
+     "period_end": "2024-08-31",
+     "value": 6.0
+    },
+    {
+     "period_start": "2024-09-01",
+     "period_end": "2024-09-30",
+     "value": 5.4
+    },
+    {
+     "period_start": "2024-10-01",
+     "period_end": "2024-10-31",
+     "value": 5.4
+    },
+    {
+     "period_start": "2024-11-01",
+     "period_end": "2024-11-30",
+     "value": 5.1
+    },
+    {
+     "period_start": "2024-12-01",
+     "period_end": "2024-12-31",
+     "value": 4.5
+    },
+    {
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "value": 5.3
+    },
+    {
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-31",
+     "value": 5.0
+    },
+    {
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-30",
+     "value": 4.7
+    },
+    {
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-31",
+     "value": 4.6
+    },
+    {
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-30",
+     "value": 5.0
+    },
+    {
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-31",
+     "value": 5.0
+    },
+    {
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-31",
+     "value": 4.7
+    },
+    {
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-30",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-31",
+     "value": null
+    },
+    {
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-30",
+     "value": 4.9
+    },
+    {
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-31",
+     "value": 4.6
+    },
+    {
+     "period_start": "2026-01-01",
+     "period_end": "2026-01-31",
+     "value": 5.3
+    },
+    {
+     "period_start": "2026-02-01",
+     "period_end": "2026-02-28",
+     "value": 5.5
+    },
+    {
+     "period_start": "2026-03-01",
+     "period_end": "2026-03-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-04-30",
+     "value": 5.3
+    },
+    {
+     "period_start": "2026-05-01",
+     "period_end": "2026-05-31",
+     "value": 5.3
+    },
+    {
+     "period_start": "2026-06-01",
+     "period_end": "2026-06-30",
+     "value": 5.8
+    },
+    {
+     "period_start": "2026-07-01",
+     "period_end": "2026-07-31",
+     "value": 5.4
+    },
+    {
+     "period_start": "2026-08-01",
+     "period_end": "2026-08-31",
+     "value": 5.9
+    },
+    {
+     "period_start": "2026-09-01",
+     "period_end": "2026-09-30",
+     "value": 4.7
+    },
+    {
+     "period_start": "2026-10-01",
+     "period_end": "2026-10-31",
+     "value": 4.4,
+     "preliminary": true
+    }
+   ]
+  },
+  {
+   "metric_id": "C04",
+   "name": "Adopted county budget",
+   "geography_id": "17031",
+   "geography_name": "Cook County",
+   "level": "county",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "annual",
+   "adjustment": "not applicable",
+   "price_basis": "nominal dollars",
+   "methodology": "Not integrated. Appropriations (adopted budget) must be kept separate from actual expenditures (C05).",
+   "source_owner": "Cook County Department of Budget and Management Services",
+   "source_url": "https://www.cookcountyil.gov/news/cook-countys-strong-fiscal-leadership-delivers-balanced-976-billion-budget",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "Scout's registry: adopted FY2027 total (Dec 1, 2026 to Nov 30, 2027) is a rounded figure in an official announcement, not a feed. Snapshot card only if approved.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "C05",
+   "name": "Actual county expenditures",
+   "geography_id": "17031",
+   "geography_name": "Cook County",
+   "level": "county",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "to verify",
+   "adjustment": "not applicable",
+   "price_basis": "nominal dollars",
+   "methodology": "Not integrated. No budget-utilization figure is shown until C04 and C05 use the same fiscal year, fund scope and reporting basis.",
+   "source_owner": "Cook County",
+   "source_url": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2026-07/Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=55",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "Scout's registry: audited FY2025 governmental-funds expenditures from the ACFR (PDF). Never divided by C04. Snapshot card only if approved.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "S01",
+   "name": "Population",
+   "geography_id": "17",
+   "geography_name": "Illinois",
+   "level": "state",
+   "unit": "people",
+   "kind": "count",
+   "cadence": "annual (ACS 5-year)",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "ACS 5-year total population with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+   "source_owner": "U.S. Census Bureau",
+   "source_url": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+   "dataset_id": "ACS 5-year table-based Summary File B01003",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "S01",
+    "geography_id": "17",
+    "value": 12694798.0,
+    "unit": "people",
+    "period_start": "2020-01-01",
+    "period_end": "2024-12-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:13Z",
+    "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "dataset_id": "ACS 5-year table-based Summary File B01003",
+    "raw_vintage": "ACS 5-year 2020-2024 summary file",
+    "revision_id": "fadf932a46466f30",
+    "adjustment": "not applicable",
+    "methodology": "ACS 5-year total population with 90% margin of error. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+    "price_basis": null,
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "five_year_estimate",
+     "moe_controlled"
+    ]
+   },
+   "comparisons": [],
+   "history": [
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2024-12-31",
+     "value": 12694798.0
+    }
+   ]
+  },
+  {
+   "metric_id": "S02",
+   "name": "Unemployment rate",
+   "geography_id": "17",
+   "geography_name": "Illinois",
+   "level": "state",
+   "unit": "percent",
+   "kind": "rate",
+   "cadence": "monthly",
+   "adjustment": "seasonally adjusted",
+   "price_basis": null,
+   "methodology": "Local Area Unemployment Statistics, Illinois statewide, seasonally adjusted. The latest month is often preliminary.",
+   "source_owner": "U.S. Bureau of Labor Statistics",
+   "source_url": "https://data.bls.gov/timeseries/LASST170000000000003",
+   "dataset_id": "BLS LAUS LASST170000000000003",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "S02",
+    "geography_id": "17",
+    "value": 4.5,
+    "unit": "percent",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:13Z",
+    "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/LASST170000000000003",
+    "dataset_id": "BLS LAUS LASST170000000000003",
+    "raw_vintage": "BLS LASST170000000000003 retrieved 2026-12-16T19:27:13Z",
+    "revision_id": "c0d7e4d3750d11b6",
+    "adjustment": "seasonally adjusted",
+    "methodology": "Local Area Unemployment Statistics, Illinois statewide, seasonally adjusted. The latest month is often preliminary.",
+    "price_basis": null,
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "preliminary"
+    ]
+   },
+   "comparisons": [
+    {
+     "label": "previous month",
+     "from_period_start": "2026-09-01",
+     "from_period_end": "2026-09-30",
+     "from_value": 4.6,
+     "change": -0.1,
+     "change_unit": "percentage points"
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2024-01-01",
+     "period_end": "2024-01-31",
+     "value": 4.9
+    },
+    {
+     "period_start": "2024-02-01",
+     "period_end": "2024-02-29",
+     "value": 4.9
+    },
+    {
+     "period_start": "2024-03-01",
+     "period_end": "2024-03-31",
+     "value": 5.0
+    },
+    {
+     "period_start": "2024-04-01",
+     "period_end": "2024-04-30",
+     "value": 5.1
+    },
+    {
+     "period_start": "2024-05-01",
+     "period_end": "2024-05-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2024-06-01",
+     "period_end": "2024-06-30",
+     "value": 5.1
+    },
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-07-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2024-08-01",
+     "period_end": "2024-08-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2024-09-01",
+     "period_end": "2024-09-30",
+     "value": 5.0
+    },
+    {
+     "period_start": "2024-10-01",
+     "period_end": "2024-10-31",
+     "value": 4.9
+    },
+    {
+     "period_start": "2024-11-01",
+     "period_end": "2024-11-30",
+     "value": 4.8
+    },
+    {
+     "period_start": "2024-12-01",
+     "period_end": "2024-12-31",
+     "value": 4.8
+    },
+    {
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-31",
+     "value": 4.7
+    },
+    {
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "value": 4.7
+    },
+    {
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-31",
+     "value": 4.6
+    },
+    {
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-30",
+     "value": 4.5
+    },
+    {
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-31",
+     "value": 4.4
+    },
+    {
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-30",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-30",
+     "value": 4.5
+    },
+    {
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-31",
+     "value": null
+    },
+    {
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-30",
+     "value": 4.7
+    },
+    {
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-31",
+     "value": 4.7
+    },
+    {
+     "period_start": "2026-01-01",
+     "period_end": "2026-01-31",
+     "value": 4.9
+    },
+    {
+     "period_start": "2026-02-01",
+     "period_end": "2026-02-28",
+     "value": 5.0
+    },
+    {
+     "period_start": "2026-03-01",
+     "period_end": "2026-03-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-04-30",
+     "value": 5.1
+    },
+    {
+     "period_start": "2026-05-01",
+     "period_end": "2026-05-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2026-06-01",
+     "period_end": "2026-06-30",
+     "value": 5.1
+    },
+    {
+     "period_start": "2026-07-01",
+     "period_end": "2026-07-31",
+     "value": 4.9
+    },
+    {
+     "period_start": "2026-08-01",
+     "period_end": "2026-08-31",
+     "value": 4.7
+    },
+    {
+     "period_start": "2026-09-01",
+     "period_end": "2026-09-30",
+     "value": 4.6
+    },
+    {
+     "period_start": "2026-10-01",
+     "period_end": "2026-10-31",
+     "value": 4.5,
+     "preliminary": true
+    }
+   ]
+  },
+  {
+   "metric_id": "S03",
+   "name": "Real state GDP",
+   "geography_id": "17",
+   "geography_name": "Illinois",
+   "level": "state",
+   "unit": "millions of chained 2017 USD (SAAR)",
+   "kind": "currency_millions",
+   "cadence": "quarterly",
+   "adjustment": "seasonally adjusted annual rate",
+   "price_basis": "chained 2017 dollars",
+   "methodology": "BEA real GDP by state, quarterly level. Change is shown against the prior quarter and the same quarter a year earlier.",
+   "source_owner": "U.S. Bureau of Economic Analysis (distributed by FRED, Federal Reserve Bank of St. Louis)",
+   "source_url": "https://fred.stlouisfed.org/series/ILRQGSP",
+   "dataset_id": "FRED ILRQGSP (BEA regional accounts)",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "S03",
+    "geography_id": "17",
+    "value": 967139.3,
+    "unit": "millions of chained 2017 USD (SAAR)",
+    "period_start": "2026-04-01",
+    "period_end": "2026-06-30",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:13Z",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ILRQGSP",
+    "dataset_id": "FRED ILRQGSP (BEA regional accounts)",
+    "raw_vintage": "FRED ILRQGSP retrieved 2026-12-16T19:27:13Z",
+    "revision_id": "966fb569d163b3fe",
+    "adjustment": "seasonally adjusted annual rate",
+    "methodology": "BEA real GDP by state, quarterly level. Change is shown against the prior quarter and the same quarter a year earlier.",
+    "price_basis": "chained 2017 dollars",
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": []
+   },
+   "comparisons": [
+    {
+     "label": "previous quarter",
+     "from_period_start": "2026-01-01",
+     "from_period_end": "2026-03-31",
+     "from_value": 962067.5,
+     "change": 5071.8,
+     "change_unit": "millions of chained 2017 USD (SAAR)",
+     "relative_change_pct": 0.5272
+    },
+    {
+     "label": "same quarter a year earlier",
+     "from_period_start": "2025-04-01",
+     "from_period_end": "2025-06-30",
+     "from_value": 949926.0,
+     "change": 17213.3,
+     "change_unit": "millions of chained 2017 USD (SAAR)",
+     "relative_change_pct": 1.8121
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2016-04-01",
+     "period_end": "2016-06-30",
+     "value": 825439.8
+    },
+    {
+     "period_start": "2016-07-01",
+     "period_end": "2016-09-30",
+     "value": 824048.3
+    },
+    {
+     "period_start": "2016-10-01",
+     "period_end": "2016-12-31",
+     "value": 831942.7
+    },
+    {
+     "period_start": "2017-01-01",
+     "period_end": "2017-03-31",
+     "value": 827244.7
+    },
+    {
+     "period_start": "2017-04-01",
+     "period_end": "2017-06-30",
+     "value": 831227.2
+    },
+    {
+     "period_start": "2017-07-01",
+     "period_end": "2017-09-30",
+     "value": 834913.4
+    },
+    {
+     "period_start": "2017-10-01",
+     "period_end": "2017-12-31",
+     "value": 837922.0
+    },
+    {
+     "period_start": "2018-01-01",
+     "period_end": "2018-03-31",
+     "value": 846363.3
+    },
+    {
+     "period_start": "2018-04-01",
+     "period_end": "2018-06-30",
+     "value": 848740.6
+    },
+    {
+     "period_start": "2018-07-01",
+     "period_end": "2018-09-30",
+     "value": 854080.9
+    },
+    {
+     "period_start": "2018-10-01",
+     "period_end": "2018-12-31",
+     "value": 856577.3
+    },
+    {
+     "period_start": "2019-01-01",
+     "period_end": "2019-03-31",
+     "value": 853699.9
+    },
+    {
+     "period_start": "2019-04-01",
+     "period_end": "2019-06-30",
+     "value": 856303.5
+    },
+    {
+     "period_start": "2019-07-01",
+     "period_end": "2019-09-30",
+     "value": 864788.8
+    },
+    {
+     "period_start": "2019-10-01",
+     "period_end": "2019-12-31",
+     "value": 859001.1
+    },
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2020-03-31",
+     "value": 836953.8
+    },
+    {
+     "period_start": "2020-04-01",
+     "period_end": "2020-06-30",
+     "value": 769303.8
+    },
+    {
+     "period_start": "2020-07-01",
+     "period_end": "2020-09-30",
+     "value": 825045.7
+    },
+    {
+     "period_start": "2020-10-01",
+     "period_end": "2020-12-31",
+     "value": 832074.1
+    },
+    {
+     "period_start": "2021-01-01",
+     "period_end": "2021-03-31",
+     "value": 854024.7
+    },
+    {
+     "period_start": "2021-04-01",
+     "period_end": "2021-06-30",
+     "value": 868899.5
+    },
+    {
+     "period_start": "2021-07-01",
+     "period_end": "2021-09-30",
+     "value": 872152.1
+    },
+    {
+     "period_start": "2021-10-01",
+     "period_end": "2021-12-31",
+     "value": 883905.2
+    },
+    {
+     "period_start": "2022-01-01",
+     "period_end": "2022-03-31",
+     "value": 887551.1
+    },
+    {
+     "period_start": "2022-04-01",
+     "period_end": "2022-06-30",
+     "value": 882601.2
+    },
+    {
+     "period_start": "2022-07-01",
+     "period_end": "2022-09-30",
+     "value": 883252.6
+    },
+    {
+     "period_start": "2022-10-01",
+     "period_end": "2022-12-31",
+     "value": 891099.1
+    },
+    {
+     "period_start": "2023-01-01",
+     "period_end": "2023-03-31",
+     "value": 897257.5
+    },
+    {
+     "period_start": "2023-04-01",
+     "period_end": "2023-06-30",
+     "value": 897996.2
+    },
+    {
+     "period_start": "2023-07-01",
+     "period_end": "2023-09-30",
+     "value": 903344.1
+    },
+    {
+     "period_start": "2023-10-01",
+     "period_end": "2023-12-31",
+     "value": 911972.1
+    },
+    {
+     "period_start": "2024-01-01",
+     "period_end": "2024-03-31",
+     "value": 916149.0
+    },
+    {
+     "period_start": "2024-04-01",
+     "period_end": "2024-06-30",
+     "value": 922121.3
+    },
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-09-30",
+     "value": 926894.4
+    },
+    {
+     "period_start": "2024-10-01",
+     "period_end": "2024-12-31",
+     "value": 932064.9
+    },
+    {
+     "period_start": "2025-01-01",
+     "period_end": "2025-03-31",
+     "value": 933459.2
+    },
+    {
+     "period_start": "2025-04-01",
+     "period_end": "2025-06-30",
+     "value": 949926.0
+    },
+    {
+     "period_start": "2025-07-01",
+     "period_end": "2025-09-30",
+     "value": 955716.8
+    },
+    {
+     "period_start": "2025-10-01",
+     "period_end": "2025-12-31",
+     "value": 953015.7
+    },
+    {
+     "period_start": "2026-01-01",
+     "period_end": "2026-03-31",
+     "value": 962067.5
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-06-30",
+     "value": 967139.3
+    }
+   ]
+  },
+  {
+   "metric_id": "S04",
+   "name": "State expenditures",
+   "geography_id": "17",
+   "geography_name": "Illinois",
+   "level": "state",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "to verify",
+   "adjustment": "not applicable",
+   "price_basis": "nominal dollars",
+   "methodology": "Not integrated. State-funds and all-funds measures must be labeled separately.",
+   "source_owner": "Illinois Office of the Comptroller",
+   "source_url": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/TradBudg/FY2025TraditionalBudgetary.pdf#page=17",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "Scout's registry: FY2025 appropriated-funds warrants excluding transfers, from an annual PDF. Snapshot card only if approved.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "S05",
+   "name": "State payment backlog",
+   "geography_id": "17",
+   "geography_name": "Illinois",
+   "level": "state",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "to verify",
+   "adjustment": "not applicable",
+   "price_basis": "nominal dollars",
+   "methodology": "Not integrated. Not all obligations in a backlog are overdue; the official definition will be quoted when integrated.",
+   "source_owner": "Illinois Office of the Comptroller",
+   "source_url": "https://www.illinoiscomptroller.gov/Index.cfm",
+   "dataset_id": null,
+   "target": null,
+   "state": "pending_source",
+   "blocker": "On hold: the Comptroller's site warns some online data may be inaccurate during system outage recovery. No value until the warning clears and the definition is confirmed.",
+   "last_success_at": null,
+   "last_attempt_at": null,
+   "failure_reason": null,
+   "latest": null,
+   "comparisons": [],
+   "history": []
+  },
+  {
+   "metric_id": "F01",
+   "name": "PCE inflation, year over year",
+   "geography_id": "US",
+   "geography_name": "United States",
+   "level": "federal",
+   "unit": "percent",
+   "kind": "rate",
+   "cadence": "monthly",
+   "adjustment": "seasonally adjusted index",
+   "price_basis": "index 2017=100",
+   "methodology": "Calculated by Civic GPS from the official PCE price index: 100 x (index this month / index same month a year earlier - 1). Rounded for display only.",
+   "source_owner": "U.S. Bureau of Economic Analysis (distributed by FRED)",
+   "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+   "dataset_id": "FRED PCEPI (BEA)",
+   "target": {
+    "value": 2.0,
+    "unit": "percent",
+    "label": "FOMC longer-run inflation goal (PCE)",
+    "owner": "Federal Open Market Committee",
+    "source_url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf",
+    "as_of": "Statement on Longer-Run Goals and Monetary Policy Strategy"
+   },
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "F01",
+    "geography_id": "US",
+    "value": 3.8446,
+    "unit": "percent",
+    "period_start": "2026-10-01",
+    "period_end": "2026-10-31",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:23Z",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPI",
+    "dataset_id": "FRED PCEPI (BEA)",
+    "raw_vintage": "FRED PCEPI retrieved 2026-12-16T19:27:23Z",
+    "revision_id": "fc4de2d5fc0e2106",
+    "adjustment": "seasonally adjusted index",
+    "methodology": "Calculated by Civic GPS from the official PCE price index: 100 x (index this month / index same month a year earlier - 1). Rounded for display only.",
+    "price_basis": "index 2017=100",
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [
+     "derived_by_civic_gps"
+    ]
+   },
+   "comparisons": [
+    {
+     "label": "previous month",
+     "from_period_start": "2026-09-01",
+     "from_period_end": "2026-09-30",
+     "from_value": 3.6693,
+     "change": 0.1753,
+     "change_unit": "percentage points"
+    },
+    {
+     "label": "same month a year earlier",
+     "from_period_start": "2025-10-01",
+     "from_period_end": "2025-10-31",
+     "from_value": 2.6574,
+     "change": 1.1872,
+     "change_unit": "percentage points"
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2016-10-01",
+     "period_end": "2016-10-31",
+     "value": 1.427
+    },
+    {
+     "period_start": "2016-11-01",
+     "period_end": "2016-11-30",
+     "value": 1.3974
+    },
+    {
+     "period_start": "2016-12-01",
+     "period_end": "2016-12-31",
+     "value": 1.6572
+    },
+    {
+     "period_start": "2017-01-01",
+     "period_end": "2017-01-31",
+     "value": 2.0052
+    },
+    {
+     "period_start": "2017-02-01",
+     "period_end": "2017-02-28",
+     "value": 2.1971
+    },
+    {
+     "period_start": "2017-03-01",
+     "period_end": "2017-03-31",
+     "value": 1.9064
+    },
+    {
+     "period_start": "2017-04-01",
+     "period_end": "2017-04-30",
+     "value": 1.7675
+    },
+    {
+     "period_start": "2017-05-01",
+     "period_end": "2017-05-31",
+     "value": 1.5578
+    },
+    {
+     "period_start": "2017-06-01",
+     "period_end": "2017-06-30",
+     "value": 1.4655
+    },
+    {
+     "period_start": "2017-07-01",
+     "period_end": "2017-07-31",
+     "value": 1.4856
+    },
+    {
+     "period_start": "2017-08-01",
+     "period_end": "2017-08-31",
+     "value": 1.5719
+    },
+    {
+     "period_start": "2017-09-01",
+     "period_end": "2017-09-30",
+     "value": 1.7574
+    },
+    {
+     "period_start": "2017-10-01",
+     "period_end": "2017-10-31",
+     "value": 1.682
+    },
+    {
+     "period_start": "2017-11-01",
+     "period_end": "2017-11-30",
+     "value": 1.7937
+    },
+    {
+     "period_start": "2017-12-01",
+     "period_end": "2017-12-31",
+     "value": 1.7664
+    },
+    {
+     "period_start": "2018-01-01",
+     "period_end": "2018-01-31",
+     "value": 1.7576
+    },
+    {
+     "period_start": "2018-02-01",
+     "period_end": "2018-02-28",
+     "value": 1.8376
+    },
+    {
+     "period_start": "2018-03-01",
+     "period_end": "2018-03-31",
+     "value": 1.9983
+    },
+    {
+     "period_start": "2018-04-01",
+     "period_end": "2018-04-30",
+     "value": 2.0466
+    },
+    {
+     "period_start": "2018-05-01",
+     "period_end": "2018-05-31",
+     "value": 2.2662
+    },
+    {
+     "period_start": "2018-06-01",
+     "period_end": "2018-06-30",
+     "value": 2.2683
+    },
+    {
+     "period_start": "2018-07-01",
+     "period_end": "2018-07-31",
+     "value": 2.3386
+    },
+    {
+     "period_start": "2018-08-01",
+     "period_end": "2018-08-31",
+     "value": 2.1804
+    },
+    {
+     "period_start": "2018-09-01",
+     "period_end": "2018-09-30",
+     "value": 2.01
+    },
+    {
+     "period_start": "2018-10-01",
+     "period_end": "2018-10-31",
+     "value": 2.0531
+    },
+    {
+     "period_start": "2018-11-01",
+     "period_end": "2018-11-30",
+     "value": 1.9419
+    },
+    {
+     "period_start": "2018-12-01",
+     "period_end": "2018-12-31",
+     "value": 1.8647
+    },
+    {
+     "period_start": "2019-01-01",
+     "period_end": "2019-01-31",
+     "value": 1.4318
+    },
+    {
+     "period_start": "2019-02-01",
+     "period_end": "2019-02-28",
+     "value": 1.4002
+    },
+    {
+     "period_start": "2019-03-01",
+     "period_end": "2019-03-31",
+     "value": 1.5218
+    },
+    {
+     "period_start": "2019-04-01",
+     "period_end": "2019-04-30",
+     "value": 1.5663
+    },
+    {
+     "period_start": "2019-05-01",
+     "period_end": "2019-05-31",
+     "value": 1.4656
+    },
+    {
+     "period_start": "2019-06-01",
+     "period_end": "2019-06-30",
+     "value": 1.4261
+    },
+    {
+     "period_start": "2019-07-01",
+     "period_end": "2019-07-31",
+     "value": 1.4539
+    },
+    {
+     "period_start": "2019-08-01",
+     "period_end": "2019-08-31",
+     "value": 1.4304
+    },
+    {
+     "period_start": "2019-09-01",
+     "period_end": "2019-09-30",
+     "value": 1.284
+    },
+    {
+     "period_start": "2019-10-01",
+     "period_end": "2019-10-31",
+     "value": 1.2886
+    },
+    {
+     "period_start": "2019-11-01",
+     "period_end": "2019-11-30",
+     "value": 1.3583
+    },
+    {
+     "period_start": "2019-12-01",
+     "period_end": "2019-12-31",
+     "value": 1.5638
+    },
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2020-01-31",
+     "value": 1.7945
+    },
+    {
+     "period_start": "2020-02-01",
+     "period_end": "2020-02-29",
+     "value": 1.6891
+    },
+    {
+     "period_start": "2020-03-01",
+     "period_end": "2020-03-31",
+     "value": 1.1662
+    },
+    {
+     "period_start": "2020-04-01",
+     "period_end": "2020-04-30",
+     "value": 0.4625
+    },
+    {
+     "period_start": "2020-05-01",
+     "period_end": "2020-05-31",
+     "value": 0.4902
+    },
+    {
+     "period_start": "2020-06-01",
+     "period_end": "2020-06-30",
+     "value": 0.7595
+    },
+    {
+     "period_start": "2020-07-01",
+     "period_end": "2020-07-31",
+     "value": 0.9226
+    },
+    {
+     "period_start": "2020-08-01",
+     "period_end": "2020-08-31",
+     "value": 1.1575
+    },
+    {
+     "period_start": "2020-09-01",
+     "period_end": "2020-09-30",
+     "value": 1.2764
+    },
+    {
+     "period_start": "2020-10-01",
+     "period_end": "2020-10-31",
+     "value": 1.1875
+    },
+    {
+     "period_start": "2020-11-01",
+     "period_end": "2020-11-30",
+     "value": 1.1863
+    },
+    {
+     "period_start": "2020-12-01",
+     "period_end": "2020-12-31",
+     "value": 1.3345
+    },
+    {
+     "period_start": "2021-01-01",
+     "period_end": "2021-01-31",
+     "value": 1.5073
+    },
+    {
+     "period_start": "2021-02-01",
+     "period_end": "2021-02-28",
+     "value": 1.7863
+    },
+    {
+     "period_start": "2021-03-01",
+     "period_end": "2021-03-31",
+     "value": 2.6354
+    },
+    {
+     "period_start": "2021-04-01",
+     "period_end": "2021-04-30",
+     "value": 3.5777
+    },
+    {
+     "period_start": "2021-05-01",
+     "period_end": "2021-05-31",
+     "value": 3.9705
+    },
+    {
+     "period_start": "2021-06-01",
+     "period_end": "2021-06-30",
+     "value": 4.2179
+    },
+    {
+     "period_start": "2021-07-01",
+     "period_end": "2021-07-31",
+     "value": 4.3833
+    },
+    {
+     "period_start": "2021-08-01",
+     "period_end": "2021-08-31",
+     "value": 4.5094
+    },
+    {
+     "period_start": "2021-09-01",
+     "period_end": "2021-09-30",
+     "value": 4.6556
+    },
+    {
+     "period_start": "2021-10-01",
+     "period_end": "2021-10-31",
+     "value": 5.2772
+    },
+    {
+     "period_start": "2021-11-01",
+     "period_end": "2021-11-30",
+     "value": 5.8684
+    },
+    {
+     "period_start": "2021-12-01",
+     "period_end": "2021-12-31",
+     "value": 6.0445
+    },
+    {
+     "period_start": "2022-01-01",
+     "period_end": "2022-01-31",
+     "value": 6.2349
+    },
+    {
+     "period_start": "2022-02-01",
+     "period_end": "2022-02-28",
+     "value": 6.5097
+    },
+    {
+     "period_start": "2022-03-01",
+     "period_end": "2022-03-31",
+     "value": 6.9203
+    },
+    {
+     "period_start": "2022-04-01",
+     "period_end": "2022-04-30",
+     "value": 6.6339
+    },
+    {
+     "period_start": "2022-05-01",
+     "period_end": "2022-05-31",
+     "value": 6.7846
+    },
+    {
+     "period_start": "2022-06-01",
+     "period_end": "2022-06-30",
+     "value": 7.2183
+    },
+    {
+     "period_start": "2022-07-01",
+     "period_end": "2022-07-31",
+     "value": 6.8595
+    },
+    {
+     "period_start": "2022-08-01",
+     "period_end": "2022-08-31",
+     "value": 6.6835
+    },
+    {
+     "period_start": "2022-09-01",
+     "period_end": "2022-09-30",
+     "value": 6.6932
+    },
+    {
+     "period_start": "2022-10-01",
+     "period_end": "2022-10-31",
+     "value": 6.5059
+    },
+    {
+     "period_start": "2022-11-01",
+     "period_end": "2022-11-30",
+     "value": 6.0896
+    },
+    {
+     "period_start": "2022-12-01",
+     "period_end": "2022-12-31",
+     "value": 5.6063
+    },
+    {
+     "period_start": "2023-01-01",
+     "period_end": "2023-01-31",
+     "value": 5.5557
+    },
+    {
+     "period_start": "2023-02-01",
+     "period_end": "2023-02-28",
+     "value": 5.1998
+    },
+    {
+     "period_start": "2023-03-01",
+     "period_end": "2023-03-31",
+     "value": 4.4912
+    },
+    {
+     "period_start": "2023-04-01",
+     "period_end": "2023-04-30",
+     "value": 4.5323
+    },
+    {
+     "period_start": "2023-05-01",
+     "period_end": "2023-05-31",
+     "value": 4.097
+    },
+    {
+     "period_start": "2023-06-01",
+     "period_end": "2023-06-30",
+     "value": 3.3456
+    },
+    {
+     "period_start": "2023-07-01",
+     "period_end": "2023-07-31",
+     "value": 3.3613
+    },
+    {
+     "period_start": "2023-08-01",
+     "period_end": "2023-08-31",
+     "value": 3.4381
+    },
+    {
+     "period_start": "2023-09-01",
+     "period_end": "2023-09-30",
+     "value": 3.4917
+    },
+    {
+     "period_start": "2023-10-01",
+     "period_end": "2023-10-31",
+     "value": 3.1
+    },
+    {
+     "period_start": "2023-11-01",
+     "period_end": "2023-11-30",
+     "value": 2.8887
+    },
+    {
+     "period_start": "2023-12-01",
+     "period_end": "2023-12-31",
+     "value": 2.8622
+    },
+    {
+     "period_start": "2024-01-01",
+     "period_end": "2024-01-31",
+     "value": 2.7477
+    },
+    {
+     "period_start": "2024-02-01",
+     "period_end": "2024-02-29",
+     "value": 2.8072
+    },
+    {
+     "period_start": "2024-03-01",
+     "period_end": "2024-03-31",
+     "value": 2.9516
+    },
+    {
+     "period_start": "2024-04-01",
+     "period_end": "2024-04-30",
+     "value": 2.8385
+    },
+    {
+     "period_start": "2024-05-01",
+     "period_end": "2024-05-31",
+     "value": 2.6971
+    },
+    {
+     "period_start": "2024-06-01",
+     "period_end": "2024-06-30",
+     "value": 2.5696
+    },
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-07-31",
+     "value": 2.596
+    },
+    {
+     "period_start": "2024-08-01",
+     "period_end": "2024-08-31",
+     "value": 2.4367
+    },
+    {
+     "period_start": "2024-09-01",
+     "period_end": "2024-09-30",
+     "value": 2.2594
+    },
+    {
+     "period_start": "2024-10-01",
+     "period_end": "2024-10-31",
+     "value": 2.4063
+    },
+    {
+     "period_start": "2024-11-01",
+     "period_end": "2024-11-30",
+     "value": 2.491
+    },
+    {
+     "period_start": "2024-12-01",
+     "period_end": "2024-12-31",
+     "value": 2.6478
+    },
+    {
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-31",
+     "value": 2.6324
+    },
+    {
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "value": 2.5748
+    },
+    {
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-31",
+     "value": 2.2552
+    },
+    {
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-30",
+     "value": 2.3311
+    },
+    {
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-31",
+     "value": 2.4633
+    },
+    {
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-30",
+     "value": 2.6121
+    },
+    {
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-31",
+     "value": 2.5909
+    },
+    {
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-31",
+     "value": 2.6943
+    },
+    {
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-30",
+     "value": 2.783
+    },
+    {
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-31",
+     "value": 2.6574
+    },
+    {
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-30",
+     "value": 2.7104
+    },
+    {
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-31",
+     "value": 2.7772
+    },
+    {
+     "period_start": "2026-01-01",
+     "period_end": "2026-01-31",
+     "value": 2.7284
+    },
+    {
+     "period_start": "2026-02-01",
+     "period_end": "2026-02-28",
+     "value": 2.8011
+    },
+    {
+     "period_start": "2026-03-01",
+     "period_end": "2026-03-31",
+     "value": 3.3654
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-04-30",
+     "value": 3.5739
+    },
+    {
+     "period_start": "2026-05-01",
+     "period_end": "2026-05-31",
+     "value": 3.8233
+    },
+    {
+     "period_start": "2026-06-01",
+     "period_end": "2026-06-30",
+     "value": 3.453
+    },
+    {
+     "period_start": "2026-07-01",
+     "period_end": "2026-07-31",
+     "value": 3.3718
+    },
+    {
+     "period_start": "2026-08-01",
+     "period_end": "2026-08-31",
+     "value": 3.4552
+    },
+    {
+     "period_start": "2026-09-01",
+     "period_end": "2026-09-30",
+     "value": 3.6693
+    },
+    {
+     "period_start": "2026-10-01",
+     "period_end": "2026-10-31",
+     "value": 3.8446
+    }
+   ]
+  },
+  {
+   "metric_id": "F02",
+   "name": "Unemployment rate",
+   "geography_id": "US",
+   "geography_name": "United States",
+   "level": "federal",
+   "unit": "percent",
+   "kind": "rate",
+   "cadence": "monthly",
+   "adjustment": "seasonally adjusted",
+   "price_basis": null,
+   "methodology": "Civilian unemployment rate from the Current Population Survey, seasonally adjusted.",
+   "source_owner": "U.S. Bureau of Labor Statistics (distributed by FRED)",
+   "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+   "dataset_id": "FRED UNRATE (BLS CPS LNS14000000)",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "F02",
+    "geography_id": "US",
+    "value": 4.0,
+    "unit": "percent",
+    "period_start": "2026-11-01",
+    "period_end": "2026-11-30",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:31Z",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+    "dataset_id": "FRED UNRATE (BLS CPS LNS14000000)",
+    "raw_vintage": "FRED UNRATE retrieved 2026-12-16T19:27:31Z",
+    "revision_id": "3da1644fb40040e6",
+    "adjustment": "seasonally adjusted",
+    "methodology": "Civilian unemployment rate from the Current Population Survey, seasonally adjusted.",
+    "price_basis": null,
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": []
+   },
+   "comparisons": [
+    {
+     "label": "previous month",
+     "from_period_start": "2026-10-01",
+     "from_period_end": "2026-10-31",
+     "from_value": 4.1,
+     "change": -0.1,
+     "change_unit": "percentage points"
+    },
+    {
+     "label": "same month a year earlier",
+     "from_period_start": "2025-11-01",
+     "from_period_end": "2025-11-30",
+     "from_value": 4.5,
+     "change": -0.5,
+     "change_unit": "percentage points"
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2016-11-01",
+     "period_end": "2016-11-30",
+     "value": 4.7
+    },
+    {
+     "period_start": "2016-12-01",
+     "period_end": "2016-12-31",
+     "value": 4.7
+    },
+    {
+     "period_start": "2017-01-01",
+     "period_end": "2017-01-31",
+     "value": 4.7
+    },
+    {
+     "period_start": "2017-02-01",
+     "period_end": "2017-02-28",
+     "value": 4.6
+    },
+    {
+     "period_start": "2017-03-01",
+     "period_end": "2017-03-31",
+     "value": 4.4
+    },
+    {
+     "period_start": "2017-04-01",
+     "period_end": "2017-04-30",
+     "value": 4.4
+    },
+    {
+     "period_start": "2017-05-01",
+     "period_end": "2017-05-31",
+     "value": 4.4
+    },
+    {
+     "period_start": "2017-06-01",
+     "period_end": "2017-06-30",
+     "value": 4.3
+    },
+    {
+     "period_start": "2017-07-01",
+     "period_end": "2017-07-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2017-08-01",
+     "period_end": "2017-08-31",
+     "value": 4.4
+    },
+    {
+     "period_start": "2017-09-01",
+     "period_end": "2017-09-30",
+     "value": 4.3
+    },
+    {
+     "period_start": "2017-10-01",
+     "period_end": "2017-10-31",
+     "value": 4.2
+    },
+    {
+     "period_start": "2017-11-01",
+     "period_end": "2017-11-30",
+     "value": 4.2
+    },
+    {
+     "period_start": "2017-12-01",
+     "period_end": "2017-12-31",
+     "value": 4.1
+    },
+    {
+     "period_start": "2018-01-01",
+     "period_end": "2018-01-31",
+     "value": 4.0
+    },
+    {
+     "period_start": "2018-02-01",
+     "period_end": "2018-02-28",
+     "value": 4.1
+    },
+    {
+     "period_start": "2018-03-01",
+     "period_end": "2018-03-31",
+     "value": 4.0
+    },
+    {
+     "period_start": "2018-04-01",
+     "period_end": "2018-04-30",
+     "value": 4.0
+    },
+    {
+     "period_start": "2018-05-01",
+     "period_end": "2018-05-31",
+     "value": 3.8
+    },
+    {
+     "period_start": "2018-06-01",
+     "period_end": "2018-06-30",
+     "value": 4.0
+    },
+    {
+     "period_start": "2018-07-01",
+     "period_end": "2018-07-31",
+     "value": 3.8
+    },
+    {
+     "period_start": "2018-08-01",
+     "period_end": "2018-08-31",
+     "value": 3.8
+    },
+    {
+     "period_start": "2018-09-01",
+     "period_end": "2018-09-30",
+     "value": 3.7
+    },
+    {
+     "period_start": "2018-10-01",
+     "period_end": "2018-10-31",
+     "value": 3.8
+    },
+    {
+     "period_start": "2018-11-01",
+     "period_end": "2018-11-30",
+     "value": 3.8
+    },
+    {
+     "period_start": "2018-12-01",
+     "period_end": "2018-12-31",
+     "value": 3.9
+    },
+    {
+     "period_start": "2019-01-01",
+     "period_end": "2019-01-31",
+     "value": 4.0
+    },
+    {
+     "period_start": "2019-02-01",
+     "period_end": "2019-02-28",
+     "value": 3.8
+    },
+    {
+     "period_start": "2019-03-01",
+     "period_end": "2019-03-31",
+     "value": 3.8
+    },
+    {
+     "period_start": "2019-04-01",
+     "period_end": "2019-04-30",
+     "value": 3.7
+    },
+    {
+     "period_start": "2019-05-01",
+     "period_end": "2019-05-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2019-06-01",
+     "period_end": "2019-06-30",
+     "value": 3.6
+    },
+    {
+     "period_start": "2019-07-01",
+     "period_end": "2019-07-31",
+     "value": 3.7
+    },
+    {
+     "period_start": "2019-08-01",
+     "period_end": "2019-08-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2019-09-01",
+     "period_end": "2019-09-30",
+     "value": 3.5
+    },
+    {
+     "period_start": "2019-10-01",
+     "period_end": "2019-10-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2019-11-01",
+     "period_end": "2019-11-30",
+     "value": 3.6
+    },
+    {
+     "period_start": "2019-12-01",
+     "period_end": "2019-12-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2020-01-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2020-02-01",
+     "period_end": "2020-02-29",
+     "value": 3.5
+    },
+    {
+     "period_start": "2020-03-01",
+     "period_end": "2020-03-31",
+     "value": 4.4
+    },
+    {
+     "period_start": "2020-04-01",
+     "period_end": "2020-04-30",
+     "value": 14.8
+    },
+    {
+     "period_start": "2020-05-01",
+     "period_end": "2020-05-31",
+     "value": 13.2
+    },
+    {
+     "period_start": "2020-06-01",
+     "period_end": "2020-06-30",
+     "value": 11.0
+    },
+    {
+     "period_start": "2020-07-01",
+     "period_end": "2020-07-31",
+     "value": 10.2
+    },
+    {
+     "period_start": "2020-08-01",
+     "period_end": "2020-08-31",
+     "value": 8.4
+    },
+    {
+     "period_start": "2020-09-01",
+     "period_end": "2020-09-30",
+     "value": 7.8
+    },
+    {
+     "period_start": "2020-10-01",
+     "period_end": "2020-10-31",
+     "value": 6.9
+    },
+    {
+     "period_start": "2020-11-01",
+     "period_end": "2020-11-30",
+     "value": 6.7
+    },
+    {
+     "period_start": "2020-12-01",
+     "period_end": "2020-12-31",
+     "value": 6.7
+    },
+    {
+     "period_start": "2021-01-01",
+     "period_end": "2021-01-31",
+     "value": 6.4
+    },
+    {
+     "period_start": "2021-02-01",
+     "period_end": "2021-02-28",
+     "value": 6.2
+    },
+    {
+     "period_start": "2021-03-01",
+     "period_end": "2021-03-31",
+     "value": 6.1
+    },
+    {
+     "period_start": "2021-04-01",
+     "period_end": "2021-04-30",
+     "value": 6.1
+    },
+    {
+     "period_start": "2021-05-01",
+     "period_end": "2021-05-31",
+     "value": 5.8
+    },
+    {
+     "period_start": "2021-06-01",
+     "period_end": "2021-06-30",
+     "value": 5.9
+    },
+    {
+     "period_start": "2021-07-01",
+     "period_end": "2021-07-31",
+     "value": 5.4
+    },
+    {
+     "period_start": "2021-08-01",
+     "period_end": "2021-08-31",
+     "value": 5.1
+    },
+    {
+     "period_start": "2021-09-01",
+     "period_end": "2021-09-30",
+     "value": 4.7
+    },
+    {
+     "period_start": "2021-10-01",
+     "period_end": "2021-10-31",
+     "value": 4.5
+    },
+    {
+     "period_start": "2021-11-01",
+     "period_end": "2021-11-30",
+     "value": 4.1
+    },
+    {
+     "period_start": "2021-12-01",
+     "period_end": "2021-12-31",
+     "value": 3.9
+    },
+    {
+     "period_start": "2022-01-01",
+     "period_end": "2022-01-31",
+     "value": 4.0
+    },
+    {
+     "period_start": "2022-02-01",
+     "period_end": "2022-02-28",
+     "value": 3.9
+    },
+    {
+     "period_start": "2022-03-01",
+     "period_end": "2022-03-31",
+     "value": 3.7
+    },
+    {
+     "period_start": "2022-04-01",
+     "period_end": "2022-04-30",
+     "value": 3.7
+    },
+    {
+     "period_start": "2022-05-01",
+     "period_end": "2022-05-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2022-06-01",
+     "period_end": "2022-06-30",
+     "value": 3.6
+    },
+    {
+     "period_start": "2022-07-01",
+     "period_end": "2022-07-31",
+     "value": 3.5
+    },
+    {
+     "period_start": "2022-08-01",
+     "period_end": "2022-08-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2022-09-01",
+     "period_end": "2022-09-30",
+     "value": 3.5
+    },
+    {
+     "period_start": "2022-10-01",
+     "period_end": "2022-10-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2022-11-01",
+     "period_end": "2022-11-30",
+     "value": 3.6
+    },
+    {
+     "period_start": "2022-12-01",
+     "period_end": "2022-12-31",
+     "value": 3.5
+    },
+    {
+     "period_start": "2023-01-01",
+     "period_end": "2023-01-31",
+     "value": 3.5
+    },
+    {
+     "period_start": "2023-02-01",
+     "period_end": "2023-02-28",
+     "value": 3.6
+    },
+    {
+     "period_start": "2023-03-01",
+     "period_end": "2023-03-31",
+     "value": 3.5
+    },
+    {
+     "period_start": "2023-04-01",
+     "period_end": "2023-04-30",
+     "value": 3.4
+    },
+    {
+     "period_start": "2023-05-01",
+     "period_end": "2023-05-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2023-06-01",
+     "period_end": "2023-06-30",
+     "value": 3.6
+    },
+    {
+     "period_start": "2023-07-01",
+     "period_end": "2023-07-31",
+     "value": 3.5
+    },
+    {
+     "period_start": "2023-08-01",
+     "period_end": "2023-08-31",
+     "value": 3.7
+    },
+    {
+     "period_start": "2023-09-01",
+     "period_end": "2023-09-30",
+     "value": 3.7
+    },
+    {
+     "period_start": "2023-10-01",
+     "period_end": "2023-10-31",
+     "value": 3.9
+    },
+    {
+     "period_start": "2023-11-01",
+     "period_end": "2023-11-30",
+     "value": 3.7
+    },
+    {
+     "period_start": "2023-12-01",
+     "period_end": "2023-12-31",
+     "value": 3.8
+    },
+    {
+     "period_start": "2024-01-01",
+     "period_end": "2024-01-31",
+     "value": 3.7
+    },
+    {
+     "period_start": "2024-02-01",
+     "period_end": "2024-02-29",
+     "value": 3.9
+    },
+    {
+     "period_start": "2024-03-01",
+     "period_end": "2024-03-31",
+     "value": 3.9
+    },
+    {
+     "period_start": "2024-04-01",
+     "period_end": "2024-04-30",
+     "value": 3.9
+    },
+    {
+     "period_start": "2024-05-01",
+     "period_end": "2024-05-31",
+     "value": 3.9
+    },
+    {
+     "period_start": "2024-06-01",
+     "period_end": "2024-06-30",
+     "value": 4.1
+    },
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-07-31",
+     "value": 4.2
+    },
+    {
+     "period_start": "2024-08-01",
+     "period_end": "2024-08-31",
+     "value": 4.2
+    },
+    {
+     "period_start": "2024-09-01",
+     "period_end": "2024-09-30",
+     "value": 4.1
+    },
+    {
+     "period_start": "2024-10-01",
+     "period_end": "2024-10-31",
+     "value": 4.1
+    },
+    {
+     "period_start": "2024-11-01",
+     "period_end": "2024-11-30",
+     "value": 4.2
+    },
+    {
+     "period_start": "2024-12-01",
+     "period_end": "2024-12-31",
+     "value": 4.1
+    },
+    {
+     "period_start": "2025-01-01",
+     "period_end": "2025-01-31",
+     "value": 4.0
+    },
+    {
+     "period_start": "2025-02-01",
+     "period_end": "2025-02-28",
+     "value": 4.2
+    },
+    {
+     "period_start": "2025-03-01",
+     "period_end": "2025-03-31",
+     "value": 4.2
+    },
+    {
+     "period_start": "2025-04-01",
+     "period_end": "2025-04-30",
+     "value": 4.2
+    },
+    {
+     "period_start": "2025-05-01",
+     "period_end": "2025-05-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-06-01",
+     "period_end": "2025-06-30",
+     "value": 4.1
+    },
+    {
+     "period_start": "2025-07-01",
+     "period_end": "2025-07-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-08-01",
+     "period_end": "2025-08-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2025-09-01",
+     "period_end": "2025-09-30",
+     "value": 4.4
+    },
+    {
+     "period_start": "2025-10-01",
+     "period_end": "2025-10-31",
+     "value": null
+    },
+    {
+     "period_start": "2025-11-01",
+     "period_end": "2025-11-30",
+     "value": 4.5
+    },
+    {
+     "period_start": "2025-12-01",
+     "period_end": "2025-12-31",
+     "value": 4.4
+    },
+    {
+     "period_start": "2026-01-01",
+     "period_end": "2026-01-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2026-02-01",
+     "period_end": "2026-02-28",
+     "value": 4.4
+    },
+    {
+     "period_start": "2026-03-01",
+     "period_end": "2026-03-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-04-30",
+     "value": 4.3
+    },
+    {
+     "period_start": "2026-05-01",
+     "period_end": "2026-05-31",
+     "value": 4.3
+    },
+    {
+     "period_start": "2026-06-01",
+     "period_end": "2026-06-30",
+     "value": 4.2
+    },
+    {
+     "period_start": "2026-07-01",
+     "period_end": "2026-07-31",
+     "value": 4.1
+    },
+    {
+     "period_start": "2026-08-01",
+     "period_end": "2026-08-31",
+     "value": 4.1
+    },
+    {
+     "period_start": "2026-09-01",
+     "period_end": "2026-09-30",
+     "value": 4.2
+    },
+    {
+     "period_start": "2026-10-01",
+     "period_end": "2026-10-31",
+     "value": 4.1
+    },
+    {
+     "period_start": "2026-11-01",
+     "period_end": "2026-11-30",
+     "value": 4.0
+    }
+   ]
+  },
+  {
+   "metric_id": "F03",
+   "name": "Real GDP growth (annualized)",
+   "geography_id": "US",
+   "geography_name": "United States",
+   "level": "federal",
+   "unit": "percent",
+   "kind": "rate",
+   "cadence": "quarterly",
+   "adjustment": "seasonally adjusted annual rate",
+   "price_basis": "chained dollars",
+   "methodology": "Percent change from the preceding quarter, expressed at an annual rate, as published by BEA. Estimates are revised; every vintage is kept.",
+   "source_owner": "U.S. Bureau of Economic Analysis (distributed by FRED)",
+   "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+   "dataset_id": "FRED A191RL1Q225SBEA (BEA NIPA Table 1.1.1)",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "F03",
+    "geography_id": "US",
+    "value": 4.3,
+    "unit": "percent",
+    "period_start": "2026-07-01",
+    "period_end": "2026-09-30",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:41Z",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA",
+    "dataset_id": "FRED A191RL1Q225SBEA (BEA NIPA Table 1.1.1)",
+    "raw_vintage": "FRED A191RL1Q225SBEA retrieved 2026-12-16T19:27:41Z",
+    "revision_id": "a7fcf5109dde3718",
+    "adjustment": "seasonally adjusted annual rate",
+    "methodology": "Percent change from the preceding quarter, expressed at an annual rate, as published by BEA. Estimates are revised; every vintage is kept.",
+    "price_basis": "chained dollars",
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": []
+   },
+   "comparisons": [
+    {
+     "label": "previous quarter",
+     "from_period_start": "2026-04-01",
+     "from_period_end": "2026-06-30",
+     "from_value": 2.2,
+     "change": 2.1,
+     "change_unit": "percentage points"
+    },
+    {
+     "label": "same quarter a year earlier",
+     "from_period_start": "2025-07-01",
+     "from_period_end": "2025-09-30",
+     "from_value": 3.9,
+     "change": 0.4,
+     "change_unit": "percentage points"
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2016-07-01",
+     "period_end": "2016-09-30",
+     "value": 2.9
+    },
+    {
+     "period_start": "2016-10-01",
+     "period_end": "2016-12-31",
+     "value": 2.2
+    },
+    {
+     "period_start": "2017-01-01",
+     "period_end": "2017-03-31",
+     "value": 2.0
+    },
+    {
+     "period_start": "2017-04-01",
+     "period_end": "2017-06-30",
+     "value": 2.3
+    },
+    {
+     "period_start": "2017-07-01",
+     "period_end": "2017-09-30",
+     "value": 3.2
+    },
+    {
+     "period_start": "2017-10-01",
+     "period_end": "2017-12-31",
+     "value": 4.6
+    },
+    {
+     "period_start": "2018-01-01",
+     "period_end": "2018-03-31",
+     "value": 3.3
+    },
+    {
+     "period_start": "2018-04-01",
+     "period_end": "2018-06-30",
+     "value": 2.1
+    },
+    {
+     "period_start": "2018-07-01",
+     "period_end": "2018-09-30",
+     "value": 2.5
+    },
+    {
+     "period_start": "2018-10-01",
+     "period_end": "2018-12-31",
+     "value": 0.6
+    },
+    {
+     "period_start": "2019-01-01",
+     "period_end": "2019-03-31",
+     "value": 2.5
+    },
+    {
+     "period_start": "2019-04-01",
+     "period_end": "2019-06-30",
+     "value": 3.4
+    },
+    {
+     "period_start": "2019-07-01",
+     "period_end": "2019-09-30",
+     "value": 4.8
+    },
+    {
+     "period_start": "2019-10-01",
+     "period_end": "2019-12-31",
+     "value": 2.8
+    },
+    {
+     "period_start": "2020-01-01",
+     "period_end": "2020-03-31",
+     "value": -5.2
+    },
+    {
+     "period_start": "2020-04-01",
+     "period_end": "2020-06-30",
+     "value": -28.0
+    },
+    {
+     "period_start": "2020-07-01",
+     "period_end": "2020-09-30",
+     "value": 34.9
+    },
+    {
+     "period_start": "2020-10-01",
+     "period_end": "2020-12-31",
+     "value": 4.6
+    },
+    {
+     "period_start": "2021-01-01",
+     "period_end": "2021-03-31",
+     "value": 6.2
+    },
+    {
+     "period_start": "2021-04-01",
+     "period_end": "2021-06-30",
+     "value": 7.1
+    },
+    {
+     "period_start": "2021-07-01",
+     "period_end": "2021-09-30",
+     "value": 3.2
+    },
+    {
+     "period_start": "2021-10-01",
+     "period_end": "2021-12-31",
+     "value": 6.8
+    },
+    {
+     "period_start": "2022-01-01",
+     "period_end": "2022-03-31",
+     "value": -1.0
+    },
+    {
+     "period_start": "2022-04-01",
+     "period_end": "2022-06-30",
+     "value": 0.6
+    },
+    {
+     "period_start": "2022-07-01",
+     "period_end": "2022-09-30",
+     "value": 2.7
+    },
+    {
+     "period_start": "2022-10-01",
+     "period_end": "2022-12-31",
+     "value": 2.7
+    },
+    {
+     "period_start": "2023-01-01",
+     "period_end": "2023-03-31",
+     "value": 3.4
+    },
+    {
+     "period_start": "2023-04-01",
+     "period_end": "2023-06-30",
+     "value": 2.2
+    },
+    {
+     "period_start": "2023-07-01",
+     "period_end": "2023-09-30",
+     "value": 4.5
+    },
+    {
+     "period_start": "2023-10-01",
+     "period_end": "2023-12-31",
+     "value": 3.6
+    },
+    {
+     "period_start": "2024-01-01",
+     "period_end": "2024-03-31",
+     "value": 1.4
+    },
+    {
+     "period_start": "2024-04-01",
+     "period_end": "2024-06-30",
+     "value": 3.6
+    },
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-09-30",
+     "value": 3.2
+    },
+    {
+     "period_start": "2024-10-01",
+     "period_end": "2024-12-31",
+     "value": 2.4
+    },
+    {
+     "period_start": "2025-01-01",
+     "period_end": "2025-03-31",
+     "value": 0.1
+    },
+    {
+     "period_start": "2025-04-01",
+     "period_end": "2025-06-30",
+     "value": 4.0
+    },
+    {
+     "period_start": "2025-07-01",
+     "period_end": "2025-09-30",
+     "value": 3.9
+    },
+    {
+     "period_start": "2025-10-01",
+     "period_end": "2025-12-31",
+     "value": 0.2
+    },
+    {
+     "period_start": "2026-01-01",
+     "period_end": "2026-03-31",
+     "value": 2.5
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-06-30",
+     "value": 2.2
+    },
+    {
+     "period_start": "2026-07-01",
+     "period_end": "2026-09-30",
+     "value": 4.3
+    }
+   ]
+  },
+  {
+   "metric_id": "F04",
+   "name": "Federal funds target range",
+   "geography_id": "US",
+   "geography_name": "United States",
+   "level": "federal",
+   "unit": "percent",
+   "kind": "range",
+   "cadence": "event-driven (FOMC decisions)",
+   "adjustment": "not applicable",
+   "price_basis": null,
+   "methodology": "Lower and upper bounds of the FOMC target range. The value field holds the upper bound and value_lower holds the lower bound. History keeps only the days the range changed.",
+   "source_owner": "Board of Governors of the Federal Reserve System (distributed by FRED)",
+   "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
+   "dataset_id": "FRED DFEDTARL / DFEDTARU (Federal Reserve)",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "F04",
+    "geography_id": "US",
+    "value": 4.25,
+    "unit": "percent",
+    "period_start": "2026-12-16",
+    "period_end": "2026-12-16",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:27:51Z",
+    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
+    "dataset_id": "FRED DFEDTARL / DFEDTARU (Federal Reserve)",
+    "raw_vintage": "FRED DFEDTARL+DFEDTARU retrieved 2026-12-16T19:27:51Z",
+    "revision_id": "7d97d950d4239ba9",
+    "adjustment": "not applicable",
+    "methodology": "Lower and upper bounds of the FOMC target range. The value field holds the upper bound and value_lower holds the lower bound. History keeps only the days the range changed.",
+    "price_basis": null,
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [],
+    "value_lower": 4.0
+   },
+   "comparisons": [
+    {
+     "label": "before the last change",
+     "from_period_start": "2026-12-10",
+     "from_period_end": "2026-12-10",
+     "from_value": 4.25,
+     "change": 0.0,
+     "change_unit": "percentage points",
+     "from_value_lower": 4.0
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2008-12-16",
+     "period_end": "2008-12-16",
+     "value": 0.25,
+     "value_lower": 0.0
+    },
+    {
+     "period_start": "2015-12-16",
+     "period_end": "2015-12-16",
+     "value": 0.5,
+     "value_lower": 0.25
+    },
+    {
+     "period_start": "2016-12-14",
+     "period_end": "2016-12-14",
+     "value": 0.75,
+     "value_lower": 0.5
+    },
+    {
+     "period_start": "2017-03-16",
+     "period_end": "2017-03-16",
+     "value": 1.0,
+     "value_lower": 0.75
+    },
+    {
+     "period_start": "2017-06-15",
+     "period_end": "2017-06-15",
+     "value": 1.25,
+     "value_lower": 1.0
+    },
+    {
+     "period_start": "2017-12-14",
+     "period_end": "2017-12-14",
+     "value": 1.5,
+     "value_lower": 1.25
+    },
+    {
+     "period_start": "2018-03-22",
+     "period_end": "2018-03-22",
+     "value": 1.75,
+     "value_lower": 1.5
+    },
+    {
+     "period_start": "2018-06-14",
+     "period_end": "2018-06-14",
+     "value": 2.0,
+     "value_lower": 1.75
+    },
+    {
+     "period_start": "2018-09-27",
+     "period_end": "2018-09-27",
+     "value": 2.25,
+     "value_lower": 2.0
+    },
+    {
+     "period_start": "2018-12-20",
+     "period_end": "2018-12-20",
+     "value": 2.5,
+     "value_lower": 2.25
+    },
+    {
+     "period_start": "2019-08-01",
+     "period_end": "2019-08-01",
+     "value": 2.25,
+     "value_lower": 2.0
+    },
+    {
+     "period_start": "2019-09-19",
+     "period_end": "2019-09-19",
+     "value": 2.0,
+     "value_lower": 1.75
+    },
+    {
+     "period_start": "2019-10-31",
+     "period_end": "2019-10-31",
+     "value": 1.75,
+     "value_lower": 1.5
+    },
+    {
+     "period_start": "2020-03-04",
+     "period_end": "2020-03-04",
+     "value": 1.25,
+     "value_lower": 1.0
+    },
+    {
+     "period_start": "2020-03-16",
+     "period_end": "2020-03-16",
+     "value": 0.25,
+     "value_lower": 0.0
+    },
+    {
+     "period_start": "2022-03-17",
+     "period_end": "2022-03-17",
+     "value": 0.5,
+     "value_lower": 0.25
+    },
+    {
+     "period_start": "2022-05-05",
+     "period_end": "2022-05-05",
+     "value": 1.0,
+     "value_lower": 0.75
+    },
+    {
+     "period_start": "2022-06-16",
+     "period_end": "2022-06-16",
+     "value": 1.75,
+     "value_lower": 1.5
+    },
+    {
+     "period_start": "2022-07-28",
+     "period_end": "2022-07-28",
+     "value": 2.5,
+     "value_lower": 2.25
+    },
+    {
+     "period_start": "2022-09-22",
+     "period_end": "2022-09-22",
+     "value": 3.25,
+     "value_lower": 3.0
+    },
+    {
+     "period_start": "2022-11-03",
+     "period_end": "2022-11-03",
+     "value": 4.0,
+     "value_lower": 3.75
+    },
+    {
+     "period_start": "2022-12-15",
+     "period_end": "2022-12-15",
+     "value": 4.5,
+     "value_lower": 4.25
+    },
+    {
+     "period_start": "2023-02-02",
+     "period_end": "2023-02-02",
+     "value": 4.75,
+     "value_lower": 4.5
+    },
+    {
+     "period_start": "2023-03-23",
+     "period_end": "2023-03-23",
+     "value": 5.0,
+     "value_lower": 4.75
+    },
+    {
+     "period_start": "2023-05-04",
+     "period_end": "2023-05-04",
+     "value": 5.25,
+     "value_lower": 5.0
+    },
+    {
+     "period_start": "2023-07-27",
+     "period_end": "2023-07-27",
+     "value": 5.5,
+     "value_lower": 5.25
+    },
+    {
+     "period_start": "2024-09-19",
+     "period_end": "2024-09-19",
+     "value": 5.0,
+     "value_lower": 4.75
+    },
+    {
+     "period_start": "2024-11-08",
+     "period_end": "2024-11-08",
+     "value": 4.75,
+     "value_lower": 4.5
+    },
+    {
+     "period_start": "2024-12-19",
+     "period_end": "2024-12-19",
+     "value": 4.5,
+     "value_lower": 4.25
+    },
+    {
+     "period_start": "2025-09-18",
+     "period_end": "2025-09-18",
+     "value": 4.25,
+     "value_lower": 4.0
+    },
+    {
+     "period_start": "2025-10-30",
+     "period_end": "2025-10-30",
+     "value": 4.0,
+     "value_lower": 3.75
+    },
+    {
+     "period_start": "2025-12-11",
+     "period_end": "2025-12-11",
+     "value": 3.75,
+     "value_lower": 3.5
+    },
+    {
+     "period_start": "2026-09-17",
+     "period_end": "2026-09-17",
+     "value": 4.0,
+     "value_lower": 3.75
+    },
+    {
+     "period_start": "2026-12-10",
+     "period_end": "2026-12-10",
+     "value": 4.25,
+     "value_lower": 4.0
+    },
+    {
+     "period_start": "2026-12-16",
+     "period_end": "2026-12-16",
+     "value": 4.25,
+     "value_lower": 4.0
+    }
+   ]
+  },
+  {
+   "metric_id": "F05",
+   "name": "Federal debt outstanding",
+   "geography_id": "US",
+   "geography_name": "United States",
+   "level": "federal",
+   "unit": "USD",
+   "kind": "currency",
+   "cadence": "daily (business days)",
+   "adjustment": "not applicable",
+   "price_basis": "nominal dollars",
+   "methodology": "Total public debt outstanding (gross debt). Debt held by the public and intragovernmental holdings are kept as separate components. Daily values are kept for the latest year; month-end values before that.",
+   "source_owner": "U.S. Department of the Treasury, Bureau of the Fiscal Service",
+   "source_url": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/",
+   "dataset_id": "Treasury Fiscal Data: Debt to the Penny",
+   "target": null,
+   "state": "live",
+   "blocker": null,
+   "last_success_at": "2026-12-16T19:27:09Z",
+   "last_attempt_at": "2026-12-16T19:27:09Z",
+   "failure_reason": null,
+   "latest": {
+    "metric_id": "F05",
+    "geography_id": "US",
+    "value": 40813138718473.76,
+    "unit": "USD",
+    "period_start": "2026-12-14",
+    "period_end": "2026-12-14",
+    "source_release_at": null,
+    "retrieved_at": "2026-12-16T19:28:10Z",
+    "source_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2026-12-14",
+    "dataset_id": "Treasury Fiscal Data: Debt to the Penny",
+    "raw_vintage": "Treasury debt_to_penny retrieved 2026-12-16T19:28:10Z",
+    "revision_id": "b75494d4a3f8486d",
+    "adjustment": "not applicable",
+    "methodology": "Total public debt outstanding (gross debt). Debt held by the public and intragovernmental holdings are kept as separate components. Daily values are kept for the latest year; month-end values before that.",
+    "price_basis": "nominal dollars",
+    "margin_of_error": null,
+    "ingestion_status": "ok",
+    "quality_flags": [],
+    "components": {
+     "debt_held_by_public": 33040238871833.53,
+     "intragovernmental_holdings": 7772899846640.23
+    },
+    "value_text": "40813138718473.76"
+   },
+   "comparisons": [
+    {
+     "label": "about one year earlier",
+     "from_period_start": "2025-12-12",
+     "from_period_end": "2025-12-12",
+     "from_value": 38339541810902.33,
+     "change": 2473596907571.4297,
+     "change_unit": "USD",
+     "relative_change_pct": 6.4518
+    }
+   ],
+   "history": [
+    {
+     "period_start": "2025-12-02",
+     "period_end": "2025-12-02",
+     "value": 38423764679404.02
+    },
+    {
+     "period_start": "2025-12-03",
+     "period_end": "2025-12-03",
+     "value": 38403532042006.28
+    },
+    {
+     "period_start": "2025-12-04",
+     "period_end": "2025-12-04",
+     "value": 38389369875885.1
+    },
+    {
+     "period_start": "2025-12-05",
+     "period_end": "2025-12-05",
+     "value": 38390532833611.7
+    },
+    {
+     "period_start": "2025-12-08",
+     "period_end": "2025-12-08",
+     "value": 38395956139411.28
+    },
+    {
+     "period_start": "2025-12-09",
+     "period_end": "2025-12-09",
+     "value": 38377110471869.66
+    },
+    {
+     "period_start": "2025-12-10",
+     "period_end": "2025-12-10",
+     "value": 38352200418068.14
+    },
+    {
+     "period_start": "2025-12-11",
+     "period_end": "2025-12-11",
+     "value": 38349795034550.24
+    },
+    {
+     "period_start": "2025-12-12",
+     "period_end": "2025-12-12",
+     "value": 38339541810902.33
+    },
+    {
+     "period_start": "2025-12-15",
+     "period_end": "2025-12-15",
+     "value": 38419380255240.59
+    },
+    {
+     "period_start": "2025-12-16",
+     "period_end": "2025-12-16",
+     "value": 38396179577012.1
+    },
+    {
+     "period_start": "2025-12-17",
+     "period_end": "2025-12-17",
+     "value": 38378996619785.02
+    },
+    {
+     "period_start": "2025-12-18",
+     "period_end": "2025-12-18",
+     "value": 38375371484790.79
+    },
+    {
+     "period_start": "2025-12-19",
+     "period_end": "2025-12-19",
+     "value": 38372869364189.14
+    },
+    {
+     "period_start": "2025-12-22",
+     "period_end": "2025-12-22",
+     "value": 38378413234316.13
+    },
+    {
+     "period_start": "2025-12-23",
+     "period_end": "2025-12-23",
+     "value": 38375349596930.58
+    },
+    {
+     "period_start": "2025-12-24",
+     "period_end": "2025-12-24",
+     "value": 38352846701813.17
+    },
+    {
+     "period_start": "2025-12-26",
+     "period_end": "2025-12-26",
+     "value": 38380536147996.03
+    },
+    {
+     "period_start": "2025-12-29",
+     "period_end": "2025-12-29",
+     "value": 38386384190622.68
+    },
+    {
+     "period_start": "2025-12-30",
+     "period_end": "2025-12-30",
+     "value": 38372153717621.09
+    },
+    {
+     "period_start": "2025-12-31",
+     "period_end": "2025-12-31",
+     "value": 38514009184232.72
+    },
+    {
+     "period_start": "2026-01-02",
+     "period_end": "2026-01-02",
+     "value": 38422818570606.72
+    },
+    {
+     "period_start": "2026-01-05",
+     "period_end": "2026-01-05",
+     "value": 38441088237227.94
+    },
+    {
+     "period_start": "2026-01-06",
+     "period_end": "2026-01-06",
+     "value": 38430410089259.84
+    },
+    {
+     "period_start": "2026-01-07",
+     "period_end": "2026-01-07",
+     "value": 38432287507801.52
+    },
+    {
+     "period_start": "2026-01-08",
+     "period_end": "2026-01-08",
+     "value": 38432587259757.29
+    },
+    {
+     "period_start": "2026-01-09",
+     "period_end": "2026-01-09",
+     "value": 38433330126292.37
+    },
+    {
+     "period_start": "2026-01-12",
+     "period_end": "2026-01-12",
+     "value": 38437700892419.68
+    },
+    {
+     "period_start": "2026-01-13",
+     "period_end": "2026-01-13",
+     "value": 38433852753680.03
+    },
+    {
+     "period_start": "2026-01-14",
+     "period_end": "2026-01-14",
+     "value": 38396062667874.39
+    },
+    {
+     "period_start": "2026-01-15",
+     "period_end": "2026-01-15",
+     "value": 38453108492348.67
+    },
+    {
+     "period_start": "2026-01-16",
+     "period_end": "2026-01-16",
+     "value": 38460239071716.76
+    },
+    {
+     "period_start": "2026-01-20",
+     "period_end": "2026-01-20",
+     "value": 38484705102395.33
+    },
+    {
+     "period_start": "2026-01-21",
+     "period_end": "2026-01-21",
+     "value": 38473375474319.0
+    },
+    {
+     "period_start": "2026-01-22",
+     "period_end": "2026-01-22",
+     "value": 38490798138585.9
+    },
+    {
+     "period_start": "2026-01-23",
+     "period_end": "2026-01-23",
+     "value": 38491020558407.85
+    },
+    {
+     "period_start": "2026-01-26",
+     "period_end": "2026-01-26",
+     "value": 38513523578580.59
+    },
+    {
+     "period_start": "2026-01-27",
+     "period_end": "2026-01-27",
+     "value": 38567114207655.7
+    },
+    {
+     "period_start": "2026-01-28",
+     "period_end": "2026-01-28",
+     "value": 38542542471886.84
+    },
+    {
+     "period_start": "2026-01-29",
+     "period_end": "2026-01-29",
+     "value": 38568501122811.36
+    },
+    {
+     "period_start": "2026-01-30",
+     "period_end": "2026-01-30",
+     "value": 38521368112341.66
+    },
+    {
+     "period_start": "2026-02-02",
+     "period_end": "2026-02-02",
+     "value": 38515650269880.94
+    },
+    {
+     "period_start": "2026-02-03",
+     "period_end": "2026-02-03",
+     "value": 38564278020214.6
+    },
+    {
+     "period_start": "2026-02-04",
+     "period_end": "2026-02-04",
+     "value": 38564513699490.46
+    },
+    {
+     "period_start": "2026-02-05",
+     "period_end": "2026-02-05",
+     "value": 38587617094083.77
+    },
+    {
+     "period_start": "2026-02-06",
+     "period_end": "2026-02-06",
+     "value": 38588547251497.72
+    },
+    {
+     "period_start": "2026-02-09",
+     "period_end": "2026-02-09",
+     "value": 38593206197018.13
+    },
+    {
+     "period_start": "2026-02-10",
+     "period_end": "2026-02-10",
+     "value": 38645729764967.98
+    },
+    {
+     "period_start": "2026-02-11",
+     "period_end": "2026-02-11",
+     "value": 38620772876638.5
+    },
+    {
+     "period_start": "2026-02-12",
+     "period_end": "2026-02-12",
+     "value": 38647755796057.39
+    },
+    {
+     "period_start": "2026-02-13",
+     "period_end": "2026-02-13",
+     "value": 38647355475525.93
+    },
+    {
+     "period_start": "2026-02-17",
+     "period_end": "2026-02-17",
+     "value": 38720327822350.87
+    },
+    {
+     "period_start": "2026-02-18",
+     "period_end": "2026-02-18",
+     "value": 38717487211821.37
+    },
+    {
+     "period_start": "2026-02-19",
+     "period_end": "2026-02-19",
+     "value": 38743577500254.48
+    },
+    {
+     "period_start": "2026-02-20",
+     "period_end": "2026-02-20",
+     "value": 38749020004219.3
+    },
+    {
+     "period_start": "2026-02-23",
+     "period_end": "2026-02-23",
+     "value": 38758072042435.6
+    },
+    {
+     "period_start": "2026-02-24",
+     "period_end": "2026-02-24",
+     "value": 38787781432126.22
+    },
+    {
+     "period_start": "2026-02-25",
+     "period_end": "2026-02-25",
+     "value": 38764882203837.59
+    },
+    {
+     "period_start": "2026-02-26",
+     "period_end": "2026-02-26",
+     "value": 38789591923403.59
+    },
+    {
+     "period_start": "2026-02-27",
+     "period_end": "2026-02-27",
+     "value": 38769805982273.81
+    },
+    {
+     "period_start": "2026-03-02",
+     "period_end": "2026-03-02",
+     "value": 38824463573452.26
+    },
+    {
+     "period_start": "2026-03-03",
+     "period_end": "2026-03-03",
+     "value": 38853352399880.18
+    },
+    {
+     "period_start": "2026-03-04",
+     "period_end": "2026-03-04",
+     "value": 38857671304563.85
+    },
+    {
+     "period_start": "2026-03-05",
+     "period_end": "2026-03-05",
+     "value": 38873529611754.22
+    },
+    {
+     "period_start": "2026-03-06",
+     "period_end": "2026-03-06",
+     "value": 38869818249468.38
+    },
+    {
+     "period_start": "2026-03-09",
+     "period_end": "2026-03-09",
+     "value": 38882801672400.64
+    },
+    {
+     "period_start": "2026-03-10",
+     "period_end": "2026-03-10",
+     "value": 38918862057676.91
+    },
+    {
+     "period_start": "2026-03-11",
+     "period_end": "2026-03-11",
+     "value": 38882422422396.88
+    },
+    {
+     "period_start": "2026-03-12",
+     "period_end": "2026-03-12",
+     "value": 38900879040970.8
+    },
+    {
+     "period_start": "2026-03-13",
+     "period_end": "2026-03-13",
+     "value": 38902637810572.47
+    },
+    {
+     "period_start": "2026-03-16",
+     "period_end": "2026-03-16",
+     "value": 38992187847500.92
+    },
+    {
+     "period_start": "2026-03-17",
+     "period_end": "2026-03-17",
+     "value": 39016762910245.14
+    },
+    {
+     "period_start": "2026-03-18",
+     "period_end": "2026-03-18",
+     "value": 38976827976841.63
+    },
+    {
+     "period_start": "2026-03-19",
+     "period_end": "2026-03-19",
+     "value": 39002265870014.23
+    },
+    {
+     "period_start": "2026-03-20",
+     "period_end": "2026-03-20",
+     "value": 39002071364584.97
+    },
+    {
+     "period_start": "2026-03-23",
+     "period_end": "2026-03-23",
+     "value": 39006945786204.79
+    },
+    {
+     "period_start": "2026-03-24",
+     "period_end": "2026-03-24",
+     "value": 38999855700424.49
+    },
+    {
+     "period_start": "2026-03-25",
+     "period_end": "2026-03-25",
+     "value": 38990599081861.7
+    },
+    {
+     "period_start": "2026-03-26",
+     "period_end": "2026-03-26",
+     "value": 38990389667489.38
+    },
+    {
+     "period_start": "2026-03-27",
+     "period_end": "2026-03-27",
+     "value": 39015632027421.67
+    },
+    {
+     "period_start": "2026-03-30",
+     "period_end": "2026-03-30",
+     "value": 39023028185485.25
+    },
+    {
+     "period_start": "2026-03-31",
+     "period_end": "2026-03-31",
+     "value": 39065421393640.82
+    },
+    {
+     "period_start": "2026-04-01",
+     "period_end": "2026-04-01",
+     "value": 39016191534959.54
+    },
+    {
+     "period_start": "2026-04-02",
+     "period_end": "2026-04-02",
+     "value": 39000264506637.0
+    },
+    {
+     "period_start": "2026-04-03",
+     "period_end": "2026-04-03",
+     "value": 38981755126540.77
+    },
+    {
+     "period_start": "2026-04-06",
+     "period_end": "2026-04-06",
+     "value": 38994100716395.0
+    },
+    {
+     "period_start": "2026-04-07",
+     "period_end": "2026-04-07",
+     "value": 38969941867504.03
+    },
+    {
+     "period_start": "2026-04-08",
+     "period_end": "2026-04-08",
+     "value": 38949925615242.17
+    },
+    {
+     "period_start": "2026-04-09",
+     "period_end": "2026-04-09",
+     "value": 38942790613086.55
+    },
+    {
+     "period_start": "2026-04-10",
+     "period_end": "2026-04-10",
+     "value": 38946541987812.28
+    },
+    {
+     "period_start": "2026-04-13",
+     "period_end": "2026-04-13",
+     "value": 38954924765330.86
+    },
+    {
+     "period_start": "2026-04-14",
+     "period_end": "2026-04-14",
+     "value": 38933404100463.29
+    },
+    {
+     "period_start": "2026-04-15",
+     "period_end": "2026-04-15",
+     "value": 38988471242937.32
+    },
+    {
+     "period_start": "2026-04-16",
+     "period_end": "2026-04-16",
+     "value": 38985997093766.37
+    },
+    {
+     "period_start": "2026-04-17",
+     "period_end": "2026-04-17",
+     "value": 38979318629209.68
+    },
+    {
+     "period_start": "2026-04-20",
+     "period_end": "2026-04-20",
+     "value": 38992782604302.01
+    },
+    {
+     "period_start": "2026-04-21",
+     "period_end": "2026-04-21",
+     "value": 38979261041490.82
+    },
+    {
+     "period_start": "2026-04-22",
+     "period_end": "2026-04-22",
+     "value": 38957839768374.44
+    },
+    {
+     "period_start": "2026-04-23",
+     "period_end": "2026-04-23",
+     "value": 38935486920284.75
+    },
+    {
+     "period_start": "2026-04-24",
+     "period_end": "2026-04-24",
+     "value": 38953670272769.58
+    },
+    {
+     "period_start": "2026-04-27",
+     "period_end": "2026-04-27",
+     "value": 38960955558731.97
+    },
+    {
+     "period_start": "2026-04-28",
+     "period_end": "2026-04-28",
+     "value": 38951791901141.8
+    },
+    {
+     "period_start": "2026-04-29",
+     "period_end": "2026-04-29",
+     "value": 38952075248701.65
+    },
+    {
+     "period_start": "2026-04-30",
+     "period_end": "2026-04-30",
+     "value": 38967833861543.11
+    },
+    {
+     "period_start": "2026-05-01",
+     "period_end": "2026-05-01",
+     "value": 38882147615630.53
+    },
+    {
+     "period_start": "2026-05-04",
+     "period_end": "2026-05-04",
+     "value": 38905034125404.78
+    },
+    {
+     "period_start": "2026-05-05",
+     "period_end": "2026-05-05",
+     "value": 38910619550278.1
+    },
+    {
+     "period_start": "2026-05-06",
+     "period_end": "2026-05-06",
+     "value": 38918837926582.9
+    },
+    {
+     "period_start": "2026-05-07",
+     "period_end": "2026-05-07",
+     "value": 38931651718802.09
+    },
+    {
+     "period_start": "2026-05-08",
+     "period_end": "2026-05-08",
+     "value": 38937475342585.8
+    },
+    {
+     "period_start": "2026-05-11",
+     "period_end": "2026-05-11",
+     "value": 38946800561409.14
+    },
+    {
+     "period_start": "2026-05-12",
+     "period_end": "2026-05-12",
+     "value": 38968295059805.35
+    },
+    {
+     "period_start": "2026-05-13",
+     "period_end": "2026-05-13",
+     "value": 38942623681847.68
+    },
+    {
+     "period_start": "2026-05-14",
+     "period_end": "2026-05-14",
+     "value": 38954466670318.2
+    },
+    {
+     "period_start": "2026-05-15",
+     "period_end": "2026-05-15",
+     "value": 38997244508055.09
+    },
+    {
+     "period_start": "2026-05-18",
+     "period_end": "2026-05-18",
+     "value": 39008999901378.68
+    },
+    {
+     "period_start": "2026-05-19",
+     "period_end": "2026-05-19",
+     "value": 39070752626994.13
+    },
+    {
+     "period_start": "2026-05-20",
+     "period_end": "2026-05-20",
+     "value": 39049639932662.87
+    },
+    {
+     "period_start": "2026-05-21",
+     "period_end": "2026-05-21",
+     "value": 39071200457366.45
+    },
+    {
+     "period_start": "2026-05-22",
+     "period_end": "2026-05-22",
+     "value": 39112192265187.75
+    },
+    {
+     "period_start": "2026-05-26",
+     "period_end": "2026-05-26",
+     "value": 39171154946667.59
+    },
+    {
+     "period_start": "2026-05-27",
+     "period_end": "2026-05-27",
+     "value": 39163302863182.1
+    },
+    {
+     "period_start": "2026-05-28",
+     "period_end": "2026-05-28",
+     "value": 39176301795549.4
+    },
+    {
+     "period_start": "2026-05-29",
+     "period_end": "2026-05-29",
+     "value": 39207759598302.62
+    },
+    {
+     "period_start": "2026-06-01",
+     "period_end": "2026-06-01",
+     "value": 39195502287422.08
+    },
+    {
+     "period_start": "2026-06-02",
+     "period_end": "2026-06-02",
+     "value": 39221984586285.3
+    },
+    {
+     "period_start": "2026-06-03",
+     "period_end": "2026-06-03",
+     "value": 39204974715248.65
+    },
+    {
+     "period_start": "2026-06-04",
+     "period_end": "2026-06-04",
+     "value": 39232150577283.87
+    },
+    {
+     "period_start": "2026-06-05",
+     "period_end": "2026-06-05",
+     "value": 39219582387346.71
+    },
+    {
+     "period_start": "2026-06-08",
+     "period_end": "2026-06-08",
+     "value": 39230385715009.09
+    },
+    {
+     "period_start": "2026-06-09",
+     "period_end": "2026-06-09",
+     "value": 39241722848798.66
+    },
+    {
+     "period_start": "2026-06-10",
+     "period_end": "2026-06-10",
+     "value": 39213266279741.16
+    },
+    {
+     "period_start": "2026-06-11",
+     "period_end": "2026-06-11",
+     "value": 39220785117318.68
+    },
+    {
+     "period_start": "2026-06-12",
+     "period_end": "2026-06-12",
+     "value": 39209984063577.76
+    },
+    {
+     "period_start": "2026-06-15",
+     "period_end": "2026-06-15",
+     "value": 39293074039354.64
+    },
+    {
+     "period_start": "2026-06-16",
+     "period_end": "2026-06-16",
+     "value": 39289865167568.98
+    },
+    {
+     "period_start": "2026-06-17",
+     "period_end": "2026-06-17",
+     "value": 39283052266270.91
+    },
+    {
+     "period_start": "2026-06-18",
+     "period_end": "2026-06-18",
+     "value": 39305293944733.24
+    },
+    {
+     "period_start": "2026-06-22",
+     "period_end": "2026-06-22",
+     "value": 39323731819938.67
+    },
+    {
+     "period_start": "2026-06-23",
+     "period_end": "2026-06-23",
+     "value": 39320607875889.32
+    },
+    {
+     "period_start": "2026-06-24",
+     "period_end": "2026-06-24",
+     "value": 39320508743100.4
+    },
+    {
+     "period_start": "2026-06-25",
+     "period_end": "2026-06-25",
+     "value": 39311022730162.44
+    },
+    {
+     "period_start": "2026-06-26",
+     "period_end": "2026-06-26",
+     "value": 39337503706976.53
+    },
+    {
+     "period_start": "2026-06-29",
+     "period_end": "2026-06-29",
+     "value": 39345340787969.72
+    },
+    {
+     "period_start": "2026-06-30",
+     "period_end": "2026-06-30",
+     "value": 39462398380774.37
+    },
+    {
+     "period_start": "2026-07-01",
+     "period_end": "2026-07-01",
+     "value": 39389304788902.6
+    },
+    {
+     "period_start": "2026-07-02",
+     "period_end": "2026-07-02",
+     "value": 39375254020492.22
+    },
+    {
+     "period_start": "2026-07-03",
+     "period_end": "2026-07-03",
+     "value": 39375989952866.26
+    },
+    {
+     "period_start": "2026-07-06",
+     "period_end": "2026-07-06",
+     "value": 39387881222485.61
+    },
+    {
+     "period_start": "2026-07-07",
+     "period_end": "2026-07-07",
+     "value": 39414977491738.78
+    },
+    {
+     "period_start": "2026-07-08",
+     "period_end": "2026-07-08",
+     "value": 39394977645639.05
+    },
+    {
+     "period_start": "2026-07-09",
+     "period_end": "2026-07-09",
+     "value": 39414179016130.09
+    },
+    {
+     "period_start": "2026-07-10",
+     "period_end": "2026-07-10",
+     "value": 39412981341965.62
+    },
+    {
+     "period_start": "2026-07-13",
+     "period_end": "2026-07-13",
+     "value": 39417905469064.21
+    },
+    {
+     "period_start": "2026-07-14",
+     "period_end": "2026-07-14",
+     "value": 39470152218599.01
+    },
+    {
+     "period_start": "2026-07-15",
+     "period_end": "2026-07-15",
+     "value": 39488616467668.43
+    },
+    {
+     "period_start": "2026-07-16",
+     "period_end": "2026-07-16",
+     "value": 39518859758919.12
+    },
+    {
+     "period_start": "2026-07-17",
+     "period_end": "2026-07-17",
+     "value": 39581848442144.38
+    },
+    {
+     "period_start": "2026-07-20",
+     "period_end": "2026-07-20",
+     "value": 39588242618845.71
+    },
+    {
+     "period_start": "2026-07-21",
+     "period_end": "2026-07-21",
+     "value": 39660369665133.47
+    },
+    {
+     "period_start": "2026-07-22",
+     "period_end": "2026-07-22",
+     "value": 39635799057233.84
+    },
+    {
+     "period_start": "2026-07-23",
+     "period_end": "2026-07-23",
+     "value": 39676938407949.77
+    },
+    {
+     "period_start": "2026-07-24",
+     "period_end": "2026-07-24",
+     "value": 39692374867364.99
+    },
+    {
+     "period_start": "2026-07-27",
+     "period_end": "2026-07-27",
+     "value": 39713964053447.11
+    },
+    {
+     "period_start": "2026-07-28",
+     "period_end": "2026-07-28",
+     "value": 39797152899275.21
+    },
+    {
+     "period_start": "2026-07-29",
+     "period_end": "2026-07-29",
+     "value": 39799618642771.12
+    },
+    {
+     "period_start": "2026-07-30",
+     "period_end": "2026-07-30",
+     "value": 39841114561022.68
+    },
+    {
+     "period_start": "2026-07-31",
+     "period_end": "2026-07-31",
+     "value": 39771617162466.97
+    },
+    {
+     "period_start": "2026-08-03",
+     "period_end": "2026-08-03",
+     "value": 39739223157130.73
+    },
+    {
+     "period_start": "2026-08-04",
+     "period_end": "2026-08-04",
+     "value": 39828435390891.55
+    },
+    {
+     "period_start": "2026-08-05",
+     "period_end": "2026-08-05",
+     "value": 39829652708623.61
+    },
+    {
+     "period_start": "2026-08-06",
+     "period_end": "2026-08-06",
+     "value": 39890263441627.83
+    },
+    {
+     "period_start": "2026-08-07",
+     "period_end": "2026-08-07",
+     "value": 39885247772395.56
+    },
+    {
+     "period_start": "2026-08-10",
+     "period_end": "2026-08-10",
+     "value": 39891773994021.93
+    },
+    {
+     "period_start": "2026-08-11",
+     "period_end": "2026-08-11",
+     "value": 39941929832070.77
+    },
+    {
+     "period_start": "2026-08-12",
+     "period_end": "2026-08-12",
+     "value": 39913529319464.71
+    },
+    {
+     "period_start": "2026-08-13",
+     "period_end": "2026-08-13",
+     "value": 39934816207844.37
+    },
+    {
+     "period_start": "2026-08-14",
+     "period_end": "2026-08-14",
+     "value": 39933634466112.78
+    },
+    {
+     "period_start": "2026-08-17",
+     "period_end": "2026-08-17",
+     "value": 39986657878071.92
+    },
+    {
+     "period_start": "2026-08-18",
+     "period_end": "2026-08-18",
+     "value": 40047425768420.22
+    },
+    {
+     "period_start": "2026-08-19",
+     "period_end": "2026-08-19",
+     "value": 40012700535679.44
+    },
+    {
+     "period_start": "2026-08-20",
+     "period_end": "2026-08-20",
+     "value": 40033256786764.37
+    },
+    {
+     "period_start": "2026-08-21",
+     "period_end": "2026-08-21",
+     "value": 40032876505819.31
+    },
+    {
+     "period_start": "2026-08-24",
+     "period_end": "2026-08-24",
+     "value": 40035385103646.14
+    },
+    {
+     "period_start": "2026-08-25",
+     "period_end": "2026-08-25",
+     "value": 40098864155027.57
+    },
+    {
+     "period_start": "2026-08-26",
+     "period_end": "2026-08-26",
+     "value": 40069751423220.72
+    },
+    {
+     "period_start": "2026-08-27",
+     "period_end": "2026-08-27",
+     "value": 40077529831942.94
+    },
+    {
+     "period_start": "2026-08-28",
+     "period_end": "2026-08-28",
+     "value": 40104097482666.58
+    },
+    {
+     "period_start": "2026-08-31",
+     "period_end": "2026-08-31",
+     "value": 40175641071634.14
+    },
+    {
+     "period_start": "2026-09-01",
+     "period_end": "2026-09-01",
+     "value": 40112464593206.3
+    },
+    {
+     "period_start": "2026-09-02",
+     "period_end": "2026-09-02",
+     "value": 40117045127072.57
+    },
+    {
+     "period_start": "2026-09-03",
+     "period_end": "2026-09-03",
+     "value": 40102964278586.1
+    },
+    {
+     "period_start": "2026-09-04",
+     "period_end": "2026-09-04",
+     "value": 40094590636301.7
+    },
+    {
+     "period_start": "2026-09-08",
+     "period_end": "2026-09-08",
+     "value": 40084090785446.35
+    },
+    {
+     "period_start": "2026-09-09",
+     "period_end": "2026-09-09",
+     "value": 40074284925786.5
+    },
+    {
+     "period_start": "2026-09-10",
+     "period_end": "2026-09-10",
+     "value": 40047726949770.15
+    },
+    {
+     "period_start": "2026-09-11",
+     "period_end": "2026-09-11",
+     "value": 40046178322792.78
+    },
+    {
+     "period_start": "2026-09-14",
+     "period_end": "2026-09-14",
+     "value": 40054421967786.91
+    },
+    {
+     "period_start": "2026-09-15",
+     "period_end": "2026-09-15",
+     "value": 40114445691166.84
+    },
+    {
+     "period_start": "2026-09-16",
+     "period_end": "2026-09-16",
+     "value": 40094080427790.97
+    },
+    {
+     "period_start": "2026-09-17",
+     "period_end": "2026-09-17",
+     "value": 40093343468150.5
+    },
+    {
+     "period_start": "2026-09-18",
+     "period_end": "2026-09-18",
+     "value": 40101500516712.09
+    },
+    {
+     "period_start": "2026-09-21",
+     "period_end": "2026-09-21",
+     "value": 40112118151111.92
+    },
+    {
+     "period_start": "2026-09-22",
+     "period_end": "2026-09-22",
+     "value": 40097834028442.07
+    },
+    {
+     "period_start": "2026-09-23",
+     "period_end": "2026-09-23",
+     "value": 40073558531201.68
+    },
+    {
+     "period_start": "2026-09-24",
+     "period_end": "2026-09-24",
+     "value": 40068807991924.84
+    },
+    {
+     "period_start": "2026-09-25",
+     "period_end": "2026-09-25",
+     "value": 40097178119750.91
+    },
+    {
+     "period_start": "2026-09-28",
+     "period_end": "2026-09-28",
+     "value": 40102185696865.37
+    },
+    {
+     "period_start": "2026-09-29",
+     "period_end": "2026-09-29",
+     "value": 40096954633566.68
+    },
+    {
+     "period_start": "2026-09-30",
+     "period_end": "2026-09-30",
+     "value": 40171825101340.31
+    },
+    {
+     "period_start": "2026-10-01",
+     "period_end": "2026-10-01",
+     "value": 40260641972390.03
+    },
+    {
+     "period_start": "2026-10-02",
+     "period_end": "2026-10-02",
+     "value": 40242446619209.33
+    },
+    {
+     "period_start": "2026-10-05",
+     "period_end": "2026-10-05",
+     "value": 40249104431078.48
+    },
+    {
+     "period_start": "2026-10-06",
+     "period_end": "2026-10-06",
+     "value": 40273024579219.17
+    },
+    {
+     "period_start": "2026-10-07",
+     "period_end": "2026-10-07",
+     "value": 40284036147367.19
+    },
+    {
+     "period_start": "2026-10-08",
+     "period_end": "2026-10-08",
+     "value": 40305316210829.72
+    },
+    {
+     "period_start": "2026-10-09",
+     "period_end": "2026-10-09",
+     "value": 40301480531899.65
+    },
+    {
+     "period_start": "2026-10-13",
+     "period_end": "2026-10-13",
+     "value": 40343879238035.67
+    },
+    {
+     "period_start": "2026-10-14",
+     "period_end": "2026-10-14",
+     "value": 40329229827541.02
+    },
+    {
+     "period_start": "2026-10-15",
+     "period_end": "2026-10-15",
+     "value": 40388317675071.91
+    },
+    {
+     "period_start": "2026-10-16",
+     "period_end": "2026-10-16",
+     "value": 40387508795231.67
+    },
+    {
+     "period_start": "2026-10-19",
+     "period_end": "2026-10-19",
+     "value": 40396401120485.05
+    },
+    {
+     "period_start": "2026-10-20",
+     "period_end": "2026-10-20",
+     "value": 40439546016039.08
+    },
+    {
+     "period_start": "2026-10-21",
+     "period_end": "2026-10-21",
+     "value": 40413639012305.97
+    },
+    {
+     "period_start": "2026-10-22",
+     "period_end": "2026-10-22",
+     "value": 40444342709389.15
+    },
+    {
+     "period_start": "2026-10-23",
+     "period_end": "2026-10-23",
+     "value": 40463151897249.19
+    },
+    {
+     "period_start": "2026-10-26",
+     "period_end": "2026-10-26",
+     "value": 40528358939415.85
+    },
+    {
+     "period_start": "2026-10-27",
+     "period_end": "2026-10-27",
+     "value": 40582274254843.57
+    },
+    {
+     "period_start": "2026-10-28",
+     "period_end": "2026-10-28",
+     "value": 40551054852362.41
+    },
+    {
+     "period_start": "2026-10-29",
+     "period_end": "2026-10-29",
+     "value": 40593637262883.48
+    },
+    {
+     "period_start": "2026-10-30",
+     "period_end": "2026-10-30",
+     "value": 40524510013062.41
+    },
+    {
+     "period_start": "2026-11-02",
+     "period_end": "2026-11-02",
+     "value": 40502080966097.14
+    },
+    {
+     "period_start": "2026-11-03",
+     "period_end": "2026-11-03",
+     "value": 40547403570984.82
+    },
+    {
+     "period_start": "2026-11-04",
+     "period_end": "2026-11-04",
+     "value": 40550230047609.15
+    },
+    {
+     "period_start": "2026-11-05",
+     "period_end": "2026-11-05",
+     "value": 40556120784983.65
+    },
+    {
+     "period_start": "2026-11-06",
+     "period_end": "2026-11-06",
+     "value": 40552751019092.61
+    },
+    {
+     "period_start": "2026-11-09",
+     "period_end": "2026-11-09",
+     "value": 40559796589243.37
+    },
+    {
+     "period_start": "2026-11-10",
+     "period_end": "2026-11-10",
+     "value": 40584130080272.89
+    },
+    {
+     "period_start": "2026-11-12",
+     "period_end": "2026-11-12",
+     "value": 40608506856903.25
+    },
+    {
+     "period_start": "2026-11-13",
+     "period_end": "2026-11-13",
+     "value": 40616678827092.07
+    },
+    {
+     "period_start": "2026-11-16",
+     "period_end": "2026-11-16",
+     "value": 40662417395617.43
+    },
+    {
+     "period_start": "2026-11-17",
+     "period_end": "2026-11-17",
+     "value": 40714946316573.34
+    },
+    {
+     "period_start": "2026-11-18",
+     "period_end": "2026-11-18",
+     "value": 40690769638849.95
+    },
+    {
+     "period_start": "2026-11-19",
+     "period_end": "2026-11-19",
+     "value": 40709780700317.02
+    },
+    {
+     "period_start": "2026-11-20",
+     "period_end": "2026-11-20",
+     "value": 40710417158680.15
+    },
+    {
+     "period_start": "2026-11-23",
+     "period_end": "2026-11-23",
+     "value": 40727354329919.53
+    },
+    {
+     "period_start": "2026-11-24",
+     "period_end": "2026-11-24",
+     "value": 40793305704796.7
+    },
+    {
+     "period_start": "2026-11-25",
+     "period_end": "2026-11-25",
+     "value": 40770711005867.6
+    },
+    {
+     "period_start": "2026-11-27",
+     "period_end": "2026-11-27",
+     "value": 40822875319521.59
+    },
+    {
+     "period_start": "2026-11-30",
+     "period_end": "2026-11-30",
+     "value": 40906043927527.08
+    },
+    {
+     "period_start": "2026-12-01",
+     "period_end": "2026-12-01",
+     "value": 40849591170710.37
+    },
+    {
+     "period_start": "2026-12-02",
+     "period_end": "2026-12-02",
+     "value": 40850688793544.69
+    },
+    {
+     "period_start": "2026-12-03",
+     "period_end": "2026-12-03",
+     "value": 40809295870885.48
+    },
+    {
+     "period_start": "2026-12-04",
+     "period_end": "2026-12-04",
+     "value": 40807695225550.5
+    },
+    {
+     "period_start": "2026-12-07",
+     "period_end": "2026-12-07",
+     "value": 40826839250853.76
+    },
+    {
+     "period_start": "2026-12-08",
+     "period_end": "2026-12-08",
+     "value": 40826500329547.18
+    },
+    {
+     "period_start": "2026-12-09",
+     "period_end": "2026-12-09",
+     "value": 40789040836956.48
+    },
+    {
+     "period_start": "2026-12-10",
+     "period_end": "2026-12-10",
+     "value": 40806765587446.26
+    },
+    {
+     "period_start": "2026-12-11",
+     "period_end": "2026-12-11",
+     "value": 40808018192972.59
+    },
+    {
+     "period_start": "2026-12-14",
+     "period_end": "2026-12-14",
+     "value": 40813138718473.76
+    }
+   ]
+  }
+ ]
+}

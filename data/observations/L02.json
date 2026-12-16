@@ -1,0 +1,24 @@
+[
+ {
+  "metric_id": "L02",
+  "geography_id": "1768003",
+  "value": 97514.0,
+  "unit": "USD",
+  "period_start": "2020-01-01",
+  "period_end": "2024-12-31",
+  "source_release_at": null,
+  "retrieved_at": "2026-12-16T19:27:11Z",
+  "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+  "dataset_id": "ACS 5-year table-based Summary File B19013",
+  "raw_vintage": "ACS 5-year 2020-2024 summary file",
+  "revision_id": "0ba5d0347a39014a",
+  "adjustment": "not applicable",
+  "methodology": "ACS 5-year median household income with 90% margin of error (B19013_001M). Dollar vintage is the last year of the period, so periods are not directly comparable without inflation adjustment. Fetched from the keyless ACS table-based Summary File (route tested in Scout's source registry, Dec 16, 2026). A controlled estimate has no published margin of error (shown as not published, never zero).",
+  "price_basis": "inflation-adjusted dollars of the final year of each 5-year period",
+  "margin_of_error": 3306.0,
+  "ingestion_status": "ok",
+  "quality_flags": [
+   "five_year_estimate"
+  ]
+ }
+]
