@@ -1,0 +1,24 @@
+[
+ {
+  "metric_id": "C05",
+  "geography_id": "17031",
+  "value": 3510400000,
+  "unit": "USD",
+  "period_start": "2024-12-01",
+  "period_end": "2025-11-30",
+  "source_release_at": "2026-05-31",
+  "retrieved_at": "2026-12-16T20:00:00Z",
+  "source_url": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2026-07/Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=55",
+  "dataset_id": "Cook County Annual Comprehensive Financial Report FY2025",
+  "raw_vintage": "reviewed snapshot: $3,510.4 million (rounded in the report's financial analysis)",
+  "revision_id": "36ad00f67e2168f5",
+  "adjustment": "not applicable",
+  "methodology": "Dated official snapshot, not live. Total expenditures of all Cook County governmental funds for the fiscal year ended Nov 30, 2025, from the audited Annual Comprehensive Financial Report (modified accrual basis; excludes the Health Enterprise Fund). Shown as the report's rounded $3,510.4 million. Not divided by the adopted budget (C04): the years, funds and accounting basis differ. Updated by hand when the next audited report is published.",
+  "price_basis": "nominal dollars",
+  "margin_of_error": null,
+  "ingestion_status": "ok",
+  "quality_flags": [
+   "reviewed_snapshot"
+  ]
+ }
+]

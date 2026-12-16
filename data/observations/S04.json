@@ -1,0 +1,24 @@
+[
+ {
+  "metric_id": "S04",
+  "geography_id": "17",
+  "value": 131555000000,
+  "unit": "USD",
+  "period_start": "2024-07-01",
+  "period_end": "2025-06-30",
+  "source_release_at": "December 2025",
+  "retrieved_at": "2026-12-16T20:00:00Z",
+  "source_url": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/TradBudg/FY2025TraditionalBudgetary.pdf#page=16",
+  "dataset_id": "Illinois Comptroller Traditional Budgetary Financial Report FY2025",
+  "raw_vintage": "reviewed snapshot: $131,555 million",
+  "revision_id": "a59f95f0453d9c3b",
+  "adjustment": "not applicable",
+  "methodology": "Dated official snapshot, not live. Warrants issued from all Illinois appropriated funds in fiscal year 2025, excluding transfers, as published by the Comptroller ($131,555 million). Not the General Funds alone and not statewide all-funds spending. Updated by hand when the Comptroller publishes the FY2026 report.",
+  "price_basis": "nominal dollars",
+  "margin_of_error": null,
+  "ingestion_status": "ok",
+  "quality_flags": [
+   "reviewed_snapshot"
+  ]
+ }
+]

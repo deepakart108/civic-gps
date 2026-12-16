@@ -1,0 +1,24 @@
+[
+ {
+  "metric_id": "C04",
+  "geography_id": "17031",
+  "value": 9760000000,
+  "unit": "USD",
+  "period_start": "2026-12-01",
+  "period_end": "2027-11-30",
+  "source_release_at": "2026-11-19",
+  "retrieved_at": "2026-12-16T20:00:00Z",
+  "source_url": "https://www.cookcountyil.gov/news/cook-countys-strong-fiscal-leadership-delivers-balanced-976-billion-budget",
+  "dataset_id": "Cook County FY2027 adopted budget announcement (Nov 19, 2026)",
+  "raw_vintage": "reviewed snapshot: $9.76 billion (rounded by the county)",
+  "revision_id": "6414f30b23238842",
+  "adjustment": "not applicable",
+  "methodology": "Dated official snapshot, not live. Adopted FY2027 Cook County budget as announced by the county, rounded to $9.76 billion by the county (originally adopted; includes capital). This is money the Board approved to spend, not money spent, so it is not comparable with actual expenditures (C05). Updated by hand when the county adopts its next budget.",
+  "price_basis": "nominal dollars",
+  "margin_of_error": null,
+  "ingestion_status": "ok",
+  "quality_flags": [
+   "reviewed_snapshot"
+  ]
+ }
+]
