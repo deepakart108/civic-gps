@@ -51,3 +51,8 @@ test("exact money keeps every cent", () => {
   assert.equal(formatExactMoney("40813138718473.76"), "$40,813,138,718,473.76");
   assert.equal(formatExactMoney("abc"), null);
 });
+
+test("dated snapshots are labeled as not live", () => {
+  assert.match(stateLabel("snapshot").text, /not live/);
+  assert.equal(formatValue({ kind: "currency" }, 131555000000), "$131.56 billion");
+});

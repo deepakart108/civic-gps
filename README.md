@@ -12,7 +12,7 @@ Illinois and the United States. Mobile-first, no account, no location access.
 
 | Path | What it is |
 |---|---|
-| `config/metrics.json` | The 20 MVP indicators from spec v1.0, with source, cadence, adjustment, methodology and state (`live`, `blocked`, `pending_source`). |
+| `config/metrics.json` | The 20 MVP indicators from spec v1.0, with source, cadence, adjustment, methodology and state (`live`, `snapshot`, `blocked`, `pending_source`). |
 | `adapters/` | Source adapters (Python, standard library only): FRED, BLS LAUS, Treasury Fiscal Data, Census ACS 5-year (Summary File, plus keyed API as an alternative). HTTP goes through an allowlist with timeouts, a size cap and bounded retries. |
 | `schema/observation.schema.json` | The data contract (spec section 4) as JSON Schema. Every observation is validated before it is published. |
 | `pipeline/refresh.py` | The refresh job: runs adapters, validates, keeps last-known-good on failure (marked stale with time and reason), writes `data/`. |
@@ -45,7 +45,8 @@ return 15 years of history instead of 3.
 Wired to tested machine-readable official routes from Scout's source registry
 (13 of 20): L01, L02, C01, C02, S01 (ACS Summary File, no key), C03, S02 (BLS),
 S03, F01, F02, F03, F04 (FRED), F05 (Treasury).
-Dated official snapshots, shown only if Deepak approves snapshot cards: L03, L04, C04, C05, S04.
+Dated official snapshots (approved by Deepak, Dec 16, 2026), each labeled as not live:
+C04, C05, S04 are shown; L03 and L04 wait on a check against the village's budget document.
 Link only by design: L05 (SnowStat). On hold for a publisher warning: S05.
 Until then the dashboard shows the official link and says why no value is shown.
 

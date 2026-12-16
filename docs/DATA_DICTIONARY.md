@@ -1,10 +1,10 @@
 # Civic GPS data dictionary
 
-Generated from `config/metrics.json` (spec v1.0, 20 MVP indicators; sources per Scout's source-registry.csv, Dec 16, 2026). Status: **live** = adapter built and tested, fetched by the refresh job; **pending_source** = no value shown (dated snapshot awaiting a product decision, link only, or on hold); the reason is in `blocker`.
+Generated from `config/metrics.json` (spec v1.0, 20 MVP indicators; sources per Scout's source-registry.csv, Dec 16, 2026). Status: **live** = adapter built and tested, fetched by the refresh job; **snapshot** = a dated official figure copied from a published report and checked by hand, always labeled as not live (approved by Deepak, Dec 16, 2026); **pending_source** = no value shown (awaiting a check against the source, link only, or on hold); the reason is in `blocker`.
 
 ## Observation fields (data contract)
 
-See `schema/observation.schema.json`. Every published value carries: metric_id, geography_id, period_start, period_end, value (null when missing, never zero), unit, source_url, dataset_id, retrieved_at, source_release_at when known, raw_vintage, revision_id, adjustment, methodology, price_basis, margin_of_error (ACS), ingestion_status (ok or stale), quality_flags (preliminary, missing_in_source, derived_by_civic_gps, five_year_estimate, moe_controlled), and optional value_lower (range), components (debt split) and value_text (exact decimal from source).
+See `schema/observation.schema.json`. Every published value carries: metric_id, geography_id, period_start, period_end, value (null when missing, never zero), unit, source_url, dataset_id, retrieved_at, source_release_at when known, raw_vintage, revision_id, adjustment, methodology, price_basis, margin_of_error (ACS), ingestion_status (ok or stale), quality_flags (preliminary, missing_in_source, derived_by_civic_gps, five_year_estimate, moe_controlled, reviewed_snapshot), and optional value_lower (range), components (debt split) and value_text (exact decimal from source).
 
 ## Indicators
 
@@ -43,7 +43,7 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **source_owner:** Village of Schaumburg Police Department
 - **source_url:** https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=176
 - **methodology:** Not integrated. The village publishes department KPI dashboards and monthly reports; the definition (dispatch-to-arrival, call-to-arrival, priority level) must be verified before any value is shown.
-- **blocker:** Scout's registry: official value is a dated budget KPI (average dispatch-to-arrival, top-priority calls), not a live feed. Shown as a dated snapshot only if Deepak approves snapshot cards.
+- **blocker:** Approved as a dated snapshot (Dec 16, 2026). No value is shown until the figure is checked against the village's budget document.
 
 ### L04 Fire emergency response time
 - **geography_id:** 1768003
@@ -54,7 +54,7 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 - **source_owner:** Village of Schaumburg Fire Department
 - **source_url:** https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=157
 - **methodology:** Not integrated. Exact metric (percentile or average, call types included) must be verified before any value is shown.
-- **blocker:** Scout's registry: dated budget KPI 'Fire Response Time'; current percentile and clock boundaries not restated. Snapshot card only if approved; no trend across methods.
+- **blocker:** Approved as a dated snapshot (Dec 16, 2026). No value is shown until the figure and its method are checked against the village's budget document.
 
 ### L05 Snow and ice service status
 - **geography_id:** 1768003
@@ -108,25 +108,29 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 
 ### C04 Adopted county budget
 - **geography_id:** 17031
-- **status:** pending_source
+- **status:** snapshot
 - **unit:** USD
-- **cadence:** annual
+- **cadence:** annual (fiscal year, dated snapshot)
 - **adjustment:** not applicable
 - **source_owner:** Cook County Department of Budget and Management Services
+- **dataset_id:** Cook County FY2027 adopted budget announcement (Nov 19, 2026)
 - **source_url:** https://www.cookcountyil.gov/news/cook-countys-strong-fiscal-leadership-delivers-balanced-976-billion-budget
-- **methodology:** Not integrated. Appropriations (adopted budget) must be kept separate from actual expenditures (C05).
-- **blocker:** Scout's registry: adopted FY2027 total (Dec 1, 2026 to Nov 30, 2027) is a rounded figure in an official announcement, not a feed. Snapshot card only if approved.
+- **adapter:** official_snapshot
+- **methodology:** Dated official snapshot, not live. Adopted FY2027 Cook County budget as announced by the county, rounded to $9.76 billion by the county (originally adopted; includes capital). This is money the Board approved to spend, not money spent, so it is not comparable with actual expenditures (C05). Updated by hand when the county adopts its next budget.
+- **snapshot:** `{"value": 9760000000, "period_start": "2026-12-01", "period_end": "2027-11-30", "period_label": "Fiscal year 2027 (Dec 1, 2026 to Nov 30, 2027)", "source_published": "2026-11-19", "as_published": "$9.76 billion (rounded by the county)", "report": "Cook County news release, Nov 19, 2026: Board approves FY2027 budget", "scope_note": "Adopted budget (appropriations), not spending.", "reviewed_at": "2026-12-16T20:00:00Z", "reviewed_by": "Claude Duet; figure from Scout's registry, re-read on the county's page Dec 16, 2026", "source_url": "https://www.cookcountyil.gov/news/cook-countys-strong-fiscal-leadership-delivers-balanced-976-billion-budget"}`
 
 ### C05 Actual county expenditures
 - **geography_id:** 17031
-- **status:** pending_source
+- **status:** snapshot
 - **unit:** USD
-- **cadence:** to verify
+- **cadence:** annual (fiscal year, dated snapshot)
 - **adjustment:** not applicable
 - **source_owner:** Cook County
+- **dataset_id:** Cook County Annual Comprehensive Financial Report FY2025
 - **source_url:** https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2026-07/Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=55
-- **methodology:** Not integrated. No budget-utilization figure is shown until C04 and C05 use the same fiscal year, fund scope and reporting basis.
-- **blocker:** Scout's registry: audited FY2025 governmental-funds expenditures from the ACFR (PDF). Never divided by C04. Snapshot card only if approved.
+- **adapter:** official_snapshot
+- **methodology:** Dated official snapshot, not live. Total expenditures of all Cook County governmental funds for the fiscal year ended Nov 30, 2025, from the audited Annual Comprehensive Financial Report (modified accrual basis; excludes the Health Enterprise Fund). Shown as the report's rounded $3,510.4 million. Not divided by the adopted budget (C04): the years, funds and accounting basis differ. Updated by hand when the next audited report is published.
+- **snapshot:** `{"value": 3510400000, "period_start": "2024-12-01", "period_end": "2025-11-30", "period_label": "Fiscal year 2025 (Dec 1, 2024 to Nov 30, 2025)", "source_published": "2026-05-31", "as_published": "$3,510.4 million (rounded in the report's financial analysis)", "report": "Cook County Annual Comprehensive Financial Report for FY2025 (audited), dated May 31, 2026", "scope_note": "Actual spending of governmental funds; excludes the Health Enterprise Fund.", "reviewed_at": "2026-12-16T20:00:00Z", "reviewed_by": "Claude Duet; read in the report Dec 16, 2026", "source_url": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2026-07/Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=55"}`
 
 ### S01 Population
 - **geography_id:** 17
@@ -169,14 +173,16 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 
 ### S04 State expenditures
 - **geography_id:** 17
-- **status:** pending_source
+- **status:** snapshot
 - **unit:** USD
-- **cadence:** to verify
+- **cadence:** annual (fiscal year, dated snapshot)
 - **adjustment:** not applicable
 - **source_owner:** Illinois Office of the Comptroller
+- **dataset_id:** Illinois Comptroller Traditional Budgetary Financial Report FY2025
 - **source_url:** https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/TradBudg/FY2025TraditionalBudgetary.pdf#page=17
-- **methodology:** Not integrated. State-funds and all-funds measures must be labeled separately.
-- **blocker:** Scout's registry: FY2025 appropriated-funds warrants excluding transfers, from an annual PDF. Snapshot card only if approved.
+- **adapter:** official_snapshot
+- **methodology:** Dated official snapshot, not live. Warrants issued from all Illinois appropriated funds in fiscal year 2025, excluding transfers, as published by the Comptroller ($131,555 million). Not the General Funds alone and not statewide all-funds spending. Updated by hand when the Comptroller publishes the FY2026 report.
+- **snapshot:** `{"value": 131555000000, "period_start": "2024-07-01", "period_end": "2025-06-30", "period_label": "Fiscal year 2025 (Jul 1, 2024 to Jun 30, 2025)", "source_published": "December 2025", "as_published": "$131,555 million", "report": "Illinois Comptroller, FY2025 Traditional Budgetary Financial Report, Appropriated Funds Analysis of Warrants Issued", "scope_note": "All appropriated funds, excluding transfers.", "reviewed_at": "2026-12-16T20:00:00Z", "reviewed_by": "Claude Duet; read in the report Dec 16, 2026", "source_url": "https://illinoiscomptroller.gov/__media/sites/comptroller/assets/File/TradBudg/FY2025TraditionalBudgetary.pdf#page=16"}`
 
 ### S05 State payment backlog
 - **geography_id:** 17

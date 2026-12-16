@@ -182,7 +182,7 @@ def run(config: dict, data_dir: Path, registry=REGISTRY, now: str | None = None)
                 mstat.update(last_success_at=now, last_failure_at=mstat.get("last_failure_at"),
                              failure_reason=None, consecutive_failures=0)
                 previous = current
-                state = "live"
+                state = "snapshot" if metric.get("status") == "snapshot" else "live"
                 result.update(outcome="success", **counts,
                               latest_period_end=current[-1]["period_end"],
                               new_data_since_last_run=bool(new_release))
@@ -213,11 +213,13 @@ def run(config: dict, data_dir: Path, registry=REGISTRY, now: str | None = None)
             "methodology": metric.get("methodology"), "source_owner": metric.get("source_owner"),
             "source_url": metric.get("source_url"), "dataset_id": metric.get("dataset_id"),
             "target": metric.get("target"),
+            "snapshot": ({k: metric["snapshot"].get(k) for k in ("period_label", "as_published", "report", "scope_note")}
+                         if metric.get("status") == "snapshot" and metric.get("snapshot") else None),
             "state": state, "blocker": metric.get("blocker") if state in ("blocked", "pending_source") else None,
             "last_success_at": mstat.get("last_success_at"), "last_attempt_at": mstat.get("last_attempt_at"),
             "failure_reason": mstat.get("failure_reason") if state in ("stale", "failed", "blocked") else None,
             "latest": latest,
-            "comparisons": comparisons(metric, previous) if previous else [],
+            "comparisons": comparisons(metric, previous) if previous and metric.get("status") != "snapshot" else [],
             "history": [{"period_start": o["period_start"], "period_end": o["period_end"], "value": o["value"],
                          **({"value_lower": o["value_lower"]} if "value_lower" in o else {}),
                          **({"preliminary": True} if "preliminary" in o["quality_flags"] else {})}

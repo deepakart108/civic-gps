@@ -75,6 +75,18 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(doc["metrics"][0]["state"], "pending_source")
         self.assertIsNone(doc["metrics"][0]["latest"])
 
+    def test_snapshot_is_its_own_state_without_comparisons(self):
+        from adapters import REGISTRY
+        doc = refresh.run(mini_config("C04"), self.data, registry=REGISTRY)
+        m = doc["metrics"][0]
+        self.assertEqual(m["state"], "snapshot")
+        self.assertEqual(m["latest"]["value"], M["C04"]["snapshot"]["value"])
+        self.assertEqual(m["comparisons"], [])
+        self.assertEqual(m["snapshot"]["period_label"], M["C04"]["snapshot"]["period_label"])
+        again = refresh.run(mini_config("C04"), self.data, registry=REGISTRY)
+        self.assertFalse(json.loads((self.data / "status.json").read_text())["runs"][-1]["results"]["C04"]["new_data_since_last_run"])
+        self.assertEqual(again["metrics"][0]["state"], "snapshot")
+
     def test_revisions_are_appended_not_overwritten(self):
         v1 = [obs(M["F03"], "2024-01-01", "2024-03-31", 1.6)]
         v2 = [obs(M["F03"], "2024-01-01", "2024-03-31", 1.4), obs(M["F03"], "2024-04-01", "2024-06-30", 3.0)]
@@ -134,6 +146,19 @@ class ComparisonTests(unittest.TestCase):
 
 
 class ConfigTests(unittest.TestCase):
+    def test_snapshots_are_complete_and_flagged(self):
+        from adapters.snapshot import fetch_snapshot
+        snaps = [m for m in CONFIG["metrics"] if m["status"] == "snapshot"]
+        self.assertTrue(snaps)
+        for m in snaps:
+            self.assertEqual(m["adapter"], "official_snapshot", m["metric_id"])
+            obs = fetch_snapshot(m)
+            self.assertEqual(validate_observations(obs), [], m["metric_id"])
+            self.assertEqual(len(obs), 1)
+            self.assertIn("reviewed_snapshot", obs[0]["quality_flags"])
+            self.assertIn("not live", m["methodology"].lower(), m["metric_id"])
+            self.assertTrue(m["snapshot"]["period_label"] and m["snapshot"]["as_published"])
+
     def test_twenty_unique_metrics(self):
         ids = [m["metric_id"] for m in CONFIG["metrics"]]
         self.assertEqual(len(ids), 20)
@@ -145,7 +170,7 @@ class ConfigTests(unittest.TestCase):
         from adapters import REGISTRY
         for m in CONFIG["metrics"]:
             self.assertTrue(m["source_url"].startswith("https://"))
-            if m["status"] == "live":
+            if m["status"] in ("live", "snapshot"):
                 self.assertIn(m["adapter"], REGISTRY, m["metric_id"])
             if m["status"] in ("blocked", "pending_source"):
                 self.assertTrue(m["blocker"], m["metric_id"])

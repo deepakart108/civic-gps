@@ -109,6 +109,7 @@ export function formatChange(metric, cmp) {
 export function stateLabel(state) {
   return {
     live: { text: "Official data", icon: "✓", tone: "good" },
+    snapshot: { text: "Dated official figure, not live", icon: "◷", tone: "neutral" },
     stale: { text: "Stale: last refresh failed", icon: "!", tone: "warning" },
     failed: { text: "Refresh failed: no data", icon: "×", tone: "critical" },
     blocked: { text: "Blocked: setup needed", icon: "–", tone: "neutral" },

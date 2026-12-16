@@ -48,7 +48,8 @@ async function load() {
     DATA = latest;
     STATUS = status;
     const c = latest.state_counts || {};
-    notice.textContent = `Snapshot built ${formatTimestamp(latest.generated_at)}. ${c.live || 0} of ${latest.metrics.length} indicators have official data; the rest say why not.`;
+    const snaps = c.snapshot ? `, plus ${c.snapshot} dated official ${c.snapshot === 1 ? "figure" : "figures"} from published reports` : "";
+    notice.textContent = `Snapshot built ${formatTimestamp(latest.generated_at)}. ${(c.live || 0) + (c.stale || 0)} of ${latest.metrics.length} indicators have refreshed official data${snaps}; the rest say why not.`;
     document.getElementById("generated").textContent = `Snapshot generated ${latest.generated_at} (UTC).`;
     buildTabs();
     const initial = TABS.find((t) => `#${t.id}` === location.hash)?.id || "local";
@@ -108,7 +109,15 @@ function renderCard(m) {
   card.append(h("h3", { id: `h-${m.metric_id}` }, m.name, h("span", { class: "id", text: m.metric_id })));
   card.append(badge(m.state));
   const latest = m.latest;
-  if (latest) {
+  if (latest && m.state === "snapshot" && m.snapshot) {
+    const sn = m.snapshot;
+    card.append(h("p", { class: "value", text: formatValue(m, latest.value) }));
+    card.append(h("p", { class: "period", text: sn.period_label }));
+    card.append(h("p", { class: "blocker", text: `Not live. This figure is copied from an official report published ${/^\d{4}-\d{2}-\d{2}$/.test(latest.source_release_at || "") ? formatDate(latest.source_release_at) : latest.source_release_at}, and changes only when a new report comes out.` }));
+    card.append(h("p", { class: "target", text: `As published: ${sn.as_published}` }));
+    if (sn.scope_note) card.append(h("p", { class: "target", text: sn.scope_note }));
+    if (sn.report) card.append(h("p", { class: "target", text: `Report: ${sn.report}` }));
+  } else if (latest) {
     card.append(h("p", { class: "value", text: formatValue(m, latest.value, latest.value_lower ?? null) }));
     const exact = formatExactMoney(latest.value_text);
     if (exact) card.append(h("p", { class: "exact", text: `Exact: ${exact}` }));
@@ -137,7 +146,7 @@ function renderCard(m) {
     else if (m.failure_reason) card.append(h("p", { class: "blocker", text: `Refresh failed: ${m.failure_reason}` }));
   }
   card.append(h("p", { class: "src" }, "Source: ", safeLink(m.source_url, m.source_owner || "official source")));
-  if (latest && m.history?.length) card.append(renderTable(m));
+  if (latest && m.history?.length && m.state !== "snapshot") card.append(renderTable(m));
   card.append(renderMethod(m));
   return card;
 }
@@ -151,7 +160,7 @@ function renderMethod(m) {
     ["Dataset", m.dataset_id],
     ["Cadence", m.cadence],
     ["Observation period", l ? `${formatDate(l.period_start)} to ${formatDate(l.period_end)}` : null],
-    ["Retrieved", l ? formatTimestamp(l.retrieved_at) : null],
+    [m.state === "snapshot" ? "Checked against the report" : "Retrieved", l ? formatTimestamp(l.retrieved_at) : null],
     ["Source release time", l ? (l.source_release_at || "Not published by the source") : null],
     ["Revision ID", l?.revision_id],
     ["Last refresh attempt", m.last_attempt_at ? formatTimestamp(m.last_attempt_at) : null],
@@ -248,7 +257,7 @@ function renderStatus() {
       h("td", {}, badge(m.state)),
       h("td", { text: outcome }),
       h("td", { text: m.last_success_at ? formatTimestamp(m.last_success_at) : "never" }),
-      h("td", { text: m.latest ? formatPeriod(m, m.latest) : "–" })));
+      h("td", { text: m.latest ? (m.state === "snapshot" && m.snapshot ? m.snapshot.period_label : formatPeriod(m, m.latest)) : "–" })));
   });
   wrap.append(h("div", { class: "tbl-wrap", style: "max-height:none" }, h("table", { class: "status-table" },
     h("thead", {}, h("tr", {}, ["Indicator", "Geography", "State", "Last run", "Last success", "Latest period"].map((t) => h("th", { scope: "col", text: t })))),
