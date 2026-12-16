@@ -79,7 +79,10 @@ export function formatValue(metric, value, lower = null) {
     case "currency": return (value < 0 ? MINUS : "") + money(Math.abs(value));
     case "currency_millions": return (value < 0 ? MINUS : "") + money(Math.abs(value) * 1e6);
     case "count": return Math.round(value).toLocaleString("en-US");
-    case "duration": return `${value.toFixed(1)} min`;
+    case "duration": {
+      const secs = Math.round(value * 60);
+      return `${Math.floor(secs / 60)} min ${String(secs % 60).padStart(2, "0")} sec`;
+    }
     default: return String(value);
   }
 }

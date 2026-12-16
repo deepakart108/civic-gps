@@ -46,7 +46,7 @@ Wired to tested machine-readable official routes from Scout's source registry
 (13 of 20): L01, L02, C01, C02, S01 (ACS Summary File, no key), C03, S02 (BLS),
 S03, F01, F02, F03, F04 (FRED), F05 (Treasury).
 Dated official snapshots (approved by Deepak, Dec 16, 2026), each labeled as not live:
-C04, C05, S04 are shown; L03 and L04 wait on a check against the village's budget document.
+L03, L04, C04, C05 and S04 are all shown.
 Link only by design: L05 (SnowStat). On hold for a publisher warning: S05.
 Until then the dashboard shows the official link and says why no value is shown.
 

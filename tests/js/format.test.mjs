@@ -56,3 +56,9 @@ test("dated snapshots are labeled as not live", () => {
   assert.match(stateLabel("snapshot").text, /not live/);
   assert.equal(formatValue({ kind: "currency" }, 131555000000), "$131.56 billion");
 });
+
+test("response times read as minutes and seconds, as the village publishes them", () => {
+  assert.equal(formatValue({ kind: "duration" }, 281 / 60), "4 min 41 sec");
+  assert.equal(formatValue({ kind: "duration" }, 439 / 60), "7 min 19 sec");
+  assert.equal(formatValue({ kind: "duration" }, 7), "7 min 00 sec");
+});

@@ -36,25 +36,29 @@ See `schema/observation.schema.json`. Every published value carries: metric_id, 
 
 ### L03 Police emergency response time
 - **geography_id:** 1768003
-- **status:** pending_source
+- **status:** snapshot
 - **unit:** minutes
-- **cadence:** to verify
+- **cadence:** annual (village budget, dated snapshot)
 - **adjustment:** not applicable
 - **source_owner:** Village of Schaumburg Police Department
+- **dataset_id:** Village of Schaumburg FY 26/27 budget document, department KPI table
 - **source_url:** https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=176
-- **methodology:** Not integrated. The village publishes department KPI dashboards and monthly reports; the definition (dispatch-to-arrival, call-to-arrival, priority level) must be verified before any value is shown.
-- **blocker:** Approved as a dated snapshot (Dec 16, 2026). No value is shown until the figure is checked against the village's budget document.
+- **adapter:** official_snapshot
+- **methodology:** Dated official snapshot, not live. Average response time for high priority police calls, measured from dispatch to arrival on scene, for village fiscal year 2025/26 to date as of Mar 1, 2026, as published in the village's KPI table (4:41; target 4:52 or less). It does not include call answering or dispatch processing time. Updated by hand when the village publishes its next budget.
+- **snapshot:** `{"value": 4.683333, "period_start": "2025-05-01", "period_end": "2026-03-01", "period_label": "Village fiscal year 2025/26, through Mar 1, 2026", "source_published": "April 2026", "as_published": "4:41 (minutes:seconds); village target 4:52 or less", "report": "Village of Schaumburg FY 2026-FY 2027 Annual Budget Proposal (April 2026), Department KPIs, Police (page 176 of the PDF)", "scope_note": "High priority calls, average time from dispatch to arrival on scene. Fiscal year to date, not a full year.", "reviewed_at": "2026-12-16T23:05:00Z", "reviewed_by": "Claude Duet; read in the village's budget PDF Dec 16, 2026, matching Scout's registry", "source_url": "https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=176"}`
 
 ### L04 Fire emergency response time
 - **geography_id:** 1768003
-- **status:** pending_source
+- **status:** snapshot
 - **unit:** minutes
-- **cadence:** to verify
+- **cadence:** annual (village budget, dated snapshot)
 - **adjustment:** not applicable
 - **source_owner:** Village of Schaumburg Fire Department
+- **dataset_id:** Village of Schaumburg FY 26/27 budget document, department KPI table
 - **source_url:** https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=157
-- **methodology:** Not integrated. Exact metric (percentile or average, call types included) must be verified before any value is shown.
-- **blocker:** Approved as a dated snapshot (Dec 16, 2026). No value is shown until the figure and its method are checked against the village's budget document.
+- **adapter:** official_snapshot
+- **methodology:** Dated official snapshot, not live. Fire Department response time as published in the village's KPI table for village fiscal year 2025/26 to date as of Mar 1, 2026 (7:19; target 7:00 or less, the accreditation standard named by the village). The table does not say whether this is an average or a percentile, or which call types it covers; the separate turnout time that year was 1:35. Updated by hand when the village publishes its next budget.
+- **snapshot:** `{"value": 7.316667, "period_start": "2025-05-01", "period_end": "2026-03-01", "period_label": "Village fiscal year 2025/26, through Mar 1, 2026", "source_published": "April 2026", "as_published": "7:19 (minutes:seconds); village target 7:00 or less", "report": "Village of Schaumburg FY 2026-FY 2027 Annual Budget Proposal (April 2026), Department KPIs, Fire (page 157 of the PDF)", "scope_note": "Fiscal year to date, not a full year. The village does not say on this page whether it is an average or a percentile.", "reviewed_at": "2026-12-16T23:05:00Z", "reviewed_by": "Claude Duet; read in the village's budget PDF Dec 16, 2026, matching Scout's registry", "source_url": "https://www.villageofschaumburg.com/home/showpublisheddocument/6465/639155657466800000#page=157"}`
 
 ### L05 Snow and ice service status
 - **geography_id:** 1768003
