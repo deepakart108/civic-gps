@@ -10,7 +10,7 @@ Everything here uses free tiers only. Nothing touches deepaknair.com or its Word
    `git remote add origin https://github.com/deepakart108/civic-gps.git && git push -u origin main`
 
 ## 2. Free keys (optional but recommended)
-- `CENSUS_API_KEY`: free signup at https://api.census.gov/data/key_signup.html . Turns on L01, L02, C01, C02, S01.
+- `CENSUS_API_KEY`: free signup at https://api.census.gov/data/key_signup.html . Optional alternative route for the ACS metrics; the keyless Summary File is used by default.
 - `BLS_API_KEY`: free registration at https://data.bls.gov/registrationEngine/ . Gives 20 years of BLS history instead of 3.
 Add each under Settings > Secrets and variables > Actions > Secrets. Keys are only read by the workflow and are never written to the site or the repo.
 
