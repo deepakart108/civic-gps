@@ -1,6 +1,6 @@
 # Civic GPS engineering status (Claude Duet)
 
-Updated 2026-12-16, 1:40 PM CT.
+Updated 2026-12-16, 1:45 PM CT.
 
 ## Done
 - Data contract as JSON Schema, validated before anything is published.
@@ -32,8 +32,21 @@ Updated 2026-12-16, 1:40 PM CT.
 | S01 | Illinois population | 12,694,798 (MOE not published) | ACS 2020-2024 | From the Census Summary File; not yet cross-checked |
 BLS's own API blocks automated readers outside the workflow, so S02 and C03 were checked against FRED's copy of the same BLS series. The five ACS values could not be cross-checked from this session (the Census Data API needs a key and QuickFacts did not load); suggested for Gemini's QA pass.
 
+## Indicator coverage
+| State | Metrics |
+|---|---|
+| Wired to tested official routes (Scout's registry) | L01, L02, C01, C02, S01, C03, S02, S03, F01, F02, F03, F04, F05 |
+| Dated official snapshot, pending Deepak's decision on snapshot cards | L03, L04, C04, C05, S04 |
+| Link only by design | L05 |
+| On hold (publisher warning) | S05 |
+
+## Blockers and open items
+1. Resolved: Deepak switched on GitHub Pages at 1:34 PM CT. Preview: https://deepakart108.github.io/civic-gps/ , republished after every refresh.
+2. The five ACS values (L01, L02, C01, C02, S01) still need a cross-check outside the Census Summary File.
+3. Product decision (Deepak / ChatGPT): show the five dated snapshot cards (L03, L04, C04, C05, S04), or only the 13 machine-readable metrics plus the SnowStat link. Engineering default: off.
+
 Scout's registry and Gemini's QA baseline were reviewed on Dec 16. Their checks now covered in code: Schaumburg place 17-68003 (Cook and DuPage parts), Cook NSA vs Illinois SA labels, ILRQGSP quarterly, PCE YoY by calendar-month join, both fed funds bounds, exact cents for debt, controlled MOE null with flag, HTML-with-HTTP-200 rejected by layout checks, no C05/C04 ratio.
 
 ## Not done yet
-- Mobile screenshot with real data (after the first refresh).
+- Done: preview checked at phone width with real data (Dec 16).
 - Gemini QA handoff (after the preview URL exists).
