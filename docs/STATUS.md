@@ -10,6 +10,12 @@ Updated 2026-12-16, 5:15 PM CT.
 - Tests: 42 Python tests (adapters on labeled format fixtures, failure handling, revisions, schema rejection, comparisons, snapshots, config) and 9 Node tests (formatting). All pass.
 - GitHub Actions: CI on every push; daily refresh with a manual failure drill; optional Pages deploy.
 
+## World Benchmarks tab (2026-12-17, in review)
+- New tab on a separate branch and pull request, not merged or deployed. Life expectancy and GDP per person (PPP) for the U.S. and the six other G7 countries, India and Brazil optional, peer median as a reference. Tests: Python (shared year, peer median, missing values, older-year guard, stale and failed states, schema) and Node (chart model, scale, Not available text, keys across six tabs).
+- The World Bank step has a time budget and may fail without stopping the job, so a slow or failing World Bank API cannot hold up the other tabs' daily refresh.
+- A no-commit, no-deploy test refresh on GitHub Actions (run 50105579571) fetched both indicators live: life expectancy for 2024 (U.S. 78.9 years, peer median 82.5) and output per person for 2025 (U.S. Int$76,931, peer median Int$54,659). The life expectancy values match the World Bank site; both medians were recomputed by hand.
+- Not yet verified: the output per person values against data.worldbank.org, and the layout on a real 390 px phone screen.
+
 ## Repository and first live refresh (2026-12-16)
 - Code is on GitHub: https://github.com/deepakart108/civic-gps (public, by Deepak's choice). CI passed on the first push.
 - First live refresh ran on GitHub Actions at 19:27 UTC: tests passed, all 13 wired metrics fetched from their official sources, data validated, site built, data committed (`data: refresh 2026-12-16T19:28Z`).

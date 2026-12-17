@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       simulate_failure:
-        description: "Metric IDs to fail on purpose, e.g. F02,F05 (test run; nothing is committed)"
+        description: "Metric IDs to fail on purpose, e.g. F02,F05 or W01 (test run; nothing is committed)"
         required: false
         default: ""
 permissions:
@@ -36,8 +36,18 @@ jobs:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
           CIVIC_GPS_SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
         run: python -m pipeline.refresh
+      - name: Refresh World Benchmarks (World Bank)
+        # Never holds up or blocks the main refresh: time-capped, and a failure here only
+        # leaves the last verified benchmarks in place (validated in the next step).
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          CIVIC_GPS_SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
+        run: python -m pipeline.benchmarks
       - name: Validate published data
-        run: python -m unittest tests.test_pipeline.ConfigTests.test_published_data_validates
+        run: |
+          python -m unittest tests.test_pipeline.ConfigTests.test_published_data_validates
+          python -m unittest tests.test_benchmarks.ConfigTests.test_published_benchmarks_validate
       - name: Build site
         run: python scripts/build_site.py dist
       - name: Keep evidence of this run
@@ -47,6 +57,7 @@ jobs:
           path: |
             data/latest.json
             data/status.json
+            data/benchmarks.json
           retention-days: 30
       - name: Commit refreshed data
         if: ${{ inputs.simulate_failure == '' }}

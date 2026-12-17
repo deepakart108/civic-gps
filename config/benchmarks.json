@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "question": "How does the U.S. compare with its peers?",
+  "focus": "USA",
+  "countries": [
+    {"iso3": "USA", "name": "United States", "group": "default"},
+    {"iso3": "CAN", "name": "Canada", "group": "default"},
+    {"iso3": "FRA", "name": "France", "group": "default"},
+    {"iso3": "DEU", "name": "Germany", "group": "default"},
+    {"iso3": "ITA", "name": "Italy", "group": "default"},
+    {"iso3": "JPN", "name": "Japan", "group": "default"},
+    {"iso3": "GBR", "name": "United Kingdom", "group": "default"},
+    {"iso3": "IND", "name": "India", "group": "optional"},
+    {"iso3": "BRA", "name": "Brazil", "group": "optional"}
+  ],
+  "reference": {
+    "label": "Peer median",
+    "description": "Median of the six G7 peers other than the United States (Canada, France, Germany, Italy, Japan, United Kingdom), in the shared year. A reference point, not a target. India and Brazil never change it."
+  },
+  "indicators": [
+    {
+      "benchmark_id": "W01",
+      "indicator_code": "SP.DYN.LE00.IN",
+      "title": "Life expectancy at birth",
+      "unit": "years",
+      "unit_label": "Years",
+      "decimals": 1,
+      "source_owner": "World Bank, World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "definition": "Number of years a newborn would live if the mortality patterns at the time of birth stayed the same throughout life. Total (both sexes). World Bank indicator SP.DYN.LE00.IN."
+    },
+    {
+      "benchmark_id": "W02",
+      "indicator_code": "NY.GDP.PCAP.PP.KD",
+      "title": "Economic output per person",
+      "unit": "constant 2021 international dollars",
+      "unit_label": "GDP per person, adjusted for local prices (PPP), in constant 2021 international dollars",
+      "decimals": 0,
+      "source_owner": "World Bank, World Development Indicators",
+      "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD",
+      "definition": "Gross domestic product per person, converted with purchasing power parity rates so that a dollar buys a similar amount in each country, in constant 2021 international dollars. It measures economic output per person, not household income. World Bank indicator NY.GDP.PCAP.PP.KD."
+    }
+  ]
+}
