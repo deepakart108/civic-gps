@@ -1,7 +1,8 @@
 // Civic GPS dashboard. Reads the static snapshot written by the refresh job.
 // All text from data files is inserted with textContent, never as HTML.
 import {
-  formatChange, formatDate, formatPeriod, formatShortPeriod, formatTimestamp, formatValue, formatExactMoney, stateLabel,
+  canConnectTrend, dollarYearText, formatChange, formatDate, formatPeriod, formatShortPeriod, formatTimestamp, formatValue,
+  formatExactMoney, stateLabel, tabKeyTarget,
 } from "./format.js";
 
 const TABS = [
@@ -63,19 +64,27 @@ function buildTabs() {
   const bar = document.getElementById("tabs");
   bar.replaceChildren();
   TABS.forEach((t) => {
-    const b = h("button", { role: "tab", id: `tab-${t.id}`, "aria-controls": "panel", "aria-selected": "false", tabindex: "-1", text: t.label });
+    const b = h("button", { type: "button", role: "tab", id: `tab-${t.id}`, "aria-controls": "panel", "aria-selected": "false", tabindex: "-1", text: t.label });
     b.addEventListener("click", () => select(t.id, true));
-    b.addEventListener("keydown", (e) => {
-      const i = TABS.findIndex((x) => x.id === t.id);
-      let j = null;
-      if (e.key === "ArrowRight") j = (i + 1) % TABS.length;
-      if (e.key === "ArrowLeft") j = (i - 1 + TABS.length) % TABS.length;
-      if (e.key === "Home") j = 0;
-      if (e.key === "End") j = TABS.length - 1;
-      if (j !== null) { e.preventDefault(); select(TABS[j].id, true); document.getElementById(`tab-${TABS[j].id}`).focus(); }
-    });
     bar.append(b);
   });
+  // One handler on the tablist (roving tabindex): Tab reaches the selected tab,
+  // Left/Right move between tabs and wrap, Home/End jump to the first/last tab.
+  if (!bar.dataset.keys) {
+    bar.dataset.keys = "1";
+    bar.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const i = TABS.findIndex((x) => `tab-${x.id}` === e.target.id);
+      if (i < 0) return;
+      const j = tabKeyTarget(e.key, i, TABS.length);
+      if (j === null) return;
+      e.preventDefault();
+      select(TABS[j].id, true);
+      const next = document.getElementById(`tab-${TABS[j].id}`);
+      next.focus();
+      next.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+  }
 }
 
 function select(id, push) {
@@ -125,6 +134,8 @@ function renderCard(m) {
     let period = formatPeriod(m, latest);
     if (flags.includes("preliminary")) period += " · preliminary";
     card.append(h("p", { class: "period", text: period }));
+    const dollars = dollarYearText(m, latest);
+    if (dollars) card.append(h("p", { class: "target", text: `In ${dollars}` }));
     if (m.comparisons?.length) {
       card.append(h("ul", { class: "changes" }, m.comparisons.map((c) => h("li", { text: formatChange(m, c) }))));
     }
@@ -139,7 +150,11 @@ function renderCard(m) {
     if (m.state === "stale") {
       card.append(h("p", { class: "blocker", text: `Last refresh failed ${formatTimestamp(m.last_attempt_at)}. Showing the last verified value from ${formatTimestamp(m.last_success_at)}. Reason: ${m.failure_reason}` }));
     }
-    if (m.history?.length > 1) card.append(renderChart(m));
+    const pts = (m.history || []).filter((p) => p.value !== null);
+    if (pts.length > 1 && canConnectTrend(m, pts)) card.append(renderChart(m));
+    else if (pts.length > 1) {
+      card.append(h("p", { class: "target", text: "No trend line or change shown: each 5-year estimate is in its own year's dollars, so the figures are not directly comparable." }));
+    }
   } else {
     card.append(h("p", { class: "value na", text: "Not available" }));
     if (m.blocker) card.append(h("p", { class: "blocker", text: m.blocker }));
@@ -176,7 +191,8 @@ function renderMethod(m) {
 function renderTable(m) {
   const rows = m.history.slice(-36).reverse();
   const body = h("tbody", {}, rows.map((p) => h("tr", {},
-    h("td", { text: formatShortPeriod(m, p) + (p.preliminary ? " (P)" : "") }),
+    h("td", { text: formatShortPeriod(m, p) + (p.preliminary ? " (P)" : "") +
+      (dollarYearText(m, p) ? ` (${dollarYearText(m, p).replace(" inflation-adjusted", "")})` : "") }),
     h("td", { class: "num", text: formatValue(m, p.value, p.value_lower ?? null) }))));
   const table = h("table", {},
     h("caption", { class: "skip", text: `${m.name}, ${m.geography_name}: most recent ${rows.length} observations` }),

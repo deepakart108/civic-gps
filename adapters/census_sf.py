@@ -98,9 +98,14 @@ def fetch_acs5_sf(metric: dict, *, fetch_lines=http_lines, years: list[int] | No
                 flags.append("moe_controlled")
         except ValueError:
             pass
-        out.append(make_observation(
+        o = make_observation(
             metric, value=est, moe=moe, period_start=f"{y - 4}-01-01", period_end=f"{y}-12-31",
             retrieved_at=retrieved, source_url=URL.format(year=y, table=table.lower()),
-            raw_vintage=f"ACS 5-year {y - 4}-{y} summary file", quality_flags=flags))
+            raw_vintage=f"ACS 5-year {y - 4}-{y} summary file", quality_flags=flags)
+        if metric.get("unit") == "USD":
+            # ACS dollar figures are in the dollars of the final year of each 5-year period,
+            # so every observation carries its own explicit dollar year.
+            o["price_basis"] = f"{y} inflation-adjusted dollars"
+        out.append(o)
     out.sort(key=lambda o: o["period_end"])
     return out

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -29,6 +30,11 @@ from pipeline.validate import validate_observations  # noqa: E402
 
 DISPLAY_POINTS = {"M": 121, "Q": 41, "A": 15, "D": 260, "E": 40}
 RUN_LOG_LIMIT = 90
+_DOLLAR_YEAR = re.compile(r"^(\d{4}) inflation-adjusted dollars\b")
+
+
+class OlderPeriodError(Exception):
+    """The source answered with an older period than the one already verified."""
 
 
 def load_json(path: Path, default):
@@ -82,6 +88,22 @@ def _nearest_on_or_before(obs: list[dict], target: str):
     return best
 
 
+def needs_common_dollar_year(metric: dict) -> bool:
+    """Inflation-adjusted dollar series (ACS income) are in a different dollar year per vintage."""
+    return metric.get("unit") == "USD" and "inflation-adjusted" in (metric.get("price_basis") or "")
+
+
+def dollar_year(o: dict) -> int | None:
+    """The explicitly documented dollar year of one observation, or None."""
+    m = _DOLLAR_YEAR.match(o.get("price_basis") or "")
+    return int(m.group(1)) if m else None
+
+
+def latest_period_end(obs: list[dict]) -> str | None:
+    ends = [o["period_end"] for o in obs if o.get("value") is not None]
+    return max(ends) if ends else None
+
+
 def comparisons(metric: dict, obs: list[dict]) -> list[dict]:
     """Like-for-like comparisons for the latest non-null observation."""
     valid = [o for o in obs if o.get("value") is not None]
@@ -112,6 +134,11 @@ def comparisons(metric: dict, obs: list[dict]) -> list[dict]:
     for label, ref in refs:
         if not ref:
             continue
+        if needs_common_dollar_year(metric):
+            # Dollar and percentage changes only when both figures share an explicit dollar year.
+            yr = dollar_year(latest)
+            if yr is None or yr != dollar_year(ref):
+                continue
         change = round(latest["value"] - ref["value"], 6)
         item = {"label": label, "from_period_start": ref["period_start"], "from_period_end": ref["period_end"],
                 "from_value": ref["value"], "change": change,
@@ -175,6 +202,10 @@ def run(config: dict, data_dir: Path, registry=REGISTRY, now: str | None = None)
                     raise ValueError("Schema validation failed: " + "; ".join(errors[:5]))
                 if not any(o.get("value") is not None for o in current):
                     raise ValueError("Source returned no non-null values")
+                verified, returned = latest_period_end(previous), latest_period_end(current)
+                if verified and returned < verified:
+                    # Never let an older valid response replace the latest verified observation.
+                    raise OlderPeriodError(f"Source returned older period {returned} than verified {verified}")
                 counts = record_vintages(data_dir / "vintages" / f"{mid}.jsonl", previous, current, now)
                 write_json(obs_path, current)
                 prev_latest = previous[-1]["period_end"] if previous else None
@@ -196,7 +227,8 @@ def run(config: dict, data_dir: Path, registry=REGISTRY, now: str | None = None)
                     state = "blocked"
                 else:
                     state = "failed"
-                result.update(outcome="failure", reason=reason, kept_last_known_good=bool(previous))
+                result.update(outcome="failure", reason=reason, kept_last_known_good=bool(previous),
+                              new_data_since_last_run=False)
         status["metrics"][mid] = mstat
         run_entry["results"][mid] = result
 
@@ -222,6 +254,7 @@ def run(config: dict, data_dir: Path, registry=REGISTRY, now: str | None = None)
             "comparisons": comparisons(metric, previous) if previous and metric.get("status") != "snapshot" else [],
             "history": [{"period_start": o["period_start"], "period_end": o["period_end"], "value": o["value"],
                          **({"value_lower": o["value_lower"]} if "value_lower" in o else {}),
+                         **({"price_basis": o.get("price_basis")} if needs_common_dollar_year(metric) else {}),
                          **({"preliminary": True} if "preliminary" in o["quality_flags"] else {})}
                         for o in display],
         })
