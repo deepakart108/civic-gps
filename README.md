@@ -37,8 +37,8 @@ python -m http.server -d dist 8000             # open http://localhost:8000
 ```
 
 Optional keys (free, never committed, read from the environment):
-`CENSUS_API_KEY` is optional (the keyless ACS Summary File is used by default); `BLS_API_KEY` lets BLS
-return 15 years of history instead of 3.
+`CENSUS_API_KEY` is optional (the keyless ACS Summary File is used by default); `BLS_API_KEY` expands
+the requested BLS history window beyond the keyless v1 route.
 
 ## Indicator coverage (spec v1.0)
 
