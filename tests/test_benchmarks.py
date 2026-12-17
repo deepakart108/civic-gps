@@ -113,6 +113,20 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(base.AdapterError):
             worldbank.fetch_country_series("SP.DYN.LE00.IN", "USA", get=lambda url: html, sleep=no_pause)
 
+    def test_time_budget_stops_retries(self):
+        html = (FIX / "worldbank_error_page.html").read_bytes()
+        t = [0.0]
+        calls = []
+
+        def get(url):
+            calls.append(url)
+            t[0] += 100  # each call is slow
+            return html
+        with self.assertRaises(worldbank.TimeBudgetExceeded):
+            worldbank.fetch_country_series("SP.DYN.LE00.IN", "USA", get=get, sleep=no_pause,
+                                           deadline=50.0, clock=lambda: t[0])
+        self.assertEqual(len(calls), 1)  # no retry after the budget ran out
+
     def test_api_url_is_on_allowlisted_host(self):
         url = worldbank.api_url("SP.DYN.LE00.IN", "USA")
         self.assertTrue(url.startswith("https://api.worldbank.org/v2/country/USA/indicator/SP.DYN.LE00.IN?"))
@@ -257,6 +271,22 @@ class RunTests(unittest.TestCase):
             doc = self.run_with(full_series(2030), now="2030-03-01T00:00:00Z")
         self.assertEqual([i["state"] for i in doc["indicators"]], ["live", "stale"])
         self.assertIn("Simulated", doc["indicators"][1]["failure_reason"])
+
+    def test_time_budget_is_split_between_indicators(self):
+        t = [0.0]
+        seen = []
+
+        def slow_get(url):
+            seen.append(url)
+            t[0] += 1000  # one call uses far more than the budget
+            raise base.AdapterError("slow")
+        with mock.patch.object(worldbank, "http_get", slow_get):
+            doc = benchmarks.run(CONFIG, self.data, now=NOW, pause=no_pause, budget_seconds=300,
+                                 clock=lambda: t[0])
+        self.assertEqual({i["state"] for i in doc["indicators"]}, {"failed"})
+        # One call per indicator, then each stops: the first indicator can't use up the second's time.
+        self.assertEqual(len(seen), 2)
+        self.assertIn("time budget", doc["indicators"][0]["failure_reason"])
 
     def test_no_common_year_fails_cleanly(self):
         table = full_series(2030)

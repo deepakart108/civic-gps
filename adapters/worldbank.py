@@ -17,9 +17,18 @@ from .base import AdapterError, http_get
 
 API_URL = "https://api.worldbank.org/v2/country/{iso3}/indicator/{code}?format=json&per_page=100&page={page}"
 MAX_PAGES = 5
-RETRY_ROUNDS = 3
-RETRY_PAUSE_SECONDS = 15
+RETRY_ROUNDS = 2
+RETRY_PAUSE_SECONDS = 10
 _YEAR = re.compile(r"^\d{4}$")
+
+
+class TimeBudgetExceeded(AdapterError):
+    """The refresh's time budget ran out; stop instead of retrying."""
+
+
+def _check_deadline(deadline, clock, iso3, code):
+    if deadline is not None and clock() > deadline:
+        raise TimeBudgetExceeded(f"{iso3} {code}: time budget for the World Bank refresh used up")
 
 
 def api_url(code: str, iso3: str, page: int = 1) -> str:
@@ -60,11 +69,16 @@ def parse_page(payload, code: str, iso3: str) -> tuple[dict, dict[int, float | N
     return header, out
 
 
-def fetch_country_series(code: str, iso3: str, *, get=http_get, sleep=time.sleep) -> dict:
+def fetch_country_series(code: str, iso3: str, *, get=None, sleep=time.sleep,
+                         deadline: float | None = None, clock=time.monotonic) -> dict:
     """Every annual value the API publishes for one country and indicator.
+
+    `deadline` (a `clock()` value) stops further calls and retries once passed, so a slow or
+    failing API can never hold up the rest of the daily refresh.
 
     Returns {"series": {year: value or None}, "last_updated": "YYYY-MM-DD" or None, "url": first page URL}.
     """
+    get = get or http_get
     last_err: Exception | None = None
     for round_no in range(1, RETRY_ROUNDS + 1):
         try:
@@ -72,6 +86,7 @@ def fetch_country_series(code: str, iso3: str, *, get=http_get, sleep=time.sleep
             last_updated = None
             page, pages = 1, 1
             while page <= pages:
+                _check_deadline(deadline, clock, iso3, code)
                 body = get(api_url(code, iso3, page))
                 try:
                     payload = json.loads(body.decode("utf-8"))
@@ -89,8 +104,11 @@ def fetch_country_series(code: str, iso3: str, *, get=http_get, sleep=time.sleep
                 series.update(rows)
                 page += 1
             return {"series": series, "last_updated": last_updated, "url": api_url(code, iso3, 1)}
+        except TimeBudgetExceeded:
+            raise
         except AdapterError as exc:
             last_err = exc
             if round_no < RETRY_ROUNDS:
+                _check_deadline(deadline, clock, iso3, code)
                 sleep(RETRY_PAUSE_SECONDS * round_no)
     raise AdapterError(f"{iso3} {code}: {last_err}")

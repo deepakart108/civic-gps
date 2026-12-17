@@ -20,5 +20,6 @@
 - **One shared year per indicator, picked from the seven default countries only.** Optional countries are shown for that same year or as "Not available for [year]"; another year or a zero is never used.
 - **Peer median = median of the six non-U.S. G7 members** in the shared year (even count, so the average of the middle two). It is recomputed by the validator, and India and Brazil can never enter it.
 - **Each country is fetched on its own** from the World Bank API v2, because multi-country requests failed every time in testing and the API often answers with an HTML error page. If any country fails, the whole indicator keeps its last verified figures (marked stale) so a gap is never shown as a different year.
+- **The World Bank step can never hold up the daily refresh.** It has a 4-minute time budget, split between the indicators and checked before every call and retry, an 8-minute step limit, and `continue-on-error`. A test run on 2026-12-17 showed the API answering slowly with errors for over 10 minutes, which without these limits could have pushed the whole job past its 20-minute limit and stopped the other tabs from being committed and deployed.
 - **The bar scale uses every country in the file**, shown or not, so bars do not jump when India or Brazil is added. Bars start at zero.
 

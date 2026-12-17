@@ -37,6 +37,10 @@ jobs:
           CIVIC_GPS_SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
         run: python -m pipeline.refresh
       - name: Refresh World Benchmarks (World Bank)
+        # Never holds up or blocks the main refresh: time-capped, and a failure here only
+        # leaves the last verified benchmarks in place (validated in the next step).
+        timeout-minutes: 8
+        continue-on-error: true
         env:
           CIVIC_GPS_SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
         run: python -m pipeline.benchmarks

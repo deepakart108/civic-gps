@@ -44,6 +44,9 @@ YEAR_RULE = "Latest year in which all seven default countries (the U.S. and the 
 NOTICE = ("Values come only from the World Bank's World Development Indicators. A country without a value for the "
           "shared year is shown as not available for that year, never with another year's figure or zero.")
 PAUSE_BETWEEN_CALLS_SECONDS = 1.0
+# The whole World Bank step gets this many seconds, split evenly between indicators, so it can
+# never hold up the main refresh (refresh.yml also caps the step and lets the job continue).
+TIME_BUDGET_SECONDS = 240
 
 
 class BenchmarkError(Exception):
@@ -174,9 +177,10 @@ def _meta(ind: dict) -> dict:
     }
 
 
-def run(config: dict, data_dir: Path, fetch=fetch_country_series, now: str | None = None,
-        pause=time.sleep) -> dict:
+def run(config: dict, data_dir: Path, fetch=None, now: str | None = None,
+        pause=time.sleep, budget_seconds: float = TIME_BUDGET_SECONDS, clock=time.monotonic) -> dict:
     now = now or utc_now()
+    per_indicator = budget_seconds / max(1, len(config["indicators"]))
     out_path = data_dir / "benchmarks.json"
     previous = {i["benchmark_id"]: i for i in load_json(out_path, {}).get("indicators", [])}
     entries = []
@@ -184,9 +188,11 @@ def run(config: dict, data_dir: Path, fetch=fetch_country_series, now: str | Non
         bid = ind["benchmark_id"]
         prev = previous.get(bid)
         prev_ok = prev if prev and prev.get("state") in ("live", "stale") and prev.get("year") else None
+        deadline = clock() + per_indicator
+        get_series = fetch or (lambda code, iso3, _d=deadline: fetch_country_series(code, iso3, deadline=_d, clock=clock))
         try:
             check_simulated_failure(bid)
-            series_by_iso, last_updated = _fetch_all(ind, config, fetch, pause)
+            series_by_iso, last_updated = _fetch_all(ind, config, get_series, pause)
             computed = compute_indicator(ind, config, series_by_iso)
             if prev_ok and computed["year"] < prev_ok["year"]:
                 raise OlderPeriodError(f"Shared year {computed['year']} is older than verified {prev_ok['year']}")

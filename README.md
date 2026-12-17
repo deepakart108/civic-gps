@@ -65,6 +65,9 @@ other than the U.S.; it is a reference, not a target, and adding India or
 Brazil never changes it. An added country without a value for that year shows
 "Not available for [year]". Run it locally with `python -m pipeline.benchmarks`;
 `W01` and `W02` can be failed on purpose with `simulate_failure`.
+The World Bank step has a 4-minute budget (split between the two indicators) and an
+8-minute step limit, and it may fail without stopping the job, so it can never hold up or
+block the daily refresh of the other tabs; if it runs out, the last verified benchmarks stay.
 
 ## Simulating a source failure (Gate C)
 

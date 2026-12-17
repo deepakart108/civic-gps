@@ -12,6 +12,7 @@ Updated 2026-12-16, 5:15 PM CT.
 
 ## World Benchmarks tab (2026-12-17, in review)
 - New tab on a separate branch and pull request, not merged or deployed. Life expectancy and GDP per person (PPP) for the U.S. and the six other G7 countries, India and Brazil optional, peer median as a reference. Tests: Python (shared year, peer median, missing values, older-year guard, stale and failed states, schema) and Node (chart model, scale, Not available text, keys across six tabs).
+- The World Bank step has a time budget and may fail without stopping the job, so a slow or failing World Bank API cannot hold up the other tabs' daily refresh.
 - Not yet verified: a live World Bank refresh from GitHub Actions (the API was intermittently down from this session), and the layout on a real 390 px phone screen.
 
 ## Repository and first live refresh (2026-12-16)
