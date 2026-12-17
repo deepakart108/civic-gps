@@ -10,6 +10,10 @@ Updated 2026-12-16, 5:15 PM CT.
 - Tests: 42 Python tests (adapters on labeled format fixtures, failure handling, revisions, schema rejection, comparisons, snapshots, config) and 9 Node tests (formatting). All pass.
 - GitHub Actions: CI on every push; daily refresh with a manual failure drill; optional Pages deploy.
 
+## World Benchmarks tab (2026-12-17, in review)
+- New tab on a separate branch and pull request, not merged or deployed. Life expectancy and GDP per person (PPP) for the U.S. and the six other G7 countries, India and Brazil optional, peer median as a reference. Tests: Python (shared year, peer median, missing values, older-year guard, stale and failed states, schema) and Node (chart model, scale, Not available text, keys across six tabs).
+- Not yet verified: a live World Bank refresh from GitHub Actions (the API was intermittently down from this session), and the layout on a real 390 px phone screen.
+
 ## Repository and first live refresh (2026-12-16)
 - Code is on GitHub: https://github.com/deepakart108/civic-gps (public, by Deepak's choice). CI passed on the first push.
 - First live refresh ran on GitHub Actions at 19:27 UTC: tests passed, all 13 wired metrics fetched from their official sources, data validated, site built, data committed (`data: refresh 2026-12-16T19:28Z`).

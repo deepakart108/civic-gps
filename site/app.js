@@ -4,12 +4,14 @@ import {
   canConnectTrend, dollarYearText, formatChange, formatDate, formatPeriod, formatShortPeriod, formatTimestamp, formatValue,
   formatExactMoney, stateLabel, tabKeyTarget,
 } from "./format.js";
+import { renderBenchmarks } from "./benchmarks.js";
 
 const TABS = [
   { id: "local", label: "Schaumburg", note: "Village of Schaumburg. Most of the village is in Cook County; a portion is in DuPage County." },
   { id: "county", label: "Cook County", note: "Cook County, Illinois." },
   { id: "state", label: "Illinois", note: "State of Illinois." },
   { id: "federal", label: "United States", note: "National indicators." },
+  { id: "world", label: "World benchmarks", note: "The United States next to the other G7 countries, from the World Bank. India and Brazil can be added for comparison." },
   { id: "status", label: "Data status", note: "Refresh history and source health." },
 ];
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -38,6 +40,8 @@ function safeLink(url, text) {
 
 let DATA = null;
 let STATUS = null;
+let BENCH = null; // loaded on first visit to the World benchmarks tab
+const BENCH_SHOW = new Set(); // optional countries the visitor added
 
 async function load() {
   const notice = document.getElementById("notice");
@@ -100,12 +104,30 @@ function select(id, push) {
   const tab = TABS.find((t) => t.id === id);
   panel.append(h("p", { class: "geo-note", text: tab.note }));
   if (id === "status") panel.append(renderStatus());
+  else if (id === "world") renderWorld(panel);
   else {
     const grid = h("div", { class: "grid" });
     DATA.metrics.filter((m) => m.level === id).forEach((m) => grid.append(renderCard(m)));
     panel.append(grid);
   }
   if (push) history.replaceState(null, "", `#${id}`);
+}
+
+async function renderWorld(panel) {
+  const msg = h("p", { class: "notice", role: "status", text: "Loading World Bank data\u2026" });
+  panel.append(msg);
+  try {
+    if (!BENCH) {
+      const r = await fetch("data/benchmarks.json", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      BENCH = await r.json();
+    }
+    if (!msg.isConnected) return; // the visitor moved to another tab meanwhile
+    msg.remove();
+    renderBenchmarks(panel, BENCH, BENCH_SHOW, formatTimestamp);
+  } catch (err) {
+    msg.textContent = "The World Bank data has not been published yet or could not be loaded. No values are shown rather than guessing.";
+  }
 }
 
 function badge(state) {

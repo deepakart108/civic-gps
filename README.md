@@ -20,6 +20,7 @@ Illinois and the United States. Mobile-first, no account, no location access.
 | `data/vintages/<id>.jsonl` | Append-only log of every new or revised observation, with first-seen time. Revisions never overwrite history. |
 | `data/latest.json` | The snapshot the dashboard reads. |
 | `data/status.json` | Refresh log (last 90 runs) and per-metric health. |
+| `config/benchmarks.json`, `pipeline/benchmarks.py` | World Benchmarks tab: two World Bank indicators for the U.S. and the other G7 countries (India and Brazil optional), written to `data/benchmarks.json` after the main refresh and validated against `schema/benchmarks.schema.json`. |
 | `site/` | The static dashboard (plain HTML, CSS and ES modules, no build step and no third-party scripts). |
 | `tests/` | Python `unittest` suite (adapters with labeled fixtures, pipeline failure handling, revisions, comparisons, config) and Node `node:test` suite (display formatting). |
 | `.github/workflows/` | `ci.yml` runs tests on every push; `refresh.yml` refreshes data daily and can deploy to GitHub Pages. |
@@ -51,6 +52,19 @@ Link only by design: L05 (SnowStat). On hold for a publisher warning: S05.
 Until then the dashboard shows the official link and says why no value is shown.
 
 See `docs/STATUS.md` for the current evidence and `docs/DATA_DICTIONARY.md` for definitions.
+
+## World Benchmarks tab
+
+Answers one question: how does the U.S. compare with its peers? It uses two
+World Bank indicators, life expectancy at birth (`SP.DYN.LE00.IN`) and GDP per
+person adjusted for local prices in constant 2021 international dollars
+(`NY.GDP.PCAP.PP.KD`, labeled economic output per person, not household
+income). For each indicator the year is the latest one in which all seven G7
+countries have a value. The peer median is the median of the six G7 countries
+other than the U.S.; it is a reference, not a target, and adding India or
+Brazil never changes it. An added country without a value for that year shows
+"Not available for [year]". Run it locally with `python -m pipeline.benchmarks`;
+`W01` and `W02` can be failed on purpose with `simulate_failure`.
 
 ## Simulating a source failure (Gate C)
 

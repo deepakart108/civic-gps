@@ -18,6 +18,10 @@ def build(out: Path = ROOT / "dist") -> Path:
         if not src.exists():
             sys.exit(f"Missing {src}; run `python -m pipeline.refresh` first.")
         shutil.copy2(src, out / "data" / name)
+    # World Benchmarks are optional: the tab says so if the file is not there yet.
+    bench = ROOT / "data" / "benchmarks.json"
+    if bench.exists():
+        shutil.copy2(bench, out / "data" / "benchmarks.json")
     (out / ".nojekyll").write_text("")
     return out
 

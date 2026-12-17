@@ -17,6 +17,7 @@ ALLOWED_HOSTS = {
     "api.fiscaldata.treasury.gov",
     "api.census.gov",
     "www2.census.gov",
+    "api.worldbank.org",
 }
 
 USER_AGENT = "CivicGPS/1.0 (open-source public-data dashboard; +https://github.com/deepakart108/civic-gps)"
