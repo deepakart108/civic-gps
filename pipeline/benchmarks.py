@@ -235,6 +235,11 @@ def main(argv=None) -> int:
     for i in doc["indicators"]:
         line = f"{i['benchmark_id']} {i['indicator_code']}: {i['state']}, year {i['year']}"
         print(line)
+        # Every value in the run log, so a reviewer can check it against data.worldbank.org.
+        for c in i["countries"]:
+            print(f"  {c['iso3']}: {c['value']}")
+        if i["reference"]["value"] is not None:
+            print(f"  peer median: {i['reference']['value']}")
         if i["failure_reason"]:
             print(f"  {i['failure_reason']}", file=sys.stderr)
     return 0
