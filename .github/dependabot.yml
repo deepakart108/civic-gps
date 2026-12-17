@@ -8,8 +8,6 @@ updates:
       time: "09:00"
       timezone: "America/Chicago"
     open-pull-requests-limit: 5
-    reviewers:
-      - "deepakart108"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -19,5 +17,3 @@ updates:
       time: "09:00"
       timezone: "America/Chicago"
     open-pull-requests-limit: 5
-    reviewers:
-      - "deepakart108"

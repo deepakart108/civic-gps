@@ -53,7 +53,7 @@ Existing workflows should reference immutable commit SHAs:
 | actions/upload-artifact | v7.0.2 | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` |
 | actions/upload-pages-artifact | v5.0.1 | `184611a949513b20f61dfa428290541c8711cfdf` |
 | actions/deploy-pages | v5.0.1 | `368f82528645a54fb793d4d04e342629a3f51346` |
-| github/codeql-action | v3 | `107d1bed955603d0450c957e04541fd3660ec063` |
+| github/codeql-action | v4.39.7 | `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` |
 
 Dependabot updates the SHA and its inline version comment.
 
