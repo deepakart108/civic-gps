@@ -154,7 +154,8 @@ function renderIndicator(ind, show, formatTimestamp) {
     el("span", { class: "bm-year-why", text: "Latest year with data for all seven G7 countries" })));
   const summary = focusSummary(ind, model);
   if (summary) card.append(el("p", { class: "bm-summary", text: summary }));
-  card.append(stateNote(ind, formatTimestamp));
+  const note = stateNote(ind, formatTimestamp);
+  if (note) card.append(note); // append(null) would print the word "null"
   if (model.reference.text) {
     card.append(el("p", { class: "bm-legend" }, el("span", { class: "bm-key", "aria-hidden": "true" }),
       `${model.reference.label}: ${model.reference.text}. A reference point, not a target.`));
