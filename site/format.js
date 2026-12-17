@@ -126,3 +126,46 @@ export function formatTimestamp(iso) {
   return d.toLocaleString("en-US", { timeZone: "America/Chicago", year: "numeric", month: "short",
     day: "numeric", hour: "numeric", minute: "2-digit" }) + " CT";
 }
+
+// ---------------------------------------------------------------- dollar years (QA CG-SCOUT-02)
+// ACS income is published in the dollars of the final year of each 5-year period, so two
+// vintages are only comparable when both carry the same explicitly documented dollar year.
+const DOLLAR_YEAR = /^(\d{4}) inflation-adjusted dollars\b/;
+
+export function dollarYear(priceBasis) {
+  const m = DOLLAR_YEAR.exec(priceBasis || "");
+  return m ? Number(m[1]) : null;
+}
+
+export function needsCommonDollarYear(metric) {
+  return metric.unit === "USD" && /inflation-adjusted/.test(metric.price_basis || "");
+}
+
+/** True when a connected trend line is allowed for these points. */
+export function canConnectTrend(metric, points) {
+  if (!needsCommonDollarYear(metric)) return true;
+  const years = points.map((p) => dollarYear(p.price_basis));
+  return years.length > 1 && years.every((y) => y !== null && y === years[0]);
+}
+
+/** e.g. "2024 inflation-adjusted dollars" for one ACS income figure, or null for other metrics. */
+export function dollarYearText(metric, obs) {
+  if (!needsCommonDollarYear(metric) || !obs) return null;
+  let y = dollarYear(obs.price_basis);
+  if (y === null && /final year of each 5-year period/.test(metric.price_basis || "") && obs.period_end) {
+    y = Number(obs.period_end.slice(0, 4));
+  }
+  return y === null ? null : `${y} inflation-adjusted dollars`;
+}
+
+// ---------------------------------------------------------------- tab keyboard (WAI-ARIA tabs)
+/** Index of the tab a key moves to, or null if the key is not a tab-navigation key. */
+export function tabKeyTarget(key, index, count) {
+  switch (key) {
+    case "ArrowRight": return (index + 1) % count;
+    case "ArrowLeft": return (index - 1 + count) % count;
+    case "Home": return 0;
+    case "End": return count - 1;
+    default: return null;
+  }
+}
