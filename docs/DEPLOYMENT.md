@@ -11,7 +11,7 @@ Everything here uses free tiers only. Nothing touches deepaknair.com or its Word
 
 ## 2. Free keys (optional but recommended)
 - `CENSUS_API_KEY`: free signup at https://api.census.gov/data/key_signup.html . Optional alternative route for the ACS metrics; the keyless Summary File is used by default.
-- `BLS_API_KEY`: free registration at https://data.bls.gov/registrationEngine/ . Gives 20 years of BLS history instead of 3.
+- `BLS_API_KEY`: free registration at https://data.bls.gov/registrationEngine/ . Expands the requested BLS history window beyond the keyless v1 route.
 Add each under Settings > Secrets and variables > Actions > Secrets. Keys are only read by the workflow and are never written to the site or the repo.
 
 ## 3. First refresh
