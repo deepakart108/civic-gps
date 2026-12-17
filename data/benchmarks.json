@@ -1,0 +1,207 @@
+{
+ "generated_at": "2026-12-17T17:06:39Z",
+ "spec_version": "1.0",
+ "question": "How does the U.S. compare with its peers?",
+ "notice": "Values come only from the World Bank's World Development Indicators. A country without a value for the shared year is shown as not available for that year, never with another year's figure or zero.",
+ "focus": "USA",
+ "reference": {
+  "label": "Peer median",
+  "description": "Median of the six G7 peers other than the United States (Canada, France, Germany, Italy, Japan, United Kingdom), in the shared year. A reference point, not a target. India and Brazil never change it."
+ },
+ "indicators": [
+  {
+   "benchmark_id": "W01",
+   "indicator_code": "SP.DYN.LE00.IN",
+   "title": "Life expectancy at birth",
+   "unit": "years",
+   "unit_label": "Years",
+   "decimals": 1,
+   "definition": "Number of years a newborn would live if the mortality patterns at the time of birth stayed the same throughout life. Total (both sexes). World Bank indicator SP.DYN.LE00.IN.",
+   "source_owner": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+   "api_url_template": "https://api.worldbank.org/v2/country/{iso3}/indicator/SP.DYN.LE00.IN?format=json&per_page=100",
+   "year_rule": "Latest year in which all seven default countries (the U.S. and the six other G7 members) have a published value.",
+   "year": 2024,
+   "reference": {
+    "label": "Peer median",
+    "value": 82.54426829268294,
+    "countries": [
+     "CAN",
+     "FRA",
+     "DEU",
+     "ITA",
+     "JPN",
+     "GBR"
+    ]
+   },
+   "countries": [
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "group": "default",
+     "focus": true,
+     "value": 78.890243902439
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "group": "default",
+     "focus": false,
+     "value": 82.1080487804878
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "group": "default",
+     "focus": false,
+     "value": 82.9804878048781
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany",
+     "group": "default",
+     "focus": false,
+     "value": 80.7926829268293
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy",
+     "group": "default",
+     "focus": false,
+     "value": 83.9512195121951
+    },
+    {
+     "iso3": "JPN",
+     "name": "Japan",
+     "group": "default",
+     "focus": false,
+     "value": 84.0363414634146
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom",
+     "group": "default",
+     "focus": false,
+     "value": 81.3868536585366
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "group": "optional",
+     "focus": false,
+     "value": 72.235
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "group": "optional",
+     "focus": false,
+     "value": 76.023
+    }
+   ],
+   "state": "live",
+   "source_last_updated": "2026-12-16",
+   "retrieved_at": "2026-12-17T17:06:39Z",
+   "last_attempt_at": "2026-12-17T17:06:39Z",
+   "last_success_at": "2026-12-17T17:06:39Z",
+   "failure_reason": null
+  },
+  {
+   "benchmark_id": "W02",
+   "indicator_code": "NY.GDP.PCAP.PP.KD",
+   "title": "Economic output per person",
+   "unit": "constant 2021 international dollars",
+   "unit_label": "GDP per person, adjusted for local prices (PPP), in constant 2021 international dollars",
+   "decimals": 0,
+   "definition": "Gross domestic product per person, converted with purchasing power parity rates so that a dollar buys a similar amount in each country, in constant 2021 international dollars. It measures economic output per person, not household income. World Bank indicator NY.GDP.PCAP.PP.KD.",
+   "source_owner": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD",
+   "api_url_template": "https://api.worldbank.org/v2/country/{iso3}/indicator/NY.GDP.PCAP.PP.KD?format=json&per_page=100",
+   "year_rule": "Latest year in which all seven default countries (the U.S. and the six other G7 members) have a published value.",
+   "year": 2025,
+   "reference": {
+    "label": "Peer median",
+    "value": 54658.7335938512,
+    "countries": [
+     "CAN",
+     "FRA",
+     "DEU",
+     "ITA",
+     "JPN",
+     "GBR"
+    ]
+   },
+   "countries": [
+    {
+     "iso3": "USA",
+     "name": "United States",
+     "group": "default",
+     "focus": true,
+     "value": 76931.3106990405
+    },
+    {
+     "iso3": "CAN",
+     "name": "Canada",
+     "group": "default",
+     "focus": false,
+     "value": 58052.6818549832
+    },
+    {
+     "iso3": "FRA",
+     "name": "France",
+     "group": "default",
+     "focus": false,
+     "value": 55158.7638254861
+    },
+    {
+     "iso3": "DEU",
+     "name": "Germany",
+     "group": "default",
+     "focus": false,
+     "value": 63578.9181943541
+    },
+    {
+     "iso3": "ITA",
+     "name": "Italy",
+     "group": "default",
+     "focus": false,
+     "value": 53745.3368668561
+    },
+    {
+     "iso3": "JPN",
+     "name": "Japan",
+     "group": "default",
+     "focus": false,
+     "value": 48283.3723959465
+    },
+    {
+     "iso3": "GBR",
+     "name": "United Kingdom",
+     "group": "default",
+     "focus": false,
+     "value": 54158.7033622163
+    },
+    {
+     "iso3": "IND",
+     "name": "India",
+     "group": "optional",
+     "focus": false,
+     "value": 10105.155260538
+    },
+    {
+     "iso3": "BRA",
+     "name": "Brazil",
+     "group": "optional",
+     "focus": false,
+     "value": 20024.6968256903
+    }
+   ],
+   "state": "live",
+   "source_last_updated": "2026-12-16",
+   "retrieved_at": "2026-12-17T17:06:39Z",
+   "last_attempt_at": "2026-12-17T17:06:39Z",
+   "last_success_at": "2026-12-17T17:06:39Z",
+   "failure_reason": null
+  }
+ ]
+}
