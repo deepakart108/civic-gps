@@ -1446,133 +1446,296 @@
     "snapshot": 5,
     "pending_source": 2
    }
+  },
+  {
+   "started_at": "2026-12-19T19:10:41Z",
+   "results": {
+    "L01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "L02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "L03": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-03-01",
+     "new_data_since_last_run": false
+    },
+    "L04": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-03-01",
+     "new_data_since_last_run": false
+    },
+    "L05": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "Link only by design: SnowStat covers village-maintained roads during activated operations and has no timestamped road-level feed. No value is shown."
+    },
+    "C01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "C02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "C03": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-10-31",
+     "new_data_since_last_run": false
+    },
+    "C04": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2027-11-30",
+     "new_data_since_last_run": false
+    },
+    "C05": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2025-11-30",
+     "new_data_since_last_run": false
+    },
+    "S01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2024-12-31",
+     "new_data_since_last_run": false
+    },
+    "S02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-11-30",
+     "new_data_since_last_run": false
+    },
+    "S03": {
+     "attempted": true,
+     "outcome": "failure",
+     "reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+     "kept_last_known_good": true,
+     "new_data_since_last_run": false
+    },
+    "S04": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2025-06-30",
+     "new_data_since_last_run": false
+    },
+    "S05": {
+     "attempted": false,
+     "outcome": "not_integrated",
+     "reason": "On hold: the Comptroller's site warns some online data may be inaccurate during system outage recovery. No value until the warning clears and the definition is confirmed."
+    },
+    "F01": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-10-31",
+     "new_data_since_last_run": false
+    },
+    "F02": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 0,
+     "revised_observations": 0,
+     "latest_period_end": "2026-11-30",
+     "new_data_since_last_run": false
+    },
+    "F03": {
+     "attempted": true,
+     "outcome": "failure",
+     "reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+     "kept_last_known_good": true,
+     "new_data_since_last_run": false
+    },
+    "F04": {
+     "attempted": true,
+     "outcome": "failure",
+     "reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+     "kept_last_known_good": true,
+     "new_data_since_last_run": false
+    },
+    "F05": {
+     "attempted": true,
+     "outcome": "success",
+     "new_observations": 1,
+     "revised_observations": 0,
+     "latest_period_end": "2026-12-17",
+     "new_data_since_last_run": true
+    }
+   },
+   "finished_at": "2026-12-19T19:11:30Z",
+   "state_counts": {
+    "live": 10,
+    "snapshot": 5,
+    "pending_source": 2,
+    "stale": 3
+   }
   }
  ],
  "metrics": {
   "L01": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "L02": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "L03": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "L04": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "L05": {},
   "C01": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "C02": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "C03": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "C04": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "C05": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "S01": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "S02": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "S03": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
    "last_success_at": "2026-12-18T19:51:23Z",
-   "last_failure_at": null,
-   "failure_reason": null,
-   "consecutive_failures": 0
+   "last_failure_at": "2026-12-19T19:10:41Z",
+   "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+   "consecutive_failures": 1
   },
   "S04": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "S05": {},
   "F01": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "F02": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
   },
   "F03": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
    "last_success_at": "2026-12-18T19:51:23Z",
-   "last_failure_at": null,
-   "failure_reason": null,
-   "consecutive_failures": 0
+   "last_failure_at": "2026-12-19T19:10:41Z",
+   "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+   "consecutive_failures": 1
   },
   "F04": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
    "last_success_at": "2026-12-18T19:51:23Z",
-   "last_failure_at": null,
-   "failure_reason": null,
-   "consecutive_failures": 0
+   "last_failure_at": "2026-12-19T19:10:41Z",
+   "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+   "consecutive_failures": 1
   },
   "F05": {
-   "last_attempt_at": "2026-12-18T19:51:23Z",
-   "last_success_at": "2026-12-18T19:51:23Z",
+   "last_attempt_at": "2026-12-19T19:10:41Z",
+   "last_success_at": "2026-12-19T19:10:41Z",
    "last_failure_at": null,
    "failure_reason": null,
    "consecutive_failures": 0
