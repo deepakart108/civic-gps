@@ -125,5 +125,90 @@ class SafetyTests(unittest.TestCase):
                 fred.fetch_series(M["F02"], fetch=fixture_fetch("fred_unrate.csv"))
 
 
+class _Resp:
+    def __init__(self, body):
+        self.body = body
+
+    def read(self, n=-1):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _forbidden(url):
+    import urllib.error
+    return urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+
+
+class HttpRetryTests(unittest.TestCase):
+    def setUp(self):
+        base._last_request_at.clear()
+
+    def test_fred_403_is_retried_then_served(self):
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE"
+        calls = []
+
+        def urlopen(req, timeout):
+            calls.append(timeout)
+            if len(calls) < 3:
+                raise _forbidden(url)
+            return _Resp(b"ok")
+
+        sleeps = []
+        with mock.patch("urllib.request.urlopen", urlopen):
+            self.assertEqual(base.http_get(url, sleep=sleeps.append), b"ok")
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len([s for s in sleeps if s >= 5]), 2)  # two jittered 403 back-offs
+
+    def test_fred_403_gives_up_after_bounded_attempts(self):
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE"
+        calls = []
+
+        def urlopen(req, timeout):
+            calls.append(1)
+            raise _forbidden(url)
+
+        with mock.patch("urllib.request.urlopen", urlopen):
+            with self.assertRaises(base.AdapterError):
+                base.http_get(url, sleep=lambda s: None)
+        self.assertEqual(len(calls), base.FORBIDDEN_ATTEMPTS)
+
+    def test_403_from_other_hosts_is_not_retried(self):
+        url = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+        calls = []
+
+        def urlopen(req, timeout):
+            calls.append(1)
+            raise _forbidden(url)
+
+        with mock.patch("urllib.request.urlopen", urlopen):
+            with self.assertRaises(base.AdapterError):
+                base.http_get(url, sleep=lambda s: None)
+        self.assertEqual(len(calls), 1)
+
+    def test_treasury_gets_longer_timeout(self):
+        seen = []
+
+        def urlopen(req, timeout):
+            seen.append(timeout)
+            return _Resp(b"{}")
+
+        with mock.patch("urllib.request.urlopen", urlopen):
+            base.http_get("https://api.fiscaldata.treasury.gov/x", sleep=lambda s: None)
+        self.assertEqual(seen, [60])
+
+    def test_fred_requests_are_spaced(self):
+        waits = []
+        now = [100.0]
+        base._pace("fred.stlouisfed.org", sleep=waits.append, clock=lambda: now[0])
+        now[0] += 0.5
+        base._pace("fred.stlouisfed.org", sleep=waits.append, clock=lambda: now[0])
+        self.assertEqual(waits, [1.5])
+
+
 if __name__ == "__main__":
     unittest.main()

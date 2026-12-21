@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import time
 import urllib.error
 import urllib.parse
@@ -25,6 +26,18 @@ TIMEOUT_SECONDS = 30
 MAX_ATTEMPTS = 3
 MAX_BYTES = 20 * 1024 * 1024
 
+# FRED's download endpoint refuses some requests from cloud runners with a
+# brief 403 and then serves the same URL seconds later (seen 2026-12-19 and
+# -20: four series refused, the one between them served). For these hosts a
+# 403 is retried with a longer, jittered wait, and requests are spaced out.
+RETRY_FORBIDDEN_HOSTS = {"fred.stlouisfed.org"}
+FORBIDDEN_ATTEMPTS = 4
+MIN_INTERVAL_SECONDS = {"fred.stlouisfed.org": 2.0}
+# Treasury Fiscal Data sometimes answers slowly; 30 s timed out three times on 2026-12-20.
+HOST_TIMEOUT_SECONDS = {"api.fiscaldata.treasury.gov": 60}
+
+_last_request_at: dict[str, float] = {}
+
 
 class AdapterError(Exception):
     """A source could not be fetched or parsed."""
@@ -44,30 +57,57 @@ def check_simulated_failure(metric_id: str) -> None:
         raise SimulatedFailure(f"Simulated source failure for {metric_id} (CIVIC_GPS_SIMULATE_FAILURE)")
 
 
-def http_get(url: str, *, data: bytes | None = None, headers: dict | None = None) -> bytes:
+def _pace(host: str, sleep=time.sleep, clock=time.monotonic) -> None:
+    """Wait so requests to the same host are at least MIN_INTERVAL_SECONDS apart."""
+    gap = MIN_INTERVAL_SECONDS.get(host)
+    if gap:
+        last = _last_request_at.get(host)
+        if last is not None:
+            wait = gap - (clock() - last)
+            if wait > 0:
+                sleep(wait)
+        _last_request_at[host] = clock()
+
+
+def _retry_http_error(host: str, code: int) -> bool:
+    """Server errors and rate limits are retried; a 403 only for hosts known to refuse briefly."""
+    return code >= 500 or code == 429 or (code == 403 and host in RETRY_FORBIDDEN_HOSTS)
+
+
+def _backoff(attempt: int, code: int | None) -> float:
+    if code == 403:
+        return 5 * attempt + random.uniform(0, 3)
+    return 2 ** attempt
+
+
+def http_get(url: str, *, data: bytes | None = None, headers: dict | None = None, sleep=time.sleep) -> bytes:
     """GET (or POST when data is given) with an allowlist, timeout, size cap and bounded retries."""
     host = urllib.parse.urlparse(url).hostname or ""
     if host not in ALLOWED_HOSTS:
         raise AdapterError(f"Host not on the source allowlist: {host}")
     hdrs = {"User-Agent": USER_AGENT, "Accept": "*/*"}
     hdrs.update(headers or {})
+    timeout = HOST_TIMEOUT_SECONDS.get(host, TIMEOUT_SECONDS)
+    attempts = FORBIDDEN_ATTEMPTS if host in RETRY_FORBIDDEN_HOSTS else MAX_ATTEMPTS
     last_err: Exception | None = None
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    for attempt in range(1, attempts + 1):
+        code = None
         try:
+            _pace(host, sleep=sleep)
             req = urllib.request.Request(url, data=data, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read(MAX_BYTES + 1)
                 if len(body) > MAX_BYTES:
                     raise AdapterError("Response larger than the size cap")
                 return body
         except urllib.error.HTTPError as exc:
-            last_err = exc
-            if exc.code < 500 and exc.code != 429:
+            last_err, code = exc, exc.code
+            if not _retry_http_error(host, exc.code):
                 break  # client errors will not fix themselves
         except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
             last_err = exc
-        if attempt < MAX_ATTEMPTS:
-            time.sleep(2 ** attempt)
+        if attempt < attempts:
+            sleep(_backoff(attempt, code))
     raise AdapterError(f"Fetch failed for {host}: {last_err}")
 
 
