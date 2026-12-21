@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 # Only official sources may be fetched. Anything else is refused.
 ALLOWED_HOSTS = {
     "fred.stlouisfed.org",
+    "api.stlouisfed.org",
     "api.bls.gov",
     "api.fiscaldata.treasury.gov",
     "api.census.gov",

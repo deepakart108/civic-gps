@@ -33,12 +33,12 @@ class PipelineTests(unittest.TestCase):
 
     def test_failure_keeps_last_known_good_marked_stale(self):
         good = [obs(M["F02"], "2024-01-01", "2024-01-31", 3.7), obs(M["F02"], "2024-02-01", "2024-02-29", 3.9)]
-        reg_ok = {"fred_csv": lambda m: good}
+        reg_ok = {"bls_timeseries": lambda m: good}
         refresh.run(mini_config("F02"), self.data, registry=reg_ok, now="2026-01-01T00:00:00Z")
 
         def boom(m):
             raise base.AdapterError("source down")
-        doc = refresh.run(mini_config("F02"), self.data, registry={"fred_csv": boom}, now="2026-01-02T00:00:00Z")
+        doc = refresh.run(mini_config("F02"), self.data, registry={"bls_timeseries": boom}, now="2026-01-02T00:00:00Z")
         m = doc["metrics"][0]
         self.assertEqual(m["state"], "stale")
         self.assertEqual(m["latest"]["value"], 3.9)
@@ -99,19 +99,19 @@ class PipelineTests(unittest.TestCase):
 
     def test_unchanged_refresh_is_not_new_release(self):
         v = [obs(M["F02"], "2024-01-01", "2024-01-31", 3.7)]
-        refresh.run(mini_config("F02"), self.data, registry={"fred_csv": lambda m: v}, now="2026-01-01T00:00:00Z")
-        refresh.run(mini_config("F02"), self.data, registry={"fred_csv": lambda m: v}, now="2026-01-02T00:00:00Z")
+        refresh.run(mini_config("F02"), self.data, registry={"bls_timeseries": lambda m: v}, now="2026-01-01T00:00:00Z")
+        refresh.run(mini_config("F02"), self.data, registry={"bls_timeseries": lambda m: v}, now="2026-01-02T00:00:00Z")
         status = json.loads((self.data / "status.json").read_text())
         self.assertFalse(status["runs"][-1]["results"]["F02"]["new_data_since_last_run"])
 
     def test_all_null_source_is_a_failure(self):
         doc = refresh.run(mini_config("F02"), self.data,
-                          registry={"fred_csv": lambda m: [obs(M["F02"], "2024-01-01", "2024-01-31", None)]})
+                          registry={"bls_timeseries": lambda m: [obs(M["F02"], "2024-01-01", "2024-01-31", None)]})
         self.assertEqual(doc["metrics"][0]["state"], "failed")
 
     def test_invalid_schema_is_rejected(self):
         bad = [dict(obs(M["F02"], "2024-01-01", "2024-01-31", 3.7), value="3.7")]
-        doc = refresh.run(mini_config("F02"), self.data, registry={"fred_csv": lambda m: bad})
+        doc = refresh.run(mini_config("F02"), self.data, registry={"bls_timeseries": lambda m: bad})
         self.assertEqual(doc["metrics"][0]["state"], "failed")
         self.assertFalse((self.data / "observations" / "F02.json").exists())
 

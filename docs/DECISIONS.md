@@ -23,3 +23,6 @@
 - **The World Bank step can never hold up the daily refresh.** It has a 4-minute time budget, split between the indicators and checked before every call and retry, an 8-minute step limit, and `continue-on-error`. A test run on 2026-12-17 showed the API answering slowly with errors for over 10 minutes, which without these limits could have pushed the whole job past its 20-minute limit and stopped the other tabs from being committed and deployed.
 - **The bar scale uses every country in the file**, shown or not, so bars do not jump when India or Brazil is added. Bars start at zero.
 
+2026-12-21
+- **FRED's keyless fredgraph.csv began refusing GitHub's runners (HTTP 403) on 2026-12-19**, and retries did not help. F02 unemployment now comes straight from the BLS API (CPS series LNS14000000, the same series FRED redistributes as UNRATE). S03, F01, F03 and F04 use the official FRED API when the `FRED_API_KEY` secret is set, and fall back to fredgraph.csv without it.
+- **F01 stays PCE, not CPI**, even though CPI is on the working BLS route: the FOMC's 2% goal is defined on PCE, so switching would change what the card measures.

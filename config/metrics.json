@@ -426,13 +426,13 @@
       "cadence": "monthly",
       "status": "live",
       "blocker": null,
-      "adapter": "fred_csv",
+      "adapter": "bls_timeseries",
       "params": {
-        "series_id": "UNRATE"
+        "series_id": "LNS14000000"
       },
-      "dataset_id": "FRED UNRATE (BLS CPS LNS14000000)",
-      "source_owner": "U.S. Bureau of Labor Statistics (distributed by FRED)",
-      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+      "dataset_id": "BLS CPS LNS14000000",
+      "source_owner": "U.S. Bureau of Labor Statistics",
+      "source_url": "https://data.bls.gov/timeseries/LNS14000000",
       "adjustment": "seasonally adjusted",
       "price_basis": null,
       "methodology": "Civilian unemployment rate from the Current Population Survey, seasonally adjusted."
