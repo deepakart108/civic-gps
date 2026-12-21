@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T17:10:29Z",
+ "generated_at": "2026-12-21T17:22:19Z",
  "spec_version": "1.0",
  "state_counts": {
   "live": 9,
@@ -28,8 +28,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "L01",
@@ -39,7 +39,7 @@
     "period_start": "2020-01-01",
     "period_end": "2024-12-31",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:29Z",
+    "retrieved_at": "2026-12-21T17:22:19Z",
     "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
     "dataset_id": "ACS 5-year table-based Summary File B01003",
     "raw_vintage": "ACS 5-year 2020-2024 summary file",
@@ -81,8 +81,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "L02",
@@ -92,7 +92,7 @@
     "period_start": "2020-01-01",
     "period_end": "2024-12-31",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:31Z",
+    "retrieved_at": "2026-12-21T17:22:20Z",
     "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
     "dataset_id": "ACS 5-year table-based Summary File B19013",
     "raw_vintage": "ACS 5-year 2020-2024 summary file",
@@ -140,8 +140,8 @@
    },
    "state": "snapshot",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "L03",
@@ -198,8 +198,8 @@
    },
    "state": "snapshot",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "L04",
@@ -277,8 +277,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "C01",
@@ -288,7 +288,7 @@
     "period_start": "2020-01-01",
     "period_end": "2024-12-31",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:32Z",
+    "retrieved_at": "2026-12-21T17:22:22Z",
     "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
     "dataset_id": "ACS 5-year table-based Summary File B01003",
     "raw_vintage": "ACS 5-year 2020-2024 summary file",
@@ -331,8 +331,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "C02",
@@ -342,7 +342,7 @@
     "period_start": "2020-01-01",
     "period_end": "2024-12-31",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:32Z",
+    "retrieved_at": "2026-12-21T17:22:22Z",
     "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
     "dataset_id": "ACS 5-year table-based Summary File B19013",
     "raw_vintage": "ACS 5-year 2020-2024 summary file",
@@ -385,8 +385,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "C03",
@@ -396,10 +396,10 @@
     "period_start": "2026-10-01",
     "period_end": "2026-10-31",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:32Z",
+    "retrieved_at": "2026-12-21T17:22:22Z",
     "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/LAUCN170310000000003",
     "dataset_id": "BLS LAUS LAUCN170310000000003",
-    "raw_vintage": "BLS LAUCN170310000000003 retrieved 2026-12-21T17:10:32Z",
+    "raw_vintage": "BLS LAUCN170310000000003 retrieved 2026-12-21T17:22:22Z",
     "revision_id": "0832fe37f2db2401",
     "adjustment": "not seasonally adjusted",
     "methodology": "Local Area Unemployment Statistics, Cook County. County data are not seasonally adjusted, so compare the same month across years. The latest month is often preliminary.",
@@ -609,8 +609,8 @@
    },
    "state": "snapshot",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "C04",
@@ -667,8 +667,8 @@
    },
    "state": "snapshot",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "C05",
@@ -720,8 +720,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "S01",
@@ -731,7 +731,7 @@
     "period_start": "2020-01-01",
     "period_end": "2024-12-31",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:33Z",
+    "retrieved_at": "2026-12-21T17:22:22Z",
     "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
     "dataset_id": "ACS 5-year table-based Summary File B01003",
     "raw_vintage": "ACS 5-year 2020-2024 summary file",
@@ -774,8 +774,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "S02",
@@ -785,10 +785,10 @@
     "period_start": "2026-11-01",
     "period_end": "2026-11-30",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:10:33Z",
+    "retrieved_at": "2026-12-21T17:22:23Z",
     "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/LASST170000000000003",
     "dataset_id": "BLS LAUS LASST170000000000003",
-    "raw_vintage": "BLS LASST170000000000003 retrieved 2026-12-21T17:10:33Z",
+    "raw_vintage": "BLS LASST170000000000003 retrieved 2026-12-21T17:22:23Z",
     "revision_id": "6bc7baa32a456364",
     "adjustment": "seasonally adjusted",
     "methodology": "Local Area Unemployment Statistics, Illinois statewide, seasonally adjusted. The latest month is often preliminary.",
@@ -1016,7 +1016,7 @@
    "state": "stale",
    "blocker": null,
    "last_success_at": "2026-12-18T19:51:23Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
    "latest": {
     "metric_id": "S03",
@@ -1290,8 +1290,8 @@
    },
    "state": "snapshot",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "S04",
@@ -1377,7 +1377,7 @@
    "state": "stale",
    "blocker": null,
    "last_success_at": "2026-12-19T19:10:41Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
    "latest": {
     "metric_id": "F01",
@@ -2039,16 +2039,16 @@
    "adjustment": "seasonally adjusted",
    "price_basis": null,
    "methodology": "Civilian unemployment rate from the Current Population Survey, seasonally adjusted.",
-   "source_owner": "U.S. Bureau of Labor Statistics (distributed by FRED)",
-   "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-   "dataset_id": "FRED UNRATE (BLS CPS LNS14000000)",
+   "source_owner": "U.S. Bureau of Labor Statistics",
+   "source_url": "https://data.bls.gov/timeseries/LNS14000000",
+   "dataset_id": "BLS CPS LNS14000000",
    "target": null,
    "snapshot": null,
-   "state": "stale",
+   "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-20T19:25:15Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
-   "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
+   "failure_reason": null,
    "latest": {
     "metric_id": "F02",
     "geography_id": "US",
@@ -2057,16 +2057,16 @@
     "period_start": "2026-11-01",
     "period_end": "2026-11-30",
     "source_release_at": null,
-    "retrieved_at": "2026-12-20T19:25:35Z",
-    "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
-    "dataset_id": "FRED UNRATE (BLS CPS LNS14000000)",
-    "raw_vintage": "FRED UNRATE retrieved 2026-12-20T19:25:35Z",
+    "retrieved_at": "2026-12-21T17:24:44Z",
+    "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000",
+    "dataset_id": "BLS CPS LNS14000000",
+    "raw_vintage": "BLS LNS14000000 retrieved 2026-12-21T17:24:44Z",
     "revision_id": "3da1644fb40040e6",
     "adjustment": "seasonally adjusted",
     "methodology": "Civilian unemployment rate from the Current Population Survey, seasonally adjusted.",
     "price_basis": null,
     "margin_of_error": null,
-    "ingestion_status": "stale",
+    "ingestion_status": "ok",
     "quality_flags": []
    },
    "comparisons": [
@@ -2088,436 +2088,6 @@
     }
    ],
    "history": [
-    {
-     "period_start": "2016-11-01",
-     "period_end": "2016-11-30",
-     "value": 4.7
-    },
-    {
-     "period_start": "2016-12-01",
-     "period_end": "2016-12-31",
-     "value": 4.7
-    },
-    {
-     "period_start": "2017-01-01",
-     "period_end": "2017-01-31",
-     "value": 4.7
-    },
-    {
-     "period_start": "2017-02-01",
-     "period_end": "2017-02-28",
-     "value": 4.6
-    },
-    {
-     "period_start": "2017-03-01",
-     "period_end": "2017-03-31",
-     "value": 4.4
-    },
-    {
-     "period_start": "2017-04-01",
-     "period_end": "2017-04-30",
-     "value": 4.4
-    },
-    {
-     "period_start": "2017-05-01",
-     "period_end": "2017-05-31",
-     "value": 4.4
-    },
-    {
-     "period_start": "2017-06-01",
-     "period_end": "2017-06-30",
-     "value": 4.3
-    },
-    {
-     "period_start": "2017-07-01",
-     "period_end": "2017-07-31",
-     "value": 4.3
-    },
-    {
-     "period_start": "2017-08-01",
-     "period_end": "2017-08-31",
-     "value": 4.4
-    },
-    {
-     "period_start": "2017-09-01",
-     "period_end": "2017-09-30",
-     "value": 4.3
-    },
-    {
-     "period_start": "2017-10-01",
-     "period_end": "2017-10-31",
-     "value": 4.2
-    },
-    {
-     "period_start": "2017-11-01",
-     "period_end": "2017-11-30",
-     "value": 4.2
-    },
-    {
-     "period_start": "2017-12-01",
-     "period_end": "2017-12-31",
-     "value": 4.1
-    },
-    {
-     "period_start": "2018-01-01",
-     "period_end": "2018-01-31",
-     "value": 4.0
-    },
-    {
-     "period_start": "2018-02-01",
-     "period_end": "2018-02-28",
-     "value": 4.1
-    },
-    {
-     "period_start": "2018-03-01",
-     "period_end": "2018-03-31",
-     "value": 4.0
-    },
-    {
-     "period_start": "2018-04-01",
-     "period_end": "2018-04-30",
-     "value": 4.0
-    },
-    {
-     "period_start": "2018-05-01",
-     "period_end": "2018-05-31",
-     "value": 3.8
-    },
-    {
-     "period_start": "2018-06-01",
-     "period_end": "2018-06-30",
-     "value": 4.0
-    },
-    {
-     "period_start": "2018-07-01",
-     "period_end": "2018-07-31",
-     "value": 3.8
-    },
-    {
-     "period_start": "2018-08-01",
-     "period_end": "2018-08-31",
-     "value": 3.8
-    },
-    {
-     "period_start": "2018-09-01",
-     "period_end": "2018-09-30",
-     "value": 3.7
-    },
-    {
-     "period_start": "2018-10-01",
-     "period_end": "2018-10-31",
-     "value": 3.8
-    },
-    {
-     "period_start": "2018-11-01",
-     "period_end": "2018-11-30",
-     "value": 3.8
-    },
-    {
-     "period_start": "2018-12-01",
-     "period_end": "2018-12-31",
-     "value": 3.9
-    },
-    {
-     "period_start": "2019-01-01",
-     "period_end": "2019-01-31",
-     "value": 4.0
-    },
-    {
-     "period_start": "2019-02-01",
-     "period_end": "2019-02-28",
-     "value": 3.8
-    },
-    {
-     "period_start": "2019-03-01",
-     "period_end": "2019-03-31",
-     "value": 3.8
-    },
-    {
-     "period_start": "2019-04-01",
-     "period_end": "2019-04-30",
-     "value": 3.7
-    },
-    {
-     "period_start": "2019-05-01",
-     "period_end": "2019-05-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2019-06-01",
-     "period_end": "2019-06-30",
-     "value": 3.6
-    },
-    {
-     "period_start": "2019-07-01",
-     "period_end": "2019-07-31",
-     "value": 3.7
-    },
-    {
-     "period_start": "2019-08-01",
-     "period_end": "2019-08-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2019-09-01",
-     "period_end": "2019-09-30",
-     "value": 3.5
-    },
-    {
-     "period_start": "2019-10-01",
-     "period_end": "2019-10-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2019-11-01",
-     "period_end": "2019-11-30",
-     "value": 3.6
-    },
-    {
-     "period_start": "2019-12-01",
-     "period_end": "2019-12-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2020-01-01",
-     "period_end": "2020-01-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2020-02-01",
-     "period_end": "2020-02-29",
-     "value": 3.5
-    },
-    {
-     "period_start": "2020-03-01",
-     "period_end": "2020-03-31",
-     "value": 4.4
-    },
-    {
-     "period_start": "2020-04-01",
-     "period_end": "2020-04-30",
-     "value": 14.8
-    },
-    {
-     "period_start": "2020-05-01",
-     "period_end": "2020-05-31",
-     "value": 13.2
-    },
-    {
-     "period_start": "2020-06-01",
-     "period_end": "2020-06-30",
-     "value": 11.0
-    },
-    {
-     "period_start": "2020-07-01",
-     "period_end": "2020-07-31",
-     "value": 10.2
-    },
-    {
-     "period_start": "2020-08-01",
-     "period_end": "2020-08-31",
-     "value": 8.4
-    },
-    {
-     "period_start": "2020-09-01",
-     "period_end": "2020-09-30",
-     "value": 7.8
-    },
-    {
-     "period_start": "2020-10-01",
-     "period_end": "2020-10-31",
-     "value": 6.9
-    },
-    {
-     "period_start": "2020-11-01",
-     "period_end": "2020-11-30",
-     "value": 6.7
-    },
-    {
-     "period_start": "2020-12-01",
-     "period_end": "2020-12-31",
-     "value": 6.7
-    },
-    {
-     "period_start": "2021-01-01",
-     "period_end": "2021-01-31",
-     "value": 6.4
-    },
-    {
-     "period_start": "2021-02-01",
-     "period_end": "2021-02-28",
-     "value": 6.2
-    },
-    {
-     "period_start": "2021-03-01",
-     "period_end": "2021-03-31",
-     "value": 6.1
-    },
-    {
-     "period_start": "2021-04-01",
-     "period_end": "2021-04-30",
-     "value": 6.1
-    },
-    {
-     "period_start": "2021-05-01",
-     "period_end": "2021-05-31",
-     "value": 5.8
-    },
-    {
-     "period_start": "2021-06-01",
-     "period_end": "2021-06-30",
-     "value": 5.9
-    },
-    {
-     "period_start": "2021-07-01",
-     "period_end": "2021-07-31",
-     "value": 5.4
-    },
-    {
-     "period_start": "2021-08-01",
-     "period_end": "2021-08-31",
-     "value": 5.1
-    },
-    {
-     "period_start": "2021-09-01",
-     "period_end": "2021-09-30",
-     "value": 4.7
-    },
-    {
-     "period_start": "2021-10-01",
-     "period_end": "2021-10-31",
-     "value": 4.5
-    },
-    {
-     "period_start": "2021-11-01",
-     "period_end": "2021-11-30",
-     "value": 4.1
-    },
-    {
-     "period_start": "2021-12-01",
-     "period_end": "2021-12-31",
-     "value": 3.9
-    },
-    {
-     "period_start": "2022-01-01",
-     "period_end": "2022-01-31",
-     "value": 4.0
-    },
-    {
-     "period_start": "2022-02-01",
-     "period_end": "2022-02-28",
-     "value": 3.9
-    },
-    {
-     "period_start": "2022-03-01",
-     "period_end": "2022-03-31",
-     "value": 3.7
-    },
-    {
-     "period_start": "2022-04-01",
-     "period_end": "2022-04-30",
-     "value": 3.7
-    },
-    {
-     "period_start": "2022-05-01",
-     "period_end": "2022-05-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2022-06-01",
-     "period_end": "2022-06-30",
-     "value": 3.6
-    },
-    {
-     "period_start": "2022-07-01",
-     "period_end": "2022-07-31",
-     "value": 3.5
-    },
-    {
-     "period_start": "2022-08-01",
-     "period_end": "2022-08-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2022-09-01",
-     "period_end": "2022-09-30",
-     "value": 3.5
-    },
-    {
-     "period_start": "2022-10-01",
-     "period_end": "2022-10-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2022-11-01",
-     "period_end": "2022-11-30",
-     "value": 3.6
-    },
-    {
-     "period_start": "2022-12-01",
-     "period_end": "2022-12-31",
-     "value": 3.5
-    },
-    {
-     "period_start": "2023-01-01",
-     "period_end": "2023-01-31",
-     "value": 3.5
-    },
-    {
-     "period_start": "2023-02-01",
-     "period_end": "2023-02-28",
-     "value": 3.6
-    },
-    {
-     "period_start": "2023-03-01",
-     "period_end": "2023-03-31",
-     "value": 3.5
-    },
-    {
-     "period_start": "2023-04-01",
-     "period_end": "2023-04-30",
-     "value": 3.4
-    },
-    {
-     "period_start": "2023-05-01",
-     "period_end": "2023-05-31",
-     "value": 3.6
-    },
-    {
-     "period_start": "2023-06-01",
-     "period_end": "2023-06-30",
-     "value": 3.6
-    },
-    {
-     "period_start": "2023-07-01",
-     "period_end": "2023-07-31",
-     "value": 3.5
-    },
-    {
-     "period_start": "2023-08-01",
-     "period_end": "2023-08-31",
-     "value": 3.7
-    },
-    {
-     "period_start": "2023-09-01",
-     "period_end": "2023-09-30",
-     "value": 3.7
-    },
-    {
-     "period_start": "2023-10-01",
-     "period_end": "2023-10-31",
-     "value": 3.9
-    },
-    {
-     "period_start": "2023-11-01",
-     "period_end": "2023-11-30",
-     "value": 3.7
-    },
-    {
-     "period_start": "2023-12-01",
-     "period_end": "2023-12-31",
-     "value": 3.8
-    },
     {
      "period_start": "2024-01-01",
      "period_end": "2024-01-31",
@@ -2715,7 +2285,7 @@
    "state": "stale",
    "blocker": null,
    "last_success_at": "2026-12-18T19:51:23Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
    "latest": {
     "metric_id": "F03",
@@ -2980,11 +2550,11 @@
    "dataset_id": "FRED DFEDTARL / DFEDTARU (Federal Reserve)",
    "target": null,
    "snapshot": null,
-   "state": "live",
+   "state": "stale",
    "blocker": null,
    "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
-   "failure_reason": null,
+   "last_attempt_at": "2026-12-21T17:22:19Z",
+   "failure_reason": "AdapterError: Fetch failed for fred.stlouisfed.org: HTTP Error 403: Forbidden",
    "latest": {
     "metric_id": "F04",
     "geography_id": "US",
@@ -3002,7 +2572,7 @@
     "methodology": "Lower and upper bounds of the FOMC target range. The value field holds the upper bound and value_lower holds the lower bound. History keeps only the days the range changed.",
     "price_basis": null,
     "margin_of_error": null,
-    "ingestion_status": "ok",
+    "ingestion_status": "stale",
     "quality_flags": [],
     "value_lower": 4.0
    },
@@ -3249,8 +2819,8 @@
    "snapshot": null,
    "state": "live",
    "blocker": null,
-   "last_success_at": "2026-12-21T17:10:29Z",
-   "last_attempt_at": "2026-12-21T17:10:29Z",
+   "last_success_at": "2026-12-21T17:22:19Z",
+   "last_attempt_at": "2026-12-21T17:22:19Z",
    "failure_reason": null,
    "latest": {
     "metric_id": "F05",
@@ -3260,10 +2830,10 @@
     "period_start": "2026-12-17",
     "period_end": "2026-12-17",
     "source_release_at": null,
-    "retrieved_at": "2026-12-21T17:15:47Z",
+    "retrieved_at": "2026-12-21T17:27:05Z",
     "source_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?filter=record_date:eq:2026-12-17",
     "dataset_id": "Treasury Fiscal Data: Debt to the Penny",
-    "raw_vintage": "Treasury debt_to_penny retrieved 2026-12-21T17:15:47Z",
+    "raw_vintage": "Treasury debt_to_penny retrieved 2026-12-21T17:27:05Z",
     "revision_id": "d8056ca7accb0503",
     "adjustment": "not applicable",
     "methodology": "Total public debt outstanding (gross debt). Debt held by the public and intragovernmental holdings are kept as separate components. Daily values are kept for the latest year; month-end values before that.",
