@@ -1,18 +1,24 @@
 """FRED adapter (Federal Reserve Bank of St. Louis).
 
-Uses the public fredgraph.csv download, which needs no API key. FRED
-redistributes official BEA, BLS and Federal Reserve series; the original
-owner is recorded in metrics.json as source_owner.
+Uses the official FRED API when FRED_API_KEY is set, and otherwise the
+public fredgraph.csv download, which needs no key but has refused GitHub's
+runners since 2026-12-19. FRED redistributes official BEA, BLS and Federal
+Reserve series; the original owner is recorded in metrics.json as
+source_owner. The key is never written to an observation or a log.
 """
 from __future__ import annotations
 
 import csv
 import io
+import json
+import os
+import urllib.parse
 
 from .base import AdapterError, check_simulated_failure, http_get, make_observation, utc_now
 from .periods import infer_freq, period_end
 
 CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+API_URL = "https://api.stlouisfed.org/fred/series/observations?{query}"
 
 
 def parse_csv(text: str, series_id: str) -> list[tuple[str, float | None]]:
@@ -40,6 +46,41 @@ def parse_csv(text: str, series_id: str) -> list[tuple[str, float | None]]:
     if not rows:
         raise AdapterError(f"No observations in FRED series {series_id}")
     return rows
+
+
+def parse_api(payload: dict, series_id: str) -> list[tuple[str, float | None]]:
+    """Same shape as parse_csv, from the FRED API's JSON. FRED marks missing values with '.'."""
+    if "observations" not in payload:
+        raise AdapterError(f"FRED API error for {series_id}: {payload.get('error_message', 'no observations')}")
+    rows = []
+    for item in payload["observations"]:
+        d, v = (item.get("date") or "").strip(), (item.get("value") or "").strip()
+        if not d:
+            continue
+        if v in ("", "."):
+            rows.append((d, None))
+            continue
+        try:
+            rows.append((d, float(v)))
+        except ValueError as exc:
+            raise AdapterError(f"Non-numeric FRED value {v!r} on {d}") from exc
+    rows.sort(key=lambda r: r[0])
+    if not rows:
+        raise AdapterError(f"No observations in FRED series {series_id}")
+    return rows
+
+
+def fetch_rows(series_id: str, *, fetch=http_get) -> list[tuple[str, float | None]]:
+    """[(date, value or None)] from the FRED API when a key is set, else from fredgraph.csv."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        query = urllib.parse.urlencode({"series_id": series_id, "api_key": key, "file_type": "json"})
+        try:
+            payload = json.loads(fetch(API_URL.format(query=query)).decode("utf-8"))
+        except json.JSONDecodeError as exc:
+            raise AdapterError(f"Invalid JSON from the FRED API: {exc}") from exc
+        return parse_api(payload, series_id)
+    return parse_csv(fetch(CSV_URL.format(sid=series_id)).decode("utf-8"), series_id)
 
 
 def yoy_pct(rows: list[tuple[str, float | None]]) -> list[tuple[str, float | None]]:
@@ -70,7 +111,7 @@ def fetch_series(metric: dict, *, fetch=http_get) -> list[dict]:
     check_simulated_failure(metric["metric_id"])
     sid = metric["params"]["series_id"]
     retrieved = utc_now()
-    rows = parse_csv(fetch(CSV_URL.format(sid=sid)).decode("utf-8"), sid)
+    rows = fetch_rows(sid, fetch=fetch)
     freq = infer_freq([d for d, _ in rows])
     flags = []
     if metric["params"].get("transform") == "yoy_pct":
@@ -84,8 +125,8 @@ def fetch_range(metric: dict, *, fetch=http_get) -> list[dict]:
     check_simulated_failure(metric["metric_id"])
     lo_id, hi_id = metric["params"]["lower_series_id"], metric["params"]["upper_series_id"]
     retrieved = utc_now()
-    lo = dict(parse_csv(fetch(CSV_URL.format(sid=lo_id)).decode("utf-8"), lo_id))
-    hi = dict(parse_csv(fetch(CSV_URL.format(sid=hi_id)).decode("utf-8"), hi_id))
+    lo = dict(fetch_rows(lo_id, fetch=fetch))
+    hi = dict(fetch_rows(hi_id, fetch=fetch))
     dates = sorted(set(lo) & set(hi))
     if not dates:
         raise AdapterError("No overlapping dates for the target range bounds")

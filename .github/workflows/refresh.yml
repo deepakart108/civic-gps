@@ -34,6 +34,7 @@ jobs:
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           CIVIC_GPS_SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
         run: python -m pipeline.refresh
       - name: Refresh World Benchmarks (World Bank)

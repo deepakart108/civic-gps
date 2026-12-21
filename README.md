@@ -44,8 +44,8 @@ the requested BLS history window beyond the keyless v1 route.
 ## Indicator coverage (spec v1.0)
 
 Wired to tested machine-readable official routes from Scout's source registry
-(13 of 20): L01, L02, C01, C02, S01 (ACS Summary File, no key), C03, S02 (BLS),
-S03, F01, F02, F03, F04 (FRED), F05 (Treasury).
+(13 of 20): L01, L02, C01, C02, S01 (ACS Summary File, no key), C03, S02, F02 (BLS),
+S03, F01, F03, F04 (FRED), F05 (Treasury).
 Dated official snapshots (approved by Deepak, Dec 16, 2026), each labeled as not live:
 L03, L04, C04, C05 and S04 are all shown.
 Link only by design: L05 (SnowStat). On hold for a publisher warning: S05.

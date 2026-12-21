@@ -11,6 +11,8 @@ from pipeline.validate import validate_observations
 FIX = Path(__file__).parent / "fixtures"
 CONFIG = json.loads((Path(__file__).parent.parent / "config" / "metrics.json").read_text())
 M = {m["metric_id"]: m for m in CONFIG["metrics"]}
+# F02 now comes from BLS; this FRED-shaped copy keeps the FRED parser tests on the UNRATE fixture.
+FRED_UNRATE = dict(M["F02"], adapter="fred_csv", params={"series_id": "UNRATE"})
 
 
 def fixture_fetch(name):
@@ -39,7 +41,7 @@ class FredTests(unittest.TestCase):
         self.assertIsNone(out["2024-02-01"])                  # missing index stays null, never zero
 
     def test_fetch_series_valid_schema(self):
-        obs = fred.fetch_series(M["F02"], fetch=fixture_fetch("fred_unrate.csv"))
+        obs = fred.fetch_series(FRED_UNRATE, fetch=fixture_fetch("fred_unrate.csv"))
         self.assertEqual(validate_observations(obs), [])
         self.assertEqual(obs[0]["period_end"], "2024-01-31")
         self.assertIn("missing_in_source", obs[2]["quality_flags"])
@@ -122,7 +124,7 @@ class SafetyTests(unittest.TestCase):
     def test_simulated_failure(self):
         with mock.patch.dict(os.environ, {"CIVIC_GPS_SIMULATE_FAILURE": "F02"}):
             with self.assertRaises(base.SimulatedFailure):
-                fred.fetch_series(M["F02"], fetch=fixture_fetch("fred_unrate.csv"))
+                fred.fetch_series(FRED_UNRATE, fetch=fixture_fetch("fred_unrate.csv"))
 
 
 class _Resp:
@@ -208,6 +210,45 @@ class HttpRetryTests(unittest.TestCase):
         now[0] += 0.5
         base._pace("fred.stlouisfed.org", sleep=waits.append, clock=lambda: now[0])
         self.assertEqual(waits, [1.5])
+
+
+class FredApiTests(unittest.TestCase):
+    PAYLOAD = json.dumps({"observations": [
+        {"date": "2024-01-01", "value": "3.7"}, {"date": "2024-02-01", "value": "."},
+        {"date": "2024-03-01", "value": "3.9"}]}).encode()
+
+    def test_api_used_when_key_set_and_key_never_in_output(self):
+        urls = []
+
+        def fetch(url, **kw):
+            urls.append(url)
+            return self.PAYLOAD
+
+        with mock.patch.dict(os.environ, {"FRED_API_KEY": "SECRETKEY123"}):
+            out = fred.fetch_series(FRED_UNRATE, fetch=fetch)
+        self.assertTrue(urls[0].startswith("https://api.stlouisfed.org/fred/series/observations?"))
+        self.assertIn("series_id=UNRATE", urls[0])
+        self.assertNotIn("SECRETKEY123", json.dumps(out))
+        self.assertEqual([o["value"] for o in out], [3.7, None, 3.9])
+        self.assertEqual(validate_observations(out), [])
+
+    def test_csv_used_without_key(self):
+        urls = []
+
+        def fetch(url, **kw):
+            urls.append(url)
+            return (FIX / "fred_unrate.csv").read_bytes()
+
+        with mock.patch.dict(os.environ, {"FRED_API_KEY": ""}):
+            fred.fetch_series(FRED_UNRATE, fetch=fetch)
+        self.assertTrue(urls[0].startswith("https://fred.stlouisfed.org/graph/fredgraph.csv"))
+
+    def test_api_error_is_adapter_error(self):
+        with self.assertRaises(base.AdapterError):
+            fred.parse_api({"error_code": 400, "error_message": "Bad Request."}, "UNRATE")
+
+    def test_api_host_allowed(self):
+        self.assertIn("api.stlouisfed.org", base.ALLOWED_HOSTS)
 
 
 if __name__ == "__main__":

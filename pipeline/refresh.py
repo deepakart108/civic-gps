@@ -11,7 +11,7 @@ missing values stay null.
 
 Usage:  python -m pipeline.refresh [--data-dir data] [--config config/metrics.json]
 Env:    CIVIC_GPS_SIMULATE_FAILURE=F02,F05   make those adapters fail on purpose
-        CENSUS_API_KEY, BLS_API_KEY           optional source keys (never written to disk)
+        CENSUS_API_KEY, BLS_API_KEY, FRED_API_KEY   optional source keys (never written to disk)
 """
 from __future__ import annotations
 
