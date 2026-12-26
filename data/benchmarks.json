@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T20:41:08Z",
+ "generated_at": "2026-12-26T19:29:27Z",
  "spec_version": "1.0",
  "question": "How does the U.S. compare with its peers?",
  "notice": "Values come only from the World Bank's World Development Indicators. A country without a value for the shared year is shown as not available for that year, never with another year's figure or zero.",
@@ -101,9 +101,9 @@
    ],
    "state": "live",
    "source_last_updated": "2026-12-16",
-   "retrieved_at": "2026-12-25T20:41:08Z",
-   "last_attempt_at": "2026-12-25T20:41:08Z",
-   "last_success_at": "2026-12-25T20:41:08Z",
+   "retrieved_at": "2026-12-26T19:29:27Z",
+   "last_attempt_at": "2026-12-26T19:29:27Z",
+   "last_success_at": "2026-12-26T19:29:27Z",
    "failure_reason": null
   },
   {
@@ -198,9 +198,9 @@
    ],
    "state": "live",
    "source_last_updated": "2026-12-16",
-   "retrieved_at": "2026-12-25T20:41:08Z",
-   "last_attempt_at": "2026-12-25T20:41:08Z",
-   "last_success_at": "2026-12-25T20:41:08Z",
+   "retrieved_at": "2026-12-26T19:29:27Z",
+   "last_attempt_at": "2026-12-26T19:29:27Z",
+   "last_success_at": "2026-12-26T19:29:27Z",
    "failure_reason": null
   }
  ]
