@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T21:27:04Z",
+ "generated_at": "2027-01-01T21:44:17Z",
  "spec_version": "1.0",
  "question": "How does the U.S. compare with its peers?",
  "notice": "Values come only from the World Bank's World Development Indicators. A country without a value for the shared year is shown as not available for that year, never with another year's figure or zero.",
@@ -101,9 +101,9 @@
    ],
    "state": "live",
    "source_last_updated": "2026-12-16",
-   "retrieved_at": "2026-12-31T21:27:04Z",
-   "last_attempt_at": "2026-12-31T21:27:04Z",
-   "last_success_at": "2026-12-31T21:27:04Z",
+   "retrieved_at": "2027-01-01T21:44:17Z",
+   "last_attempt_at": "2027-01-01T21:44:17Z",
+   "last_success_at": "2027-01-01T21:44:17Z",
    "failure_reason": null
   },
   {
@@ -196,12 +196,12 @@
      "value": 20024.6968256903
     }
    ],
-   "state": "live",
+   "state": "stale",
    "source_last_updated": "2026-12-16",
    "retrieved_at": "2026-12-31T21:27:04Z",
-   "last_attempt_at": "2026-12-31T21:27:04Z",
+   "last_attempt_at": "2027-01-01T21:44:17Z",
    "last_success_at": "2026-12-31T21:27:04Z",
-   "failure_reason": null
+   "failure_reason": "TimeBudgetExceeded: BRA NY.GDP.PCAP.PP.KD: time budget for the World Bank refresh used up"
   }
  ]
 }
